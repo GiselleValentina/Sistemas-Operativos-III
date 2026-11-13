@@ -1,1 +1,379 @@
-
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗧𝗜𝗟𝗜𝗭𝗔𝗗𝗢𝗦 𝗣𝗔𝗥𝗔 𝗘𝗟 𝗟𝗔𝗕𝗢𝗥𝗔𝗧𝗢𝗥𝗜𝗢 𝗗𝗘𝗟 𝗠𝗢́𝗗𝗨𝗟𝗢 𝗩𝗜𝗜
+ 
+============================================================================================================================================================================================
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟭: 𝗖𝗢𝗠𝗣𝗔𝗥𝗧𝗜𝗥 𝗔𝗥𝗖𝗛𝗜𝗩𝗢𝗦 𝗘𝗡𝗧𝗥𝗘 𝗟𝗜𝗡𝗨𝗫 𝗨𝗧𝗜𝗟𝗜𝗭𝗔𝗡𝗗𝗢 𝗡𝗙𝗦
+ 
+Comandos usados: dnf, systemctl, mkdir, touch, ls, chown, chmod, tee, exportfs, firewall-cmd, mount, df, umount, reboot
+ 
+Paso 1: Instalar NFS en el servidor y crear el directorio OS3 con 100 archivos (Adrian [1..100].txt)
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 -𝘆 𝗻𝗳𝘀-𝘂𝘁𝗶𝗹𝘀
+Instala el paquete que contiene el servidor y el cliente NFS.
+ 
+𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗲𝗻𝗮𝗯𝗹𝗲 --𝗻𝗼𝘄 𝗻𝗳𝘀-𝘀𝗲𝗿𝘃𝗲𝗿
+Inicia el servidor NFS y lo deja activo en cada arranque.
+ 
+𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗶𝘀-𝗮𝗰𝘁𝗶𝘃𝗲 𝗻𝗳𝘀-𝘀𝗲𝗿𝘃𝗲𝗿
+Confirma que el servicio NFS está corriendo.
+ 
+𝘀𝘂𝗱𝗼 𝗺𝗸𝗱𝗶𝗿 /𝘀𝗿𝘃/𝗢𝗦𝟯
+Crea el directorio OS3 que se va a compartir.
+ 
+𝘀𝘂𝗱𝗼 𝘁𝗼𝘂𝗰𝗵 /𝘀𝗿𝘃/𝗢𝗦𝟯/𝗔𝗱𝗿𝗶𝗮𝗻{𝟭..𝟭𝟬𝟬}.𝘁𝘅𝘁
+Crea los 100 archivos vacíos, de Adrian1.txt a Adrian100.txt.
+ 
+𝗹𝘀 /𝘀𝗿𝘃/𝗢𝗦𝟯 | 𝘄𝗰 -𝗹
+Cuenta los archivos del directorio para comprobar que son 100.
+ 
+Paso 2: Asignar los permisos de carpeta y de usuario para que sea accesible por otros usuarios
+ 
+𝘀𝘂𝗱𝗼 𝗰𝗵𝗼𝘄𝗻 -𝗥 𝗻𝗼𝗯𝗼𝗱𝘆:𝗻𝗼𝗯𝗼𝗱𝘆 /𝘀𝗿𝘃/𝗢𝗦𝟯
+Cambia el dueño y el grupo de la carpeta y sus archivos al usuario genérico "nobody", que NFS usa para accesos remotos.
+ 
+𝘀𝘂𝗱𝗼 𝗰𝗵𝗺𝗼𝗱 -𝗥 𝟳𝟳𝟳 /𝘀𝗿𝘃/𝗢𝗦𝟯
+Da permiso de lectura, escritura y ejecución a todos sobre la carpeta y sus archivos.
+ 
+𝗹𝘀 -𝗹𝗱 /𝘀𝗿𝘃/𝗢𝗦𝟯
+Muestra los permisos y el dueño de la carpeta para verificar el cambio.
+ 
+Paso 3: Configurar los exports para definir qué directorios y con qué permisos se comparten
+ 
+𝗲𝗰𝗵𝗼 "/𝘀𝗿𝘃/𝗢𝗦𝟯 𝟭𝟬.𝟬.𝟬.𝟬/𝟮𝟰(𝗿𝘄,𝘀𝘆𝗻𝗰)" | 𝘀𝘂𝗱𝗼 𝘁𝗲𝗲 /𝗲𝘁𝗰/𝗲𝘅𝗽𝗼𝗿𝘁𝘀
+Escribe en /etc/exports que /srv/OS3 se comparte con la red 10.0.0.0/24 con lectura y escritura.
+ 
+𝘀𝘂𝗱𝗼 𝗲𝘅𝗽𝗼𝗿𝘁𝗳𝘀 -𝗿𝗮𝘃
+Aplica la configuración de /etc/exports y comparte la carpeta.
+ 
+𝘀𝘂𝗱𝗼 𝗲𝘅𝗽𝗼𝗿𝘁𝗳𝘀 -𝘃
+Muestra lo que se está compartiendo con todas sus opciones.
+ 
+𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗽𝗲𝗿𝗺𝗮𝗻𝗲𝗻𝘁 --𝗮𝗱𝗱-𝘀𝗲𝗿𝘃𝗶𝗰𝗲=𝗻𝗳𝘀
+Permite el tráfico NFS en el firewall de forma permanente.
+ 
+𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗿𝗲𝗹𝗼𝗮𝗱
+Carga las reglas guardadas del firewall.
+ 
+𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗹𝗶𝘀𝘁-𝘀𝗲𝗿𝘃𝗶𝗰𝗲𝘀
+Muestra los servicios permitidos para confirmar que nfs aparece.
+ 
+Paso 4: En la máquina cliente: instalar el cliente NFS y montar el directorio compartido
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 -𝘆 𝗻𝗳𝘀-𝘂𝘁𝗶𝗹𝘀
+Instala las herramientas del cliente NFS en Rocky Linux.
+ 
+𝘀𝘂𝗱𝗼 𝗺𝗸𝗱𝗶𝗿 /𝗺𝗻𝘁/𝗢𝗦𝟯
+Crea la carpeta local donde se va a montar el directorio compartido.
+ 
+𝘀𝘂𝗱𝗼 𝗺𝗼𝘂𝗻𝘁 -𝘁 𝗻𝗳𝘀 𝟭𝟬.𝟬.𝟬.𝟭𝟬𝟬:/𝘀𝗿𝘃/𝗢𝗦𝟯 /𝗺𝗻𝘁/𝗢𝗦𝟯
+Monta la carpeta compartida del servidor en /mnt/OS3.
+ 
+𝗱𝗳 -𝗵 /𝗺𝗻𝘁/𝗢𝗦𝟯
+Confirma que el montaje existe y muestra su origen y tamaño.
+ 
+𝗹𝘀 -𝘃 /𝗺𝗻𝘁/𝗢𝗦𝟯 | 𝗵𝗲𝗮𝗱 -𝟱
+Muestra los primeros archivos del servidor vistos desde el cliente.
+ 
+𝗹𝘀 /𝗺𝗻𝘁/𝗢𝗦𝟯 | 𝘄𝗰 -𝗹
+Cuenta los archivos visibles en el cliente para comprobar que son 100.
+ 
+Paso 5: Agregar la entrada en /etc/fstab para montaje automático (prueba con reinicio)
+ 
+𝗲𝗰𝗵𝗼 "𝟭𝟬.𝟬.𝟬.𝟭𝟬𝟬:/𝘀𝗿𝘃/𝗢𝗦𝟯 /𝗺𝗻𝘁/𝗢𝗦𝟯 𝗻𝗳𝘀 𝗱𝗲𝗳𝗮𝘂𝗹𝘁𝘀,_𝗻𝗲𝘁𝗱𝗲𝘃 𝟬 𝟬" | 𝘀𝘂𝗱𝗼 𝘁𝗲𝗲 -𝗮 /𝗲𝘁𝗰/𝗳𝘀𝘁𝗮𝗯
+Agrega al final de /etc/fstab la línea que monta el directorio automáticamente al arrancar.
+ 
+𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗱𝗮𝗲𝗺𝗼𝗻-𝗿𝗲𝗹𝗼𝗮𝗱
+Hace que el sistema relea el fstab modificado.
+ 
+𝘀𝘂𝗱𝗼 𝘂𝗺𝗼𝘂𝗻𝘁 /𝗺𝗻𝘁/𝗢𝗦𝟯
+Desmonta el directorio para probar la entrada nueva.
+ 
+𝘀𝘂𝗱𝗼 𝗺𝗼𝘂𝗻𝘁 -𝗮
+Monta todo lo que indica /etc/fstab; si no da error, la línea está bien.
+ 
+𝗱𝗳 -𝗵 /𝗺𝗻𝘁/𝗢𝗦𝟯
+Verifica que el directorio quedó montado desde fstab.
+ 
+𝗹𝘀 -𝘃 /𝗺𝗻𝘁/𝗢𝗦𝟯 | 𝗵𝗲𝗮𝗱 -𝟱
+Muestra los archivos del servidor desde el cliente antes del reinicio.
+ 
+𝘀𝘂𝗱𝗼 𝗿𝗲𝗯𝗼𝗼𝘁
+Reinicia la VM cliente para probar el montaje automático.
+ 
+Después de reiniciar e iniciar sesión:
+ 
+𝗱𝗳 -𝗵 /𝗺𝗻𝘁/𝗢𝗦𝟯
+Muestra que el directorio se montó solo, sin ejecutar mount.
+ 
+𝗹𝘀 -𝘃 /𝗺𝗻𝘁/𝗢𝗦𝟯 | 𝗵𝗲𝗮𝗱 -𝟱
+Muestra que los archivos siguen visibles después del reinicio.
+ 
+𝗹𝘀 /𝗺𝗻𝘁/𝗢𝗦𝟯 | 𝘄𝗰 -𝗹
+Confirma que siguen los 100 archivos.
+ 
+============================================================================================================================================================================================
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟮: 𝗖𝗥𝗘𝗔𝗖𝗜𝗢́𝗡 𝗗𝗘 𝗙𝗜𝗟𝗘𝗦𝗘𝗥𝗩𝗘𝗥 𝗖𝗢𝗠𝗣𝗔𝗧𝗜𝗕𝗟𝗘 𝗖𝗢𝗡 𝗪𝗜𝗡𝗗𝗢𝗪𝗦 𝗨𝗧𝗜𝗟𝗜𝗭𝗔𝗡𝗗𝗢 𝗦𝗔𝗠𝗕𝗔
+ 
+Paso 1: Instalar SAMBA y habilitar el servicio
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 -𝘆 𝘀𝗮𝗺𝗯𝗮
+Instala Samba y sus dependencias desde los repositorios.
+ 
+𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗲𝗻𝗮𝗯𝗹𝗲 --𝗻𝗼𝘄 𝘀𝗺𝗯
+Hace que Samba arranque con el sistema y lo inicia ahora mismo.
+ 
+𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝘀𝘁𝗮𝘁𝘂𝘀 𝘀𝗺𝗯 --𝗻𝗼-𝗽𝗮𝗴𝗲𝗿
+Muestra si el servicio está corriendo (debe decir active (running)).
+ 
+𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗽𝗲𝗿𝗺𝗮𝗻𝗲𝗻𝘁 --𝗮𝗱𝗱-𝘀𝗲𝗿𝘃𝗶𝗰𝗲=𝘀𝗮𝗺𝗯𝗮
+Agrega una regla permanente en el firewall para permitir el tráfico de Samba.
+ 
+𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗿𝗲𝗹𝗼𝗮𝗱
+Recarga el firewall para aplicar la regla.
+ 
+Paso 2: Crear carpeta compartida, usuarios, grupos y permisos
+ 
+𝘀𝘂𝗱𝗼 𝗴𝗿𝗼𝘂𝗽𝗮𝗱𝗱 𝘀𝗮𝗺𝗯𝗮𝘀𝗵𝗮𝗿𝗲
+Crea el grupo sambashare.
+ 
+𝘀𝘂𝗱𝗼 𝘂𝘀𝗲𝗿𝗮𝗱𝗱 -𝗠 -𝘀 /𝘀𝗯𝗶𝗻/𝗻𝗼𝗹𝗼𝗴𝗶𝗻 -𝗚 𝘀𝗮𝗺𝗯𝗮𝘀𝗵𝗮𝗿𝗲 𝗮𝗱𝗿𝗶𝗮𝗻
+Crea el usuario adrian sin carpeta personal ni acceso a terminal, y lo agrega al grupo.
+ 
+𝘀𝘂𝗱𝗼 𝘀𝗺𝗯𝗽𝗮𝘀𝘀𝘄𝗱 -𝗮 𝗮𝗱𝗿𝗶𝗮𝗻
+Registra a adrian en Samba y le asigna su contraseña (la que usarás en Windows).
+ 
+𝘀𝘂𝗱𝗼 𝗺𝗸𝗱𝗶𝗿 -𝗽 /𝘀𝗿𝘃/𝘀𝗮𝗺𝗯𝗮/𝗰𝗮𝗿𝗽𝗲𝘁𝗮_𝗰𝗼𝗺𝗽𝗮𝗿𝘁𝗶𝗱𝗮
+Crea la carpeta que se va a compartir.
+ 
+𝘀𝘂𝗱𝗼 𝗰𝗵𝗼𝘄𝗻 𝗮𝗱𝗿𝗶𝗮𝗻:𝘀𝗮𝗺𝗯𝗮𝘀𝗵𝗮𝗿𝗲 /𝘀𝗿𝘃/𝘀𝗮𝗺𝗯𝗮/𝗰𝗮𝗿𝗽𝗲𝘁𝗮_𝗰𝗼𝗺𝗽𝗮𝗿𝘁𝗶𝗱𝗮
+Asigna a adrian como dueño y a sambashare como grupo de la carpeta.
+ 
+𝘀𝘂𝗱𝗼 𝗰𝗵𝗺𝗼𝗱 𝟮𝟳𝟳𝟬 /𝘀𝗿𝘃/𝘀𝗮𝗺𝗯𝗮/𝗰𝗮𝗿𝗽𝗲𝘁𝗮_𝗰𝗼𝗺𝗽𝗮𝗿𝘁𝗶𝗱𝗮
+Da acceso total al dueño y al grupo, ninguno a los demás, y hace que lo nuevo herede el grupo.
+ 
+𝘀𝘂𝗱𝗼 𝘀𝗲𝗺𝗮𝗻𝗮𝗴𝗲 𝗳𝗰𝗼𝗻𝘁𝗲𝘅𝘁 -𝗮 -𝘁 𝘀𝗮𝗺𝗯𝗮_𝘀𝗵𝗮𝗿𝗲_𝘁 "/𝘀𝗿𝘃/𝘀𝗮𝗺𝗯𝗮/𝗰𝗮𝗿𝗽𝗲𝘁𝗮_𝗰𝗼𝗺𝗽𝗮𝗿𝘁𝗶𝗱𝗮(/.*)?"
+Registra la etiqueta de SELinux que permite a Samba compartir esa carpeta y su contenido.
+ 
+𝘀𝘂𝗱𝗼 𝗿𝗲𝘀𝘁𝗼𝗿𝗲𝗰𝗼𝗻 -𝗥𝘃 /𝘀𝗿𝘃/𝘀𝗮𝗺𝗯𝗮/𝗰𝗮𝗿𝗽𝗲𝘁𝗮_𝗰𝗼𝗺𝗽𝗮𝗿𝘁𝗶𝗱𝗮
+Aplica la etiqueta de SELinux a la carpeta real.
+ 
+Definir el recurso compartido en la configuración de Samba:
+ 
+𝘀𝘂𝗱𝗼 𝘁𝗲𝗲 -𝗮 /𝗲𝘁𝗰/𝘀𝗮𝗺𝗯𝗮/𝘀𝗺𝗯.𝗰𝗼𝗻𝗳 > /𝗱𝗲𝘃/𝗻𝘂𝗹𝗹 << '𝗘𝗢𝗙'
+[𝗰𝗼𝗺𝗽𝗮𝗿𝘁𝗶𝗱𝗮]
+   𝗽𝗮𝘁𝗵 = /𝘀𝗿𝘃/𝘀𝗮𝗺𝗯𝗮/𝗰𝗮𝗿𝗽𝗲𝘁𝗮_𝗰𝗼𝗺𝗽𝗮𝗿𝘁𝗶𝗱𝗮
+   𝗯𝗿𝗼𝘄𝘀𝗲𝗮𝗯𝗹𝗲 = 𝘆𝗲𝘀
+   𝘄𝗿𝗶𝘁𝗮𝗯𝗹𝗲 = 𝘆𝗲𝘀
+   𝘃𝗮𝗹𝗶𝗱 𝘂𝘀𝗲𝗿𝘀 = @𝘀𝗮𝗺𝗯𝗮𝘀𝗵𝗮𝗿𝗲
+   𝗰𝗿𝗲𝗮𝘁𝗲 𝗺𝗮𝘀𝗸 = 𝟬𝟲𝟲𝟬
+   𝗱𝗶𝗿𝗲𝗰𝘁𝗼𝗿𝘆 𝗺𝗮𝘀𝗸 = 𝟮𝟳𝟳𝟬
+𝗘𝗢𝗙
+Agrega al final de smb.conf el recurso compartida, con la carpeta, el permiso de escritura y quién puede entrar.
+ 
+𝘁𝗲𝘀𝘁𝗽𝗮𝗿𝗺 -𝘀
+Revisa que smb.conf no tenga errores (debe decir Loaded services file OK.).
+ 
+𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗿𝗲𝘀𝘁𝗮𝗿𝘁 𝘀𝗺𝗯
+Reinicia Samba para que lea la nueva configuración.
+ 
+𝘀𝘂𝗱𝗼 𝗹𝘀 -𝗹𝗱 /𝘀𝗿𝘃/𝘀𝗮𝗺𝗯𝗮/𝗰𝗮𝗿𝗽𝗲𝘁𝗮_𝗰𝗼𝗺𝗽𝗮𝗿𝘁𝗶𝗱𝗮
+Muestra los permisos, el dueño y el grupo de la carpeta para comprobar que quedaron bien.
+ 
+Paso 3: Crear los 100 archivos (adrian1 … adrian100)
+ 
+𝘀𝘂𝗱𝗼 -𝘂 𝗮𝗱𝗿𝗶𝗮𝗻 𝘁𝗼𝘂𝗰𝗵 /𝘀𝗿𝘃/𝘀𝗮𝗺𝗯𝗮/𝗰𝗮𝗿𝗽𝗲𝘁𝗮_𝗰𝗼𝗺𝗽𝗮𝗿𝘁𝗶𝗱𝗮/𝗮𝗱𝗿𝗶𝗮𝗻{𝟭..𝟭𝟬𝟬}
+Crea los 100 archivos vacíos como el usuario adrian, para que él sea su dueño.
+ 
+𝘀𝘂𝗱𝗼 𝗹𝘀 /𝘀𝗿𝘃/𝘀𝗮𝗺𝗯𝗮/𝗰𝗮𝗿𝗽𝗲𝘁𝗮_𝗰𝗼𝗺𝗽𝗮𝗿𝘁𝗶𝗱𝗮 | 𝘄𝗰 -𝗹
+Cuenta los archivos de la carpeta (debe salir 100).
+ 
+𝘀𝘂𝗱𝗼 𝗹𝘀 -𝗹 /𝘀𝗿𝘃/𝘀𝗮𝗺𝗯𝗮/𝗰𝗮𝗿𝗽𝗲𝘁𝗮_𝗰𝗼𝗺𝗽𝗮𝗿𝘁𝗶𝗱𝗮/𝗮𝗱𝗿𝗶𝗮𝗻𝟵𝟵
+Muestra los detalles de adrian99; aquí aparece con tamaño 0 porque está vacío.
+ 
+Paso 4: Mapear el disco virtual en Windows
+ 
+(Se ejecuta en el CMD de Windows 10)
+ 
+𝗻𝗲𝘁 𝘂𝘀𝗲 𝗭: \\𝟭𝟵𝟮.𝟭𝟲𝟴.𝟮𝟰𝟯.𝟭𝟬𝟬\𝗰𝗼𝗺𝗽𝗮𝗿𝘁𝗶𝗱𝗮 /𝘂𝘀𝗲𝗿:𝗮𝗱𝗿𝗶𝗮𝗻 /𝗽𝗲𝗿𝘀𝗶𝘀𝘁𝗲𝗻𝘁:𝘆𝗲𝘀
+Conecta la carpeta compartida de Linux como la unidad Z: y la mantiene tras reiniciar.
+ 
+𝗱𝗶𝗿 𝗭:
+Lista el contenido del disco mapeado, donde se ven los 100 archivos.
+ 
+Paso 5: Editar adrian99 en Windows y validar en Linux
+ 
+𝗻𝗼𝘁𝗲𝗽𝗮𝗱 𝗭:\𝗮𝗱𝗿𝗶𝗮𝗻𝟵𝟵
+(En Windows) Abre adrian99 en el Bloc de notas; escribe "el zumzum de la carabela", guarda con Ctrl + G y cierra.
+ 
+𝘀𝘂𝗱𝗼 𝗰𝗮𝘁 /𝘀𝗿𝘃/𝘀𝗮𝗺𝗯𝗮/𝗰𝗮𝗿𝗽𝗲𝘁𝗮_𝗰𝗼𝗺𝗽𝗮𝗿𝘁𝗶𝗱𝗮/𝗮𝗱𝗿𝗶𝗮𝗻𝟵𝟵
+(En Linux) Muestra el contenido del archivo; debe aparecer la frase escrita desde Windows.
+ 
+𝘀𝘂𝗱𝗼 𝗹𝘀 -𝗹 /𝘀𝗿𝘃/𝘀𝗮𝗺𝗯𝗮/𝗰𝗮𝗿𝗽𝗲𝘁𝗮_𝗰𝗼𝗺𝗽𝗮𝗿𝘁𝗶𝗱𝗮/𝗮𝗱𝗿𝗶𝗮𝗻𝟵𝟵
+(En Linux) Muestra que el tamaño pasó de 0 a 24 bytes y que la hora de modificación cambió.
+ 
+============================================================================================================================================================================================
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟯: 𝗖𝗥𝗘𝗔𝗖𝗜𝗢́𝗡 𝗗𝗘 𝗖𝗢𝗡𝗧𝗥𝗢𝗟𝗔𝗗𝗢𝗥 𝗗𝗘 𝗗𝗢𝗠𝗜𝗡𝗜𝗢 𝗖𝗢𝗡 𝗖𝗟𝗜𝗘𝗡𝗧𝗘 𝗪𝗜𝗡𝗗𝗢𝗪𝗦
+ 
+Punto 1: Crear un usuario en Linux llamado lanegracubana, con su matrícula como contraseña (en el servidor)
+ 
+𝘀𝘂𝗱𝗼 𝘂𝘀𝗲𝗿𝗮𝗱𝗱 𝗹𝗮𝗻𝗲𝗴𝗿𝗮𝗰𝘂𝗯𝗮𝗻𝗮
+Crea el usuario lanegracubana en Linux.
+ 
+𝗲𝗰𝗵𝗼 '𝗹𝗮𝗻𝗲𝗴𝗿𝗮𝗰𝘂𝗯𝗮𝗻𝗮:𝟮𝟬𝟮𝟲𝟬𝟰𝟰𝟱' | 𝘀𝘂𝗱𝗼 𝗰𝗵𝗽𝗮𝘀𝘀𝘄𝗱
+Le pone la matrícula como contraseña.
+ 
+𝗶𝗱 𝗹𝗮𝗻𝗲𝗴𝗿𝗮𝗰𝘂𝗯𝗮𝗻𝗮
+Comprueba que el usuario existe.
+ 
+Punto 2: Crear un dominio en Samba4 llamado SO3.inet
+ 
+En el servidor: preparar
+ 
+𝗲𝗰𝗵𝗼 "𝟭𝟵𝟮.𝟭𝟲𝟴.𝟮𝟰𝟯.𝟭𝟬 𝗱𝗰-𝟮𝟬𝟮𝟲𝟬𝟰𝟰𝟱.𝘀𝗼𝟯.𝗶𝗻𝗲𝘁 𝗱𝗰-𝟮𝟬𝟮𝟲𝟬𝟰𝟰𝟱" | 𝘀𝘂𝗱𝗼 𝘁𝗲𝗲 -𝗮 /𝗲𝘁𝗰/𝗵𝗼𝘀𝘁𝘀
+Anota el nombre completo del servidor junto a su IP.
+ 
+𝗵𝗼𝘀𝘁𝗻𝗮𝗺𝗲 -𝗳
+Comprueba que el nombre completo se resuelve.
+ 
+𝘀𝘂𝗱𝗼 𝘀𝗲𝘁𝗲𝗻𝗳𝗼𝗿𝗰𝗲 𝟬
+Pone SELinux en modo permissive ahora mismo.
+ 
+𝘀𝘂𝗱𝗼 𝘀𝗲𝗱 -𝗶 '𝘀/^𝗦𝗘𝗟𝗜𝗡𝗨𝗫=𝗲𝗻𝗳𝗼𝗿𝗰𝗶𝗻𝗴/𝗦𝗘𝗟𝗜𝗡𝗨𝗫=𝗽𝗲𝗿𝗺𝗶𝘀𝘀𝗶𝘃𝗲/' /𝗲𝘁𝗰/𝘀𝗲𝗹𝗶𝗻𝘂𝘅/𝗰𝗼𝗻𝗳𝗶𝗴
+Deja SELinux en permissive también después de reiniciar.
+ 
+𝗴𝗲𝘁𝗲𝗻𝗳𝗼𝗿𝗰𝗲
+Verifica que SELinux quedó en Permissive.
+ 
+𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗽𝗲𝗿𝗺𝗮𝗻𝗲𝗻𝘁 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟱𝟯/𝘁𝗰𝗽 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟱𝟯/𝘂𝗱𝗽 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟴𝟴/𝘁𝗰𝗽 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟴𝟴/𝘂𝗱𝗽 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟭𝟯𝟱/𝘁𝗰𝗽 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟭𝟯𝟵/𝘁𝗰𝗽 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟯𝟴𝟵/𝘁𝗰𝗽 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟯𝟴𝟵/𝘂𝗱𝗽 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟰𝟰𝟱/𝘁𝗰𝗽 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟰𝟲𝟰/𝘁𝗰𝗽 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟰𝟲𝟰/𝘂𝗱𝗽 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟲𝟯𝟲/𝘁𝗰𝗽 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟯𝟮𝟲𝟴/𝘁𝗰𝗽 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟯𝟮𝟲𝟵/𝘁𝗰𝗽 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟰𝟵𝟭𝟱𝟮-𝟲𝟱𝟱𝟯𝟱/𝘁𝗰𝗽
+Guarda en el firewall los puertos que usa un controlador de dominio.
+ 
+𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗿𝗲𝗹𝗼𝗮𝗱
+Activa las reglas guardadas.
+ 
+𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗹𝗶𝘀𝘁-𝗽𝗼𝗿𝘁𝘀
+Muestra los puertos abiertos.
+ 
+𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗱𝗶𝘀𝗮𝗯𝗹𝗲 --𝗻𝗼𝘄 𝘀𝗺𝗯
+Apaga el Samba viejo para que no use los mismos puertos.
+ 
+En el servidor: instalar Samba con soporte de dominio
+ 
+𝘀𝘂𝗱𝗼 𝗰𝘂𝗿𝗹 -𝗳𝘀𝘀𝗟 -𝗼 /𝗲𝘁𝗰/𝗽𝗸𝗶/𝗿𝗽𝗺-𝗴𝗽𝗴/𝗥𝗣𝗠-𝗚𝗣𝗚-𝗞𝗘𝗬-𝗧𝗜𝗦𝗦𝗔𝗠𝗕𝗔-𝟭𝟬 𝗵𝘁𝘁𝗽𝘀://𝘀𝗮𝗺𝗯𝗮.𝘁𝗿𝗮𝗻𝗾𝘂𝗶𝗹.𝗶𝘁/𝗥𝗣𝗠-𝗚𝗣𝗚-𝗞𝗘𝗬-𝗧𝗜𝗦𝗦𝗔𝗠𝗕𝗔-𝟭𝟬
+Descarga la clave con la que Tranquil IT firma sus paquetes.
+ 
+𝘀𝘂𝗱𝗼 𝗿𝗽𝗺 --𝗶𝗺𝗽𝗼𝗿𝘁 /𝗲𝘁𝗰/𝗽𝗸𝗶/𝗿𝗽𝗺-𝗴𝗽𝗴/𝗥𝗣𝗠-𝗚𝗣𝗚-𝗞𝗘𝗬-𝗧𝗜𝗦𝗦𝗔𝗠𝗕𝗔-𝟭𝟬
+Le dice al sistema que confíe en esa clave.
+ 
+𝘀𝗵𝗮𝟮𝟱𝟲𝘀𝘂𝗺 /𝗲𝘁𝗰/𝗽𝗸𝗶/𝗿𝗽𝗺-𝗴𝗽𝗴/𝗥𝗣𝗠-𝗚𝗣𝗚-𝗞𝗘𝗬-𝗧𝗜𝗦𝗦𝗔𝗠𝗕𝗔-𝟭𝟬
+Calcula la huella de la clave para comprobar que es la original.
+ 
+𝘀𝘂𝗱𝗼 𝘁𝗲𝗲 /𝗲𝘁𝗰/𝘆𝘂𝗺.𝗿𝗲𝗽𝗼𝘀.𝗱/𝘁𝗶𝘀𝘀𝗮𝗺𝗯𝗮.𝗿𝗲𝗽𝗼 > /𝗱𝗲𝘃/𝗻𝘂𝗹𝗹 << '𝗘𝗢𝗙'
+[𝘁𝗶𝘀-𝘀𝗮𝗺𝗯𝗮]
+𝗻𝗮𝗺𝗲=𝘁𝗶𝘀-𝘀𝗮𝗺𝗯𝗮
+𝗯𝗮𝘀𝗲𝘂𝗿𝗹=𝗵𝘁𝘁𝗽𝘀://𝘀𝗮𝗺𝗯𝗮.𝘁𝗿𝗮𝗻𝗾𝘂𝗶𝗹.𝗶𝘁/𝗿𝗲𝗱𝗵𝗮𝘁𝟭𝟬/𝘀𝗮𝗺𝗯𝗮-𝟰.𝟮𝟰/
+𝗴𝗽𝗴𝗰𝗵𝗲𝗰𝗸=𝟭
+𝗴𝗽𝗴𝗸𝗲𝘆=𝗳𝗶𝗹𝗲:///𝗲𝘁𝗰/𝗽𝗸𝗶/𝗿𝗽𝗺-𝗴𝗽𝗴/𝗥𝗣𝗠-𝗚𝗣𝗚-𝗞𝗘𝗬-𝗧𝗜𝗦𝗦𝗔𝗠𝗕𝗔-𝟭𝟬
+𝗽𝗿𝗶𝗼𝗿𝗶𝘁𝘆=𝟭
+𝗘𝗢𝗙
+Crea el archivo que le indica a dnf dónde está el repositorio de Tranquil IT.
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 -𝘆 𝘀𝗮𝗺𝗯𝗮 𝘀𝗮𝗺𝗯𝗮-𝗱𝗰 𝘀𝗮𝗺𝗯𝗮-𝘄𝗶𝗻𝗯𝗶𝗻𝗱 𝘀𝗮𝗺𝗯𝗮-𝘄𝗶𝗻𝗯𝗶𝗻𝗱-𝗰𝗹𝗶𝗲𝗻𝘁𝘀 𝘀𝗮𝗺𝗯𝗮-𝗰𝗹𝗶𝗲𝗻𝘁 𝗸𝗿𝗯𝟱-𝘄𝗼𝗿𝗸𝘀𝘁𝗮𝘁𝗶𝗼𝗻
+Instala Samba con soporte de controlador de dominio y las herramientas de Kerberos.
+ 
+𝗿𝗽𝗺 -𝗾 𝘀𝗮𝗺𝗯𝗮 𝘀𝗮𝗺𝗯𝗮-𝗱𝗰
+Confirma que los paquetes quedaron instalados.
+ 
+En el servidor: crear el dominio
+ 
+𝘀𝘂𝗱𝗼 𝗺𝘃 /𝗲𝘁𝗰/𝘀𝗮𝗺𝗯𝗮/𝘀𝗺𝗯.𝗰𝗼𝗻𝗳 /𝗲𝘁𝗰/𝘀𝗮𝗺𝗯𝗮/𝘀𝗺𝗯.𝗰𝗼𝗻𝗳.𝗯𝗮𝗸
+Aparta el smb.conf viejo para que el dominio cree el suyo.
+ 
+𝘀𝘂𝗱𝗼 𝘀𝗮𝗺𝗯𝗮-𝘁𝗼𝗼𝗹 𝗱𝗼𝗺𝗮𝗶𝗻 𝗽𝗿𝗼𝘃𝗶𝘀𝗶𝗼𝗻 --𝗿𝗲𝗮𝗹𝗺=𝗦𝗢𝟯.𝗜𝗡𝗘𝗧 --𝗱𝗼𝗺𝗮𝗶𝗻=𝗦𝗢𝟯 --𝘀𝗲𝗿𝘃𝗲𝗿-𝗿𝗼𝗹𝗲=𝗱𝗰 --𝗱𝗻𝘀-𝗯𝗮𝗰𝗸𝗲𝗻𝗱=𝗦𝗔𝗠𝗕𝗔_𝗜𝗡𝗧𝗘𝗥𝗡𝗔𝗟 --𝗮𝗱𝗺𝗶𝗻𝗽𝗮𝘀𝘀='𝗔𝗱𝗺𝗶𝗻𝟮𝟬𝟮𝟲*'
+Crea el dominio SO3.inet y convierte al servidor en su controlador.
+ 
+𝘀𝘂𝗱𝗼 𝘁𝗲𝗲 /𝗲𝘁𝗰/𝗸𝗿𝗯𝟱.𝗰𝗼𝗻𝗳 > /𝗱𝗲𝘃/𝗻𝘂𝗹𝗹 << '𝗘𝗢𝗙'
+[𝗹𝗶𝗯𝗱𝗲𝗳𝗮𝘂𝗹𝘁𝘀]
+  𝗱𝗲𝗳𝗮𝘂𝗹𝘁_𝗿𝗲𝗮𝗹𝗺 = 𝗦𝗢𝟯.𝗜𝗡𝗘𝗧
+  𝗱𝗻𝘀_𝗹𝗼𝗼𝗸𝘂𝗽_𝗸𝗱𝗰 = 𝗳𝗮𝗹𝘀𝗲
+  𝗱𝗻𝘀_𝗹𝗼𝗼𝗸𝘂𝗽_𝗿𝗲𝗮𝗹𝗺 = 𝗳𝗮𝗹𝘀𝗲
+ 
+[𝗿𝗲𝗮𝗹𝗺𝘀]
+  𝗦𝗢𝟯.𝗜𝗡𝗘𝗧 = {
+  𝗸𝗱𝗰 = 𝟭𝟮𝟳.𝟬.𝟬.𝟭
+  }
+𝗘𝗢𝗙
+Configura Kerberos para que use el reino SO3.INET y este mismo servidor como KDC.
+ 
+𝘀𝘂𝗱𝗼 𝗿𝗺 -𝗳 /𝘃𝗮𝗿/𝗹𝗶𝗯/𝘀𝗮𝗺𝗯𝗮/𝗽𝗿𝗶𝘃𝗮𝘁𝗲/𝗸𝗿𝗯𝟱.𝗰𝗼𝗻𝗳
+Borra la copia de Kerberos que generó Samba.
+ 
+𝘀𝘂𝗱𝗼 𝗹𝗻 -𝘀 /𝗲𝘁𝗰/𝗸𝗿𝗯𝟱.𝗰𝗼𝗻𝗳 /𝘃𝗮𝗿/𝗹𝗶𝗯/𝘀𝗮𝗺𝗯𝗮/𝗽𝗿𝗶𝘃𝗮𝘁𝗲/𝗸𝗿𝗯𝟱.𝗰𝗼𝗻𝗳
+Crea un acceso directo al archivo de Kerberos del sistema.
+ 
+𝘀𝘂𝗱𝗼 𝗻𝗺𝗰𝗹𝗶 𝗰𝗼𝗻 𝗺𝗼𝗱 𝗲𝗻𝘀𝟭𝟲𝟬 𝗶𝗽𝘃𝟰.𝗱𝗻𝘀 𝟭𝟮𝟳.𝟬.𝟬.𝟭 𝗶𝗽𝘃𝟰.𝗱𝗻𝘀-𝘀𝗲𝗮𝗿𝗰𝗵 𝘀𝗼𝟯.𝗶𝗻𝗲𝘁
+Hace que el servidor use su propio DNS y busque en so3.inet.
+ 
+𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗿𝗲𝘀𝘁𝗮𝗿𝘁 𝗡𝗲𝘁𝘄𝗼𝗿𝗸𝗠𝗮𝗻𝗮𝗴𝗲𝗿
+Reinicia la red para aplicar el cambio de DNS.
+ 
+𝗰𝗮𝘁 /𝗲𝘁𝗰/𝗿𝗲𝘀𝗼𝗹𝘃.𝗰𝗼𝗻𝗳
+Muestra el DNS que usa el servidor.
+ 
+𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗲𝗻𝗮𝗯𝗹𝗲 --𝗻𝗼𝘄 𝘀𝗮𝗺𝗯𝗮
+Enciende el controlador de dominio y lo deja arrancando siempre.
+ 
+𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗶𝘀-𝗮𝗰𝘁𝗶𝘃𝗲 𝘀𝗮𝗺𝗯𝗮
+Comprueba que el servicio está corriendo.
+ 
+𝗵𝗼𝘀𝘁 -𝘁 𝗦𝗥𝗩 _𝗹𝗱𝗮𝗽._𝘁𝗰𝗽.𝘀𝗼𝟯.𝗶𝗻𝗲𝘁
+Comprueba que el DNS del dominio anuncia el servicio LDAP.
+ 
+𝗸𝗶𝗻𝗶𝘁 𝗮𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝘁𝗼𝗿@𝗦𝗢𝟯.𝗜𝗡𝗘𝗧
+Pide un ticket de Kerberos como administrator.
+ 
+𝗸𝗹𝗶𝘀𝘁
+Muestra el ticket obtenido.
+ 
+𝘀𝗺𝗯𝗰𝗹𝗶𝗲𝗻𝘁 -𝗟 𝗹𝗼𝗰𝗮𝗹𝗵𝗼𝘀𝘁 -𝗨 𝗮𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝘁𝗼𝗿
+Lista los recursos compartidos del dominio (sysvol y netlogon).
+ 
+Punto 1 (final): Agregar lanegracubana a Samba (en el servidor)
+ 
+𝘀𝘂𝗱𝗼 𝘀𝗮𝗺𝗯𝗮-𝘁𝗼𝗼𝗹 𝗱𝗼𝗺𝗮𝗶𝗻 𝗽𝗮𝘀𝘀𝘄𝗼𝗿𝗱𝘀𝗲𝘁𝘁𝗶𝗻𝗴𝘀 𝘀𝗲𝘁 --𝗰𝗼𝗺𝗽𝗹𝗲𝘅𝗶𝘁𝘆=𝗼𝗳𝗳
+Permite contraseñas simples como la matrícula.
+ 
+𝘀𝘂𝗱𝗼 𝘀𝗮𝗺𝗯𝗮-𝘁𝗼𝗼𝗹 𝘂𝘀𝗲𝗿 𝗰𝗿𝗲𝗮𝘁𝗲 𝗹𝗮𝗻𝗲𝗴𝗿𝗮𝗰𝘂𝗯𝗮𝗻𝗮 𝟮𝟬𝟮𝟲𝟬𝟰𝟰𝟱
+Crea lanegracubana como usuario del dominio.
+ 
+𝘀𝘂𝗱𝗼 𝘀𝗮𝗺𝗯𝗮-𝘁𝗼𝗼𝗹 𝘂𝘀𝗲𝗿 𝗹𝗶𝘀𝘁
+Lista los usuarios del dominio para comprobar que aparece.
+ 
+Punto 3: Agregar la VM de Windows al dominio y autenticar con lanegracubana
+ 
+En Windows cliente: DNS
+ 
+Presiona Windows + R, escribe 𝗻𝗰𝗽𝗮.𝗰𝗽𝗹, abre las propiedades de IPv4 de Ethernet0 y pon como DNS preferido 192.168.243.10.
+Hace que Windows encuentre el dominio.
+ 
+𝗻𝘀𝗹𝗼𝗼𝗸𝘂𝗽 𝘀𝗼𝟯.𝗶𝗻𝗲𝘁
+Comprueba que Windows resuelve el dominio.
+ 
+En Windows cliente: unir al dominio
+ 
+Presiona Windows + R, escribe 𝘀𝘆𝘀𝗱𝗺.𝗰𝗽𝗹, ve a Nombre de equipo → Cambiar → Dominio, escribe so3.inet y usa administrator con Admin2026*.
+Une el equipo al dominio; luego reinicia.
+ 
+Al reiniciar, elige Otro usuario e inicia sesión con SO3\lanegracubana y 20260445.
+Autentica con el usuario de la práctica.
+ 
+En Windows cliente: verificar
+ 
+𝘄𝗵𝗼𝗮𝗺𝗶
+Muestra que la sesión es so3\lanegracubana.
+ 
+𝗲𝗰𝗵𝗼 %𝗟𝗢𝗚𝗢𝗡𝗦𝗘𝗥𝗩𝗘𝗥%
+Muestra que el servidor que te autenticó es el controlador Samba.
+ 
+En el servidor: verificar
+ 
+𝘀𝘂𝗱𝗼 𝘀𝗮𝗺𝗯𝗮-𝘁𝗼𝗼𝗹 𝗰𝗼𝗺𝗽𝘂𝘁𝗲𝗿 𝗹𝗶𝘀𝘁
+Muestra que el equipo Windows quedó registrado en el dominio.
