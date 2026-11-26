@@ -1,0 +1,176 @@
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗧𝗜𝗟𝗜𝗭𝗔𝗗𝗢𝗦 𝗣𝗔𝗥𝗔 𝗘𝗟 𝗟𝗔𝗕𝗢𝗥𝗔𝗧𝗢𝗥𝗜𝗢 𝗗𝗘𝗟 𝗠𝗢́𝗗𝗨𝗟𝗢 𝗩𝗜𝗜𝗜
+ 
+============================================================================================================================================================================================
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟭: 𝗜𝗡𝗦𝗧𝗔𝗟𝗔𝗖𝗜𝗢́𝗡 𝗬 𝗖𝗢𝗡𝗙𝗜𝗚𝗨𝗥𝗔𝗖𝗜𝗢́𝗡 𝗗𝗘 𝗗𝗢𝗖𝗞𝗘𝗥
+ 
+Paso 1: Instalar Docker en mi servidor
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 -𝘆 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 𝗱𝗻𝗳-𝗽𝗹𝘂𝗴𝗶𝗻𝘀-𝗰𝗼𝗿𝗲
+Instala el plugin que permite agregar repositorios externos con "dnf config-manager".
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗰𝗼𝗻𝗳𝗶𝗴-𝗺𝗮𝗻𝗮𝗴𝗲𝗿 --𝗮𝗱𝗱-𝗿𝗲𝗽𝗼 𝗵𝘁𝘁𝗽𝘀://𝗱𝗼𝘄𝗻𝗹𝗼𝗮𝗱.𝗱𝗼𝗰𝗸𝗲𝗿.𝗰𝗼𝗺/𝗹𝗶𝗻𝘂𝘅/𝗿𝗵𝗲𝗹/𝗱𝗼𝗰𝗸𝗲𝗿-𝗰𝗲.𝗿𝗲𝗽𝗼
+Agrega el repositorio oficial de Docker para RHEL.
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 𝗱𝗼𝗰𝗸𝗲𝗿-𝗰𝗲 𝗱𝗼𝗰𝗸𝗲𝗿-𝗰𝗲-𝗰𝗹𝗶 𝗰𝗼𝗻𝘁𝗮𝗶𝗻𝗲𝗿𝗱.𝗶𝗼 𝗱𝗼𝗰𝗸𝗲𝗿-𝗯𝘂𝗶𝗹𝗱𝘅-𝗽𝗹𝘂𝗴𝗶𝗻 𝗱𝗼𝗰𝗸𝗲𝗿-𝗰𝗼𝗺𝗽𝗼𝘀𝗲-𝗽𝗹𝘂𝗴𝗶𝗻
+Instala el motor de Docker, su comando docker y los componentes necesarios.
+ 
+𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗲𝗻𝗮𝗯𝗹𝗲 --𝗻𝗼𝘄 𝗱𝗼𝗰𝗸𝗲𝗿
+Inicia el servicio de Docker y lo deja activo en cada arranque del servidor.
+ 
+Paso 2: Descargar una imagen de NGINX desde Docker Hub
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗼𝗰𝗸𝗲𝗿 𝗽𝘂𝗹𝗹 𝗻𝗴𝗶𝗻𝘅
+Descarga la imagen oficial de NGINX desde Docker Hub.
+ 
+Paso 3: Crear el contenedor (puerto 8888→80 y volumen persistente)
+ 
+𝘀𝘂𝗱𝗼 𝗺𝗸𝗱𝗶𝗿 -𝗽 /𝗵𝗼𝗺𝗲/𝘄𝗲𝗯𝘀𝗶𝘁𝗲
+Crea la carpeta del host que se usará como volumen persistente.
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗼𝗰𝗸𝗲𝗿 𝗿𝘂𝗻 -𝗱 --𝗻𝗮𝗺𝗲 𝗻𝗴𝗶𝗻𝘅-𝘄𝗲𝗯 -𝗽 𝟴𝟴𝟴𝟴:𝟴𝟬 -𝘃 /𝗵𝗼𝗺𝗲/𝘄𝗲𝗯𝘀𝗶𝘁𝗲:/𝘂𝘀𝗿/𝘀𝗵𝗮𝗿𝗲/𝗻𝗴𝗶𝗻𝘅/𝗵𝘁𝗺𝗹:𝗭 𝗻𝗴𝗶𝗻𝘅
+Crea y arranca en segundo plano el contenedor de NGINX, redirige el puerto 8888 del host al 80 del contenedor y monta /home/website en /usr/share/nginx/html (el :Z permite el acceso a SELinux).
+ 
+Paso 4: Crear index.html y copiarlo al volumen
+ 
+𝗻𝗮𝗻𝗼 ~/𝗶𝗻𝗱𝗲𝘅.𝗵𝘁𝗺𝗹
+Abre el editor para crear la página HTML con tu nombre y matrícula.
+ 
+𝘀𝘂𝗱𝗼 𝗰𝗽 ~/𝗶𝗻𝗱𝗲𝘅.𝗵𝘁𝗺𝗹 /𝗵𝗼𝗺𝗲/𝘄𝗲𝗯𝘀𝗶𝘁𝗲/
+Copia la página a la carpeta del volumen persistente para que el contenedor la muestre.
+ 
+Paso 5: Visualizar la página en el navegador
+ 
+𝗵𝘁𝘁𝗽://𝟭𝟮𝟳.𝟬.𝟬.𝟭:𝟴𝟴𝟴𝟴
+Dirección que se abre en el navegador para ver la página con tu nombre y matrícula.
+ 
+============================================================================================================================================================================================
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟮: 𝗜𝗡𝗦𝗧𝗔𝗟𝗔𝗖𝗜𝗢́𝗡 𝗗𝗘 𝗣𝗢𝗥𝗧𝗔𝗜𝗡𝗘𝗥
+ 
+Paso 1: Descargar desde Docker Hub una imagen de Portainer
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗼𝗰𝗸𝗲𝗿 𝗽𝘂𝗹𝗹 𝗽𝗼𝗿𝘁𝗮𝗶𝗻𝗲𝗿/𝗽𝗼𝗿𝘁𝗮𝗶𝗻𝗲𝗿-𝗰𝗲:𝗹𝘁𝘀
+Descarga desde Docker Hub la imagen de Portainer Community Edition y la guarda en tu máquina.
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗼𝗰𝗸𝗲𝗿 𝗶𝗺𝗮𝗴𝗲𝘀
+Lista las imágenes guardadas en tu máquina, para comprobar que la de Portainer ya está.
+ 
+Paso 2: Crear el contenedor y mapear los puertos
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗼𝗰𝗸𝗲𝗿 𝘃𝗼𝗹𝘂𝗺𝗲 𝗰𝗿𝗲𝗮𝘁𝗲 𝗽𝗼𝗿𝘁𝗮𝗶𝗻𝗲𝗿_𝗱𝗮𝘁𝗮
+Crea el volumen portainer_data, donde Portainer guardará su información para que no se pierda si el contenedor se borra.
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗼𝗰𝗸𝗲𝗿 𝗿𝘂𝗻 -𝗱 -𝗽 𝟴𝟬𝟬𝟬:𝟴𝟬𝟬𝟬 -𝗽 𝟵𝟬𝟬𝟬:𝟵𝟬𝟬𝟬 -𝗽 𝟵𝟰𝟰𝟯:𝟵𝟰𝟰𝟯 --𝗻𝗮𝗺𝗲 𝗽𝗼𝗿𝘁𝗮𝗶𝗻𝗲𝗿 --𝗿𝗲𝘀𝘁𝗮𝗿𝘁=𝗮𝗹𝘄𝗮𝘆𝘀 -𝘃 /𝘃𝗮𝗿/𝗿𝘂𝗻/𝗱𝗼𝗰𝗸𝗲𝗿.𝘀𝗼𝗰𝗸:/𝘃𝗮𝗿/𝗿𝘂𝗻/𝗱𝗼𝗰𝗸𝗲𝗿.𝘀𝗼𝗰𝗸 -𝘃 𝗽𝗼𝗿𝘁𝗮𝗶𝗻𝗲𝗿_𝗱𝗮𝘁𝗮:/𝗱𝗮𝘁𝗮 𝗽𝗼𝗿𝘁𝗮𝗶𝗻𝗲𝗿/𝗽𝗼𝗿𝘁𝗮𝗶𝗻𝗲𝗿-𝗰𝗲:𝗹𝘁𝘀
+Crea y arranca en segundo plano el contenedor de Portainer, mapeando los puertos 8000, 9000 y 9443 del contenedor a los mismos puertos del host, conectando el socket de Docker y montando el volumen de datos.
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗼𝗰𝗸𝗲𝗿 𝗽𝘀
+Muestra los contenedores que están corriendo, para verificar que Portainer está activo y con los puertos mapeados.
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗼𝗰𝗸𝗲𝗿 𝗿𝗲𝘀𝘁𝗮𝗿𝘁 𝗽𝗼𝗿𝘁𝗮𝗶𝗻𝗲𝗿
+Reinicia el contenedor de Portainer para que el temporizador de 5 minutos para crear el usuario administrador empiece de cero justo antes de entrar al navegador.
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗼𝗰𝗸𝗲𝗿 𝗹𝗼𝗴𝘀 𝗽𝗼𝗿𝘁𝗮𝗶𝗻𝗲𝗿
+Muestra los registros del contenedor, donde aparece el setup_token que se necesita para crear el usuario administrador. Si hay más de uno, se usa el último.
+ 
+Paso 3: Ingresar a la interfaz de Portainer y vincularla con el Docker Engine local
+ 
+Este paso se hace desde el navegador, sin comandos:
+ 
+1. Entrar a 𝗵𝘁𝘁𝗽𝘀://𝟭𝟮𝟳.𝟬.𝟬.𝟭:𝟵𝟰𝟰𝟯.
+2. Aceptar la advertencia del certificado autofirmado (Advanced y luego Proceed to 127.0.0.1:9443 (Risky)).
+3. Crear el usuario admin con una contraseña de mínimo 12 caracteres y pegar el Setup token. Clic en Create user.
+4. Si aparece Set up Edge Compute, hacer clic en Skip.
+5. Seleccionar el entorno local, que es el Docker Engine de la máquina. Debe aparecer en estado Up.
+ 
+Paso 4: Detener el contenedor de NGINX desde Containers y mostrar el resultado en el navegador
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗼𝗰𝗸𝗲𝗿 𝗽𝘀 -𝗮
+Lista todos los contenedores, corriendo o detenidos, para confirmar que nginx-web existe y está corriendo antes de detenerlo (y que quedó detenido después).
+ 
+Desde el navegador:
+ 
+1. Abrir 𝗵𝘁𝘁𝗽://𝟭𝟮𝟳.𝟬.𝟬.𝟭:𝟴𝟴𝟴𝟴 y mostrar la página "Welcome to nginx!".
+2. En Portainer, ir a local, luego Containers, marcar nginx-web y hacer clic en Stop.
+3. Recargar 𝗵𝘁𝘁𝗽://𝟭𝟮𝟳.𝟬.𝟬.𝟭:𝟴𝟴𝟴𝟴 con F5 y mostrar que aparece "Unable to connect".
+ 
+============================================================================================================================================================================================
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟯: 𝗗𝗘𝗦𝗣𝗟𝗜𝗘𝗚𝗨𝗘 𝗗𝗘 𝗖𝗢𝗡𝗧𝗘𝗡𝗘𝗗𝗢𝗥 𝗗𝗘 𝗪𝗢𝗥𝗗𝗣𝗥𝗘𝗦𝗦 𝗨𝗧𝗜𝗟𝗜𝗭𝗔𝗡𝗗𝗢 𝗗𝗢𝗖𝗞𝗘𝗥-𝗖𝗢𝗠𝗣𝗢𝗦𝗘
+ 
+Paso 1: Realizar el proceso de instalación de Docker Compose
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 𝗱𝗼𝗰𝗸𝗲𝗿-𝗰𝗼𝗺𝗽𝗼𝘀𝗲-𝗽𝗹𝘂𝗴𝗶𝗻 -𝘆
+Instala el plugin de Docker Compose desde el repositorio de Docker.
+ 
+𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗲𝗻𝗮𝗯𝗹𝗲 --𝗻𝗼𝘄 𝗱𝗼𝗰𝗸𝗲𝗿
+Inicia el servicio de Docker y lo deja activado para que arranque con la máquina.
+ 
+𝗱𝗼𝗰𝗸𝗲𝗿 𝗰𝗼𝗺𝗽𝗼𝘀𝗲 𝘃𝗲𝗿𝘀𝗶𝗼𝗻
+Muestra la versión instalada de Docker Compose para confirmar que quedó bien instalado.
+ 
+Paso 2: Crear el archivo docker-compose.yml con las variables de entorno, un contenedor para la BD y uno para WordPress
+ 
+𝗺𝗸𝗱𝗶𝗿 ~/𝘄𝗼𝗿𝗱𝗽𝗿𝗲𝘀𝘀
+Crea la carpeta donde se guarda el proyecto.
+ 
+𝗰𝗱 ~/𝘄𝗼𝗿𝗱𝗽𝗿𝗲𝘀𝘀
+Entra a la carpeta del proyecto.
+ 
+𝗻𝗮𝗻𝗼 𝗱𝗼𝗰𝗸𝗲𝗿-𝗰𝗼𝗺𝗽𝗼𝘀𝗲.𝘆𝗺𝗹
+Abre el editor para crear el archivo que describe los dos contenedores. Contenido del archivo:
+ 
+𝘀𝗲𝗿𝘃𝗶𝗰𝗲𝘀:
+  𝗱𝗯:
+    𝗶𝗺𝗮𝗴𝗲: 𝗺𝘆𝘀𝗾𝗹:𝟴.𝟬
+    𝗰𝗼𝗻𝘁𝗮𝗶𝗻𝗲𝗿_𝗻𝗮𝗺𝗲: 𝘄𝗼𝗿𝗱𝗽𝗿𝗲𝘀𝘀_𝗱𝗯
+    𝗿𝗲𝘀𝘁𝗮𝗿𝘁: 𝗮𝗹𝘄𝗮𝘆𝘀
+    𝗲𝗻𝘃𝗶𝗿𝗼𝗻𝗺𝗲𝗻𝘁:
+      𝗠𝗬𝗦𝗤𝗟_𝗥𝗢𝗢𝗧_𝗣𝗔𝗦𝗦𝗪𝗢𝗥𝗗: 𝟭𝟮𝟯𝟰𝟱𝟲
+      𝗠𝗬𝗦𝗤𝗟_𝗗𝗔𝗧𝗔𝗕𝗔𝗦𝗘: 𝘄𝗼𝗿𝗱𝗽𝗿𝗲𝘀𝘀
+      𝗠𝗬𝗦𝗤𝗟_𝗨𝗦𝗘𝗥: 𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮
+      𝗠𝗬𝗦𝗤𝗟_𝗣𝗔𝗦𝗦𝗪𝗢𝗥𝗗: 𝟭𝟮𝟯𝟰𝟱𝟲
+    𝘃𝗼𝗹𝘂𝗺𝗲𝘀:
+      - 𝗱𝗯_𝗱𝗮𝘁𝗮:/𝘃𝗮𝗿/𝗹𝗶𝗯/𝗺𝘆𝘀𝗾𝗹
+ 
+  𝘄𝗼𝗿𝗱𝗽𝗿𝗲𝘀𝘀:
+    𝗶𝗺𝗮𝗴𝗲: 𝘄𝗼𝗿𝗱𝗽𝗿𝗲𝘀𝘀:𝗹𝗮𝘁𝗲𝘀𝘁
+    𝗰𝗼𝗻𝘁𝗮𝗶𝗻𝗲𝗿_𝗻𝗮𝗺𝗲: 𝘄𝗼𝗿𝗱𝗽𝗿𝗲𝘀𝘀_𝗮𝗽𝗽
+    𝗿𝗲𝘀𝘁𝗮𝗿𝘁: 𝗮𝗹𝘄𝗮𝘆𝘀
+    𝗱𝗲𝗽𝗲𝗻𝗱𝘀_𝗼𝗻:
+      - 𝗱𝗯
+    𝗽𝗼𝗿𝘁𝘀:
+      - "𝟴𝟬𝟴𝟬:𝟴𝟬"
+    𝗲𝗻𝘃𝗶𝗿𝗼𝗻𝗺𝗲𝗻𝘁:
+      𝗪𝗢𝗥𝗗𝗣𝗥𝗘𝗦𝗦_𝗗𝗕_𝗛𝗢𝗦𝗧: 𝗱𝗯:𝟯𝟯𝟬𝟲
+      𝗪𝗢𝗥𝗗𝗣𝗥𝗘𝗦𝗦_𝗗𝗕_𝗨𝗦𝗘𝗥: 𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮
+      𝗪𝗢𝗥𝗗𝗣𝗥𝗘𝗦𝗦_𝗗𝗕_𝗣𝗔𝗦𝗦𝗪𝗢𝗥𝗗: 𝟭𝟮𝟯𝟰𝟱𝟲
+      𝗪𝗢𝗥𝗗𝗣𝗥𝗘𝗦𝗦_𝗗𝗕_𝗡𝗔𝗠𝗘: 𝘄𝗼𝗿𝗱𝗽𝗿𝗲𝘀𝘀
+    𝘃𝗼𝗹𝘂𝗺𝗲𝘀:
+      - 𝘄𝗽_𝗱𝗮𝘁𝗮:/𝘃𝗮𝗿/𝘄𝘄𝘄/𝗵𝘁𝗺𝗹
+ 
+𝘃𝗼𝗹𝘂𝗺𝗲𝘀:
+  𝗱𝗯_𝗱𝗮𝘁𝗮:
+  𝘄𝗽_𝗱𝗮𝘁𝗮:
+ 
+Para guardar y salir: Ctrl + O, Enter, Ctrl + X.
+ 
+𝗰𝗮𝘁 𝗱𝗼𝗰𝗸𝗲𝗿-𝗰𝗼𝗺𝗽𝗼𝘀𝗲.𝘆𝗺𝗹
+Muestra el contenido del archivo para verificar que quedó bien guardado.
+ 
+Paso 3: Realizar el despliegue de los contenedores utilizando docker compose
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗼𝗰𝗸𝗲𝗿 𝗰𝗼𝗺𝗽𝗼𝘀𝗲 𝘂𝗽 -𝗱
+Descarga las imágenes, crea la red y los volúmenes, y arranca los contenedores de la base de datos y de WordPress en segundo plano.
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗼𝗰𝗸𝗲𝗿 𝗰𝗼𝗺𝗽𝗼𝘀𝗲 𝗽𝘀
+Lista los contenedores del proyecto y su estado para confirmar que están corriendo.
+ 
+Paso 4: Ingresar mediante el navegador y configurar WordPress para su correcto uso
+ 
+𝗵𝘁𝘁𝗽://𝗹𝗼𝗰𝗮𝗹𝗵𝗼𝘀𝘁:𝟴𝟬𝟴𝟬
+Dirección que se abre en el navegador de la VM para llegar a la pantalla de instalación de WordPress.
+ 
+Pasos en el navegador:
+ 
+1. Elegir el idioma Español y pulsar Continuar.
+2. Llenar el título del sitio, usuario valentina, contraseña 123456 y correo.
+3. Pulsar Instalar WordPress.
+4. Pulsar Acceder e iniciar sesión para ver el panel de administración.
