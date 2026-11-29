@@ -1,0 +1,291 @@
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗧𝗜𝗟𝗜𝗭𝗔𝗗𝗢𝗦 𝗣𝗔𝗥𝗔 𝗘𝗟 𝗟𝗔𝗕𝗢𝗥𝗔𝗧𝗢𝗥𝗜𝗢 𝗗𝗘𝗟 𝗠𝗢́𝗗𝗨𝗟𝗢 𝗜𝗫
+ 
+============================================================================================================================================================================================
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟭: 𝗜𝗡𝗦𝗧𝗔𝗟𝗔𝗖𝗜𝗢́𝗡 𝗗𝗘 𝗪𝗘𝗕𝗠𝗜𝗡
+ 
+Paso 1: Instalar Webmin
+ 
+𝗰𝘂𝗿𝗹 -𝗼 𝘄𝗲𝗯𝗺𝗶𝗻-𝘀𝗲𝘁𝘂𝗽-𝗿𝗲𝗽𝗼.𝘀𝗵 𝗵𝘁𝘁𝗽𝘀://𝗿𝗮𝘄.𝗴𝗶𝘁𝗵𝘂𝗯𝘂𝘀𝗲𝗿𝗰𝗼𝗻𝘁𝗲𝗻𝘁.𝗰𝗼𝗺/𝘄𝗲𝗯𝗺𝗶𝗻/𝘄𝗲𝗯𝗺𝗶𝗻/𝗺𝗮𝘀𝘁𝗲𝗿/𝘄𝗲𝗯𝗺𝗶𝗻-𝘀𝗲𝘁𝘂𝗽-𝗿𝗲𝗽𝗼.𝘀𝗵
+Descarga el script que configura el repositorio de Webmin.
+ 
+𝘀𝘂𝗱𝗼 𝘀𝗵 𝘄𝗲𝗯𝗺𝗶𝗻-𝘀𝗲𝘁𝘂𝗽-𝗿𝗲𝗽𝗼.𝘀𝗵
+Ejecuta el script para agregar el repositorio de Webmin.
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 -𝘆 𝘄𝗲𝗯𝗺𝗶𝗻
+Instala Webmin con sus dependencias.
+ 
+𝘀𝘂𝗱𝗼 𝗽𝗮𝘀𝘀𝘄𝗱 𝗿𝗼𝗼𝘁
+(Solo si lo usaste) Asigna una contraseña al usuario root para entrar a Webmin.
+ 
+𝗵𝘁𝘁𝗽𝘀://𝗹𝗼𝗰𝗮𝗹𝗵𝗼𝘀𝘁:𝟭𝟬𝟬𝟬𝟬
+Dirección que se abre en el navegador para entrar a Webmin. Es una dirección, no un comando.
+ 
+Paso 2: Opciones de administración
+ 
+En estos pasos no se utilizaron comandos, porque todo se hace desde la web de Webmin.
+ 
+Administración de usuarios: crear y eliminar una cuenta
+System → Users and Groups
+Se crea el usuario prueba y luego se elimina.
+ 
+Gestión de servicios: iniciar, detener y reiniciar
+System → Bootup and Shutdown
+Se detiene, inicia y reinicia el servicio SSH (sshd.service).
+ 
+Configuración de red: IP estática
+Networking → Network Configuration → Network Interfaces
+Se asigna la IP 192.168.50.10 a la interfaz ens224.
+ 
+Administración de software: actualizar, instalar y eliminar
+System → Software Package Updates: actualiza el paquete expat.
+System → Software Packages: instala y elimina la herramienta tree.
+ 
+Gestión de archivos y directorios: explorar, editar y eliminar
+Tools → File Manager
+Se explora /home/valentina, se crea prueba.txt, se edita y se elimina.
+ 
+Monitorización del sistema: memoria, procesador y almacenamiento
+Dashboard
+Muestra el uso del procesador, la memoria y el almacenamiento.
+ 
+============================================================================================================================================================================================
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟮: 𝗗𝗘𝗦𝗣𝗟𝗜𝗘𝗚𝗨𝗘 𝗗𝗘 𝗨𝗡𝗔 𝗩𝗠 𝗖𝗢𝗡 𝗧𝗘𝗥𝗥𝗔𝗙𝗢𝗥𝗠 𝗘𝗡 𝗗𝗜𝗚𝗜𝗧𝗔𝗟𝗢𝗖𝗘𝗔𝗡
+ 
+Paso 1: Instalar Terraform en la VM Server
+ 
+𝗰𝘂𝗿𝗹 -𝗢 𝗵𝘁𝘁𝗽𝘀://𝗿𝗲𝗹𝗲𝗮𝘀𝗲𝘀.𝗵𝗮𝘀𝗵𝗶𝗰𝗼𝗿𝗽.𝗰𝗼𝗺/𝘁𝗲𝗿𝗿𝗮𝗳𝗼𝗿𝗺/𝟭.𝟭𝟳.𝟮/𝘁𝗲𝗿𝗿𝗮𝗳𝗼𝗿𝗺_𝟭.𝟭𝟳.𝟮_𝗹𝗶𝗻𝘂𝘅_𝗮𝗺𝗱𝟲𝟰.𝘇𝗶𝗽
+Descarga el archivo comprimido de Terraform desde el sitio oficial de HashiCorp.
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 -𝘆 𝘂𝗻𝘇𝗶𝗽
+Instala el programa necesario para descomprimir archivos .zip.
+ 
+𝘂𝗻𝘇𝗶𝗽 𝘁𝗲𝗿𝗿𝗮𝗳𝗼𝗿𝗺_𝟭.𝟭𝟳.𝟮_𝗹𝗶𝗻𝘂𝘅_𝗮𝗺𝗱𝟲𝟰.𝘇𝗶𝗽
+Descomprime el archivo y extrae el programa terraform.
+ 
+𝘀𝘂𝗱𝗼 𝗺𝘃 𝘁𝗲𝗿𝗿𝗮𝗳𝗼𝗿𝗺 /𝘂𝘀𝗿/𝗹𝗼𝗰𝗮𝗹/𝗯𝗶𝗻/
+Mueve Terraform a una carpeta del sistema para poder ejecutarlo desde cualquier ubicación.
+ 
+𝘁𝗲𝗿𝗿𝗮𝗳𝗼𝗿𝗺 -𝘃𝗲𝗿𝘀𝗶𝗼𝗻
+Muestra la versión instalada y confirma que Terraform quedó bien instalado.
+ 
+Paso 2: Desplegar la VM en DigitalOcean con Terraform
+ 
+𝗿𝗲𝗮𝗱 -𝘀 -𝗽 "𝗧𝗼𝗸𝗲𝗻 𝗱𝗲 𝗗𝗶𝗴𝗶𝘁𝗮𝗹𝗢𝗰𝗲𝗮𝗻: " 𝗗𝗜𝗚𝗜𝗧𝗔𝗟𝗢𝗖𝗘𝗔𝗡_𝗧𝗢𝗞𝗘𝗡
+Pide el token de DigitalOcean y lo guarda en una variable sin mostrarlo en pantalla.
+ 
+𝗲𝘅𝗽𝗼𝗿𝘁 𝗗𝗜𝗚𝗜𝗧𝗔𝗟𝗢𝗖𝗘𝗔𝗡_𝗧𝗢𝗞𝗘𝗡
+Hace que la variable del token esté disponible para Terraform.
+ 
+[ -𝗻 "$𝗗𝗜𝗚𝗜𝗧𝗔𝗟𝗢𝗖𝗘𝗔𝗡_𝗧𝗢𝗞𝗘𝗡" ] && 𝗲𝗰𝗵𝗼 "𝗧𝗼𝗸𝗲𝗻 𝗰𝗮𝗿𝗴𝗮𝗱𝗼"
+Comprueba que el token se guardó, sin mostrarlo.
+ 
+𝗺𝗸𝗱𝗶𝗿 ~/𝘁𝗲𝗿𝗿𝗮𝗳𝗼𝗿𝗺-𝗼𝘀𝟯
+Crea la carpeta de trabajo para los archivos de la práctica.
+ 
+𝗰𝗱 ~/𝘁𝗲𝗿𝗿𝗮𝗳𝗼𝗿𝗺-𝗼𝘀𝟯
+Entra a la carpeta de trabajo.
+ 
+𝗰𝗮𝘁 > 𝗺𝗮𝗶𝗻.𝘁𝗳 <<'𝗘𝗢𝗙'
+Crea el archivo main.tf, que describe la VM con las especificaciones de la práctica (imagen, nombre, región, tamaño y llave SSH). El contenido que escribes hasta EOF es este:
+ 
+𝘁𝗲𝗿𝗿𝗮𝗳𝗼𝗿𝗺 {
+  𝗿𝗲𝗾𝘂𝗶𝗿𝗲𝗱_𝗽𝗿𝗼𝘃𝗶𝗱𝗲𝗿𝘀 {
+    𝗱𝗶𝗴𝗶𝘁𝗮𝗹𝗼𝗰𝗲𝗮𝗻 = {
+      𝘀𝗼𝘂𝗿𝗰𝗲  = "𝗱𝗶𝗴𝗶𝘁𝗮𝗹𝗼𝗰𝗲𝗮𝗻/𝗱𝗶𝗴𝗶𝘁𝗮𝗹𝗼𝗰𝗲𝗮𝗻"
+      𝘃𝗲𝗿𝘀𝗶𝗼𝗻 = "~> 𝟮.𝟬"
+    }
+  }
+}
+ 
+𝗽𝗿𝗼𝘃𝗶𝗱𝗲𝗿 "𝗱𝗶𝗴𝗶𝘁𝗮𝗹𝗼𝗰𝗲𝗮𝗻" {}
+ 
+𝗿𝗲𝘀𝗼𝘂𝗿𝗰𝗲 "𝗱𝗶𝗴𝗶𝘁𝗮𝗹𝗼𝗰𝗲𝗮𝗻_𝘀𝘀𝗵_𝗸𝗲𝘆" "𝗹𝗹𝗮𝘃𝗲_𝗮𝗻𝘀𝗶𝗯𝗹𝗲" {
+  𝗻𝗮𝗺𝗲       = "𝗹𝗹𝗮𝘃𝗲-𝘀𝗲𝗿𝘃𝗶𝗱𝗼𝗿-𝗮𝗻𝘀𝗶𝗯𝗹𝗲"
+  𝗽𝘂𝗯𝗹𝗶𝗰_𝗸𝗲𝘆 = 𝗳𝗶𝗹𝗲("~/.𝘀𝘀𝗵/𝗶𝗱_𝗿𝘀𝗮.𝗽𝘂𝗯")
+}
+ 
+𝗿𝗲𝘀𝗼𝘂𝗿𝗰𝗲 "𝗱𝗶𝗴𝗶𝘁𝗮𝗹𝗼𝗰𝗲𝗮𝗻_𝗱𝗿𝗼𝗽𝗹𝗲𝘁" "𝗼𝘀𝟯𝘃𝗺" {
+  𝗶𝗺𝗮𝗴𝗲    = "𝘂𝗯𝘂𝗻𝘁𝘂-𝟮𝟮-𝟬𝟰-𝘅𝟲𝟰"
+  𝗻𝗮𝗺𝗲     = "𝗢𝗦𝟯𝘃𝗺"
+  𝗿𝗲𝗴𝗶𝗼𝗻   = "𝗻𝘆𝗰𝟭"
+  𝘀𝗶𝘇𝗲     = "𝘀-𝟭𝘃𝗰𝗽𝘂-𝟭𝗴𝗯"
+  𝘀𝘀𝗵_𝗸𝗲𝘆𝘀 = [𝗱𝗶𝗴𝗶𝘁𝗮𝗹𝗼𝗰𝗲𝗮𝗻_𝘀𝘀𝗵_𝗸𝗲𝘆.𝗹𝗹𝗮𝘃𝗲_𝗮𝗻𝘀𝗶𝗯𝗹𝗲.𝗳𝗶𝗻𝗴𝗲𝗿𝗽𝗿𝗶𝗻𝘁]
+}
+ 
+𝗼𝘂𝘁𝗽𝘂𝘁 "𝗶𝗽_𝘃𝗺" {
+  𝘃𝗮𝗹𝘂𝗲 = 𝗱𝗶𝗴𝗶𝘁𝗮𝗹𝗼𝗰𝗲𝗮𝗻_𝗱𝗿𝗼𝗽𝗹𝗲𝘁.𝗼𝘀𝟯𝘃𝗺.𝗶𝗽𝘃𝟰_𝗮𝗱𝗱𝗿𝗲𝘀𝘀
+}
+𝗘𝗢𝗙
+ 
+𝘁𝗲𝗿𝗿𝗮𝗳𝗼𝗿𝗺 𝗶𝗻𝗶𝘁
+Prepara la carpeta y descarga el provider de DigitalOcean.
+ 
+𝘁𝗲𝗿𝗿𝗮𝗳𝗼𝗿𝗺 𝗽𝗹𝗮𝗻
+Muestra lo que Terraform va a crear, sin crear nada todavía.
+ 
+𝘁𝗲𝗿𝗿𝗮𝗳𝗼𝗿𝗺 𝗮𝗽𝗽𝗹𝘆
+Crea la llave SSH y la VM en DigitalOcean. Pide confirmación escribiendo yes y al final muestra la IP de la VM (67.205.151.7).
+ 
+Paso 3: Validar la creación de la VM por SSH
+ 
+𝘀𝘀𝗵 𝗿𝗼𝗼𝘁@𝟲𝟳.𝟮𝟬𝟱.𝟭𝟱𝟭.𝟳
+Se conecta de forma remota a la VM de DigitalOcean usando tu llave SSH.
+ 
+𝗵𝗼𝘀𝘁𝗻𝗮𝗺𝗲
+Muestra el nombre de la máquina; debe aparecer OS3vm, que confirma que es la VM creada.
+ 
+𝗲𝘅𝗶𝘁
+Cierra la sesión SSH y regresa a tu VM RHEL.
+ 
+Paso 4: Validar la creación de la VM en el portal web de DigitalOcean
+ 
+Este paso se hace en el navegador y no lleva comandos. Entra a cloud.digitalocean.com → Droplets y verifica que aparezca OS3vm con región NYC1, imagen Ubuntu 22.04 x64, tamaño 1 vCPU / 1 GB y la IP 67.205.151.7.
+ 
+============================================================================================================================================================================================
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟯: 𝗜𝗡𝗦𝗧𝗔𝗟𝗔𝗖𝗜𝗢́𝗡 𝗗𝗘 𝗔𝗡𝗦𝗜𝗕𝗟𝗘
+ 
+Paso 1: Instalar Ansible en la VM-Server con todas sus dependencias [Server]
+ 
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 -𝘆 𝗮𝗻𝘀𝗶𝗯𝗹𝗲-𝗰𝗼𝗿𝗲 𝗽𝘆𝘁𝗵𝗼𝗻𝟯-𝗽𝗶𝗽
+Instala Ansible (el controller) y pip, el instalador de librerías de Python.
+ 
+𝗽𝗶𝗽𝟯 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 --𝘂𝘀𝗲𝗿 𝗽𝘆𝘄𝗶𝗻𝗿𝗺
+Instala la librería de Python que permite a Ansible conectarse a Windows por WinRM.
+ 
+𝗮𝗻𝘀𝗶𝗯𝗹𝗲-𝗴𝗮𝗹𝗮𝘅𝘆 𝗰𝗼𝗹𝗹𝗲𝗰𝘁𝗶𝗼𝗻 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 𝗮𝗻𝘀𝗶𝗯𝗹𝗲.𝘄𝗶𝗻𝗱𝗼𝘄𝘀
+Instala la colección de módulos de Ansible para Windows, que incluye win_ping. Sin ella, Ansible no puede ejecutar módulos en Windows.
+ 
+Paso 2: Configurar ambos clientes para que sean compatibles con el controller
+ 
+Windows [PowerShell como administrador]
+ 
+𝗘𝗻𝗮𝗯𝗹𝗲-𝗣𝗦𝗥𝗲𝗺𝗼𝘁𝗶𝗻𝗴 -𝗙𝗼𝗿𝗰𝗲 -𝗦𝗸𝗶𝗽𝗡𝗲𝘁𝘄𝗼𝗿𝗸𝗣𝗿𝗼𝗳𝗶𝗹𝗲𝗖𝗵𝗲𝗰𝗸
+Activa WinRM, el servicio con el que Ansible controla Windows. Crea el escucha en el puerto 5985 y abre el firewall.
+ 
+Linux (droplet): no requiere comandos. Ubuntu ya trae Python 3.10 y SSH activo, que es lo único que Ansible necesita.
+ 
+Paso 3: Crear el usuario ansible con permisos de administrador
+ 
+Linux (droplet) [Server]
+ 
+𝘀𝘀𝗵 𝗿𝗼𝗼𝘁@𝟲𝟳.𝟮𝟬𝟱.𝟭𝟱𝟭.𝟳 "𝗮𝗱𝗱𝘂𝘀𝗲𝗿 --𝗱𝗶𝘀𝗮𝗯𝗹𝗲𝗱-𝗽𝗮𝘀𝘀𝘄𝗼𝗿𝗱 --𝗴𝗲𝗰𝗼𝘀 '' 𝗮𝗻𝘀𝗶𝗯𝗹𝗲 && 𝗲𝗰𝗵𝗼 '𝗮𝗻𝘀𝗶𝗯𝗹𝗲 𝗔𝗟𝗟=(𝗔𝗟𝗟) 𝗡𝗢𝗣𝗔𝗦𝗦𝗪𝗗:𝗔𝗟𝗟' > /𝗲𝘁𝗰/𝘀𝘂𝗱𝗼𝗲𝗿𝘀.𝗱/𝗮𝗻𝘀𝗶𝗯𝗹𝗲 && 𝗰𝗵𝗺𝗼𝗱 𝟰𝟰𝟬 /𝗲𝘁𝗰/𝘀𝘂𝗱𝗼𝗲𝗿𝘀.𝗱/𝗮𝗻𝘀𝗶𝗯𝗹𝗲"
+Entra al droplet como root, crea el usuario ansible sin contraseña y le da permisos de sudoers sin pedir clave.
+ 
+Windows [PowerShell como administrador]
+ 
+𝗻𝗲𝘁 𝘂𝘀𝗲𝗿 𝗮𝗻𝘀𝗶𝗯𝗹𝗲 "𝗔𝗻𝘀𝗶𝗯𝗹𝗲𝟮𝟬𝟮𝟲!" /𝗮𝗱𝗱
+Crea el usuario local ansible con su contraseña.
+ 
+𝗻𝗲𝘁 𝗹𝗼𝗰𝗮𝗹𝗴𝗿𝗼𝘂𝗽 𝗔𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝗱𝗼𝗿𝗲𝘀 𝗮𝗻𝘀𝗶𝗯𝗹𝗲 /𝗮𝗱𝗱
+Agrega al usuario ansible al grupo de administradores.
+ 
+Paso 4: Inicio de sesión por SSH con par de llaves sin contraseña [Server]
+ 
+𝘀𝘀𝗵-𝗸𝗲𝘆𝗴𝗲𝗻 -𝘁 𝗲𝗱𝟮𝟱𝟱𝟭𝟵 -𝗡 "" -𝗳 ~/.𝘀𝘀𝗵/𝗶𝗱_𝗲𝗱𝟮𝟱𝟱𝟭𝟵
+Crea el par de llaves (privada y pública) con contraseña vacía.
+ 
+𝗰𝗮𝘁 ~/.𝘀𝘀𝗵/𝗶𝗱_𝗲𝗱𝟮𝟱𝟱𝟭𝟵.𝗽𝘂𝗯 | 𝘀𝘀𝗵 𝗿𝗼𝗼𝘁@𝟲𝟳.𝟮𝟬𝟱.𝟭𝟱𝟭.𝟳 "𝗺𝗸𝗱𝗶𝗿 -𝗽 /𝗵𝗼𝗺𝗲/𝗮𝗻𝘀𝗶𝗯𝗹𝗲/.𝘀𝘀𝗵 && 𝗰𝗮𝘁 >> /𝗵𝗼𝗺𝗲/𝗮𝗻𝘀𝗶𝗯𝗹𝗲/.𝘀𝘀𝗵/𝗮𝘂𝘁𝗵𝗼𝗿𝗶𝘇𝗲𝗱_𝗸𝗲𝘆𝘀 && 𝗰𝗵𝗼𝘄𝗻 -𝗥 𝗮𝗻𝘀𝗶𝗯𝗹𝗲:𝗮𝗻𝘀𝗶𝗯𝗹𝗲 /𝗵𝗼𝗺𝗲/𝗮𝗻𝘀𝗶𝗯𝗹𝗲/.𝘀𝘀𝗵 && 𝗰𝗵𝗺𝗼𝗱 𝟳𝟬𝟬 /𝗵𝗼𝗺𝗲/𝗮𝗻𝘀𝗶𝗯𝗹𝗲/.𝘀𝘀𝗵 && 𝗰𝗵𝗺𝗼𝗱 𝟲𝟬𝟬 /𝗵𝗼𝗺𝗲/𝗮𝗻𝘀𝗶𝗯𝗹𝗲/.𝘀𝘀𝗵/𝗮𝘂𝘁𝗵𝗼𝗿𝗶𝘇𝗲𝗱_𝗸𝗲𝘆𝘀"
+Copia la llave pública al usuario ansible del droplet y le pone los permisos correctos, para que entre sin contraseña.
+ 
+Paso 5: Crear el inventario con los grupos [win] y [linux] [Server]
+ 
+𝘀𝘂𝗱𝗼 𝗺𝗸𝗱𝗶𝗿 -𝗽 /𝗲𝘁𝗰/𝗮𝗻𝘀𝗶𝗯𝗹𝗲
+Crea la carpeta de Ansible si no existe.
+ 
+𝘀𝘂𝗱𝗼 𝘁𝗲𝗲 /𝗲𝘁𝗰/𝗮𝗻𝘀𝗶𝗯𝗹𝗲/𝗵𝗼𝘀𝘁𝘀 > /𝗱𝗲𝘃/𝗻𝘂𝗹𝗹 <<'𝗘𝗢𝗙'
+[𝗹𝗶𝗻𝘂𝘅]
+𝟲𝟳.𝟮𝟬𝟱.𝟭𝟱𝟭.𝟳 𝗮𝗻𝘀𝗶𝗯𝗹𝗲_𝘂𝘀𝗲𝗿=𝗮𝗻𝘀𝗶𝗯𝗹𝗲
+ 
+[𝘄𝗶𝗻]
+𝟭𝟵𝟮.𝟭𝟲𝟴.𝟮𝟰𝟯.𝟮𝟬
+ 
+[𝘄𝗶𝗻:𝘃𝗮𝗿𝘀]
+𝗮𝗻𝘀𝗶𝗯𝗹𝗲_𝘂𝘀𝗲𝗿=𝗮𝗻𝘀𝗶𝗯𝗹𝗲
+𝗮𝗻𝘀𝗶𝗯𝗹𝗲_𝗽𝗮𝘀𝘀𝘄𝗼𝗿𝗱=𝗔𝗻𝘀𝗶𝗯𝗹𝗲𝟮𝟬𝟮𝟲!
+𝗮𝗻𝘀𝗶𝗯𝗹𝗲_𝗰𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻=𝘄𝗶𝗻𝗿𝗺
+𝗮𝗻𝘀𝗶𝗯𝗹𝗲_𝘄𝗶𝗻𝗿𝗺_𝘁𝗿𝗮𝗻𝘀𝗽𝗼𝗿𝘁=𝗻𝘁𝗹𝗺
+𝗮𝗻𝘀𝗶𝗯𝗹𝗲_𝗽𝗼𝗿𝘁=𝟱𝟵𝟴𝟱
+𝗘𝗢𝗙
+Crea el archivo de inventario con lo que va hasta la línea EOF. La práctica escribe host, pero Ansible lee hosts por defecto.
+ 
+Paso 6: Probar la conexión a ambos hosts con el módulo ping [Server]
+ 
+𝗮𝗻𝘀𝗶𝗯𝗹𝗲 𝗹𝗶𝗻𝘂𝘅 -𝗺 𝗽𝗶𝗻𝗴
+Prueba que Ansible entre por SSH con la llave al grupo linux y que el droplet tenga Python.
+ 
+𝗮𝗻𝘀𝗶𝗯𝗹𝗲 𝘄𝗶𝗻 -𝗺 𝘄𝗶𝗻_𝗽𝗶𝗻𝗴
+Prueba la conexión por WinRM al grupo win. Usa win_ping, la versión de ping para Windows.
+ 
+============================================================================================================================================================================================
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟰: 𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗔𝗗-𝗛𝗢𝗖
+ 
+Paso 1: Utilizando el módulo win_copy utilice un comando ad-hoc que copie un archivo txt ubicado en el escritorio de la máquina ansible2 a la carpeta de documentos
+ 
+𝗮𝗻𝘀𝗶𝗯𝗹𝗲 𝘄𝗶𝗻 -𝗺 𝗮𝗻𝘀𝗶𝗯𝗹𝗲.𝘄𝗶𝗻𝗱𝗼𝘄𝘀.𝘄𝗶𝗻_𝗰𝗼𝗽𝘆 -𝗮 '𝘀𝗿𝗰="𝗖:\\𝗨𝘀𝗲𝗿𝘀\\𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮\\𝗗𝗲𝘀𝗸𝘁𝗼𝗽\\𝗽𝗿𝘂𝗲𝗯𝗮 𝗽𝗿𝗮𝗰𝘁𝗶𝗰𝗮𝟰.𝘁𝘅𝘁" 𝗱𝗲𝘀𝘁="𝗖:\\𝗨𝘀𝗲𝗿𝘀\\𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮\\𝗗𝗼𝗰𝘂𝗺𝗲𝗻𝘁𝘀\\𝗽𝗿𝘂𝗲𝗯𝗮 𝗽𝗿𝗮𝗰𝘁𝗶𝗰𝗮𝟰.𝘁𝘅𝘁" 𝗿𝗲𝗺𝗼𝘁𝗲_𝘀𝗿𝗰=𝘁𝗿𝘂𝗲'
+Copia el archivo prueba practica4.txt del Escritorio de ansible2 a su carpeta Documentos.
+ 
+Paso 2: Utilizando el módulo reboot utilice un comando ad-hoc que reinicie la VM ansible1
+ 
+𝗮𝗻𝘀𝗶𝗯𝗹𝗲 𝗹𝗶𝗻𝘂𝘅 -𝗯 -𝗺 𝗮𝗻𝘀𝗶𝗯𝗹𝗲.𝗯𝘂𝗶𝗹𝘁𝗶𝗻.𝗿𝗲𝗯𝗼𝗼𝘁
+Reinicia la VM ansible1 con permisos de administrador y espera a que vuelva a responder.
+ 
+============================================================================================================================================================================================
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟱: 𝗣𝗟𝗔𝗬𝗕𝗢𝗢𝗞𝗦
+ 
+Paso 1: Crear un playbook para instalar Notepad++ en ansible2 (Windows)
+ 
+𝗺𝗸𝗱𝗶𝗿 ~/𝗽𝗹𝗮𝘆𝗯𝗼𝗼𝗸𝘀
+Crea la carpeta playbooks en tu carpeta personal para guardar los archivos de la práctica.
+ 
+𝗰𝗱 ~/𝗽𝗹𝗮𝘆𝗯𝗼𝗼𝗸𝘀
+Te mueve a esa carpeta para trabajar dentro de ella.
+ 
+𝗰𝗮𝘁 > 𝗻𝗼𝘁𝗲𝗽𝗮𝗱.𝘆𝗺𝗹 << '𝗘𝗢𝗙'
+Crea el archivo notepad.yml y guarda dentro el texto del playbook, hasta la línea EOF que lo cierra. El contenido es este:
+ 
+---
+- 𝗻𝗮𝗺𝗲: 𝗜𝗻𝘀𝘁𝗮𝗹𝗮𝗿 𝗡𝗼𝘁𝗲𝗽𝗮𝗱++ 𝗲𝗻 𝗪𝗶𝗻𝗱𝗼𝘄𝘀
+  𝗵𝗼𝘀𝘁𝘀: 𝘄𝗶𝗻
+  𝘁𝗮𝘀𝗸𝘀:
+    - 𝗻𝗮𝗺𝗲: 𝗗𝗲𝘀𝗰𝗮𝗿𝗴𝗮𝗿 𝗲 𝗶𝗻𝘀𝘁𝗮𝗹𝗮𝗿 𝗡𝗼𝘁𝗲𝗽𝗮𝗱++
+      𝗮𝗻𝘀𝗶𝗯𝗹𝗲.𝘄𝗶𝗻𝗱𝗼𝘄𝘀.𝘄𝗶𝗻_𝗽𝗮𝗰𝗸𝗮𝗴𝗲:
+        𝗽𝗮𝘁𝗵: 𝗵𝘁𝘁𝗽𝘀://𝗴𝗶𝘁𝗵𝘂𝗯.𝗰𝗼𝗺/𝗻𝗼𝘁𝗲𝗽𝗮𝗱-𝗽𝗹𝘂𝘀-𝗽𝗹𝘂𝘀/𝗻𝗼𝘁𝗲𝗽𝗮𝗱-𝗽𝗹𝘂𝘀-𝗽𝗹𝘂𝘀/𝗿𝗲𝗹𝗲𝗮𝘀𝗲𝘀/𝗱𝗼𝘄𝗻𝗹𝗼𝗮𝗱/𝘃𝟴.𝟴.𝟴/𝗻𝗽𝗽.𝟴.𝟴.𝟴.𝗜𝗻𝘀𝘁𝗮𝗹𝗹𝗲𝗿.𝘅𝟲𝟰.𝗲𝘅𝗲
+        𝗮𝗿𝗴𝘂𝗺𝗲𝗻𝘁𝘀: /𝗦
+        𝗰𝗿𝗲𝗮𝘁𝗲𝘀_𝗽𝗮𝘁𝗵: 𝗖:\𝗣𝗿𝗼𝗴𝗿𝗮𝗺 𝗙𝗶𝗹𝗲𝘀\𝗡𝗼𝘁𝗲𝗽𝗮𝗱++\𝗻𝗼𝘁𝗲𝗽𝗮𝗱++.𝗲𝘅𝗲
+        𝘀𝘁𝗮𝘁𝗲: 𝗽𝗿𝗲𝘀𝗲𝗻𝘁
+𝗘𝗢𝗙
+ 
+𝗮𝗻𝘀𝗶𝗯𝗹𝗲-𝗽𝗹𝗮𝘆𝗯𝗼𝗼𝗸 𝗻𝗼𝘁𝗲𝗽𝗮𝗱.𝘆𝗺𝗹
+Ejecuta el playbook, que descarga e instala Notepad++ en la máquina Windows (192.168.243.20) sin mostrar ventanas.
+ 
+𝗮𝗻𝘀𝗶𝗯𝗹𝗲 𝘄𝗶𝗻 -𝗺 𝘄𝗶𝗻_𝘀𝗵𝗲𝗹𝗹 -𝗮 "𝗧𝗲𝘀𝘁-𝗣𝗮𝘁𝗵 '𝗖:\𝗣𝗿𝗼𝗴𝗿𝗮𝗺 𝗙𝗶𝗹𝗲𝘀\𝗡𝗼𝘁𝗲𝗽𝗮𝗱++\𝗻𝗼𝘁𝗲𝗽𝗮𝗱++.𝗲𝘅𝗲'"
+Verifica que la instalación funcionó. Pregunta a Windows si existe el ejecutable de Notepad++ y responde True si está instalado.
+ 
+Paso 2: Crear un playbook en ansible1 (Linux) para instalar NGINX e iniciar el servicio
+ 
+𝗰𝗮𝘁 > 𝗻𝗴𝗶𝗻𝘅.𝘆𝗺𝗹 << '𝗘𝗢𝗙'
+Crea el archivo nginx.yml y guarda dentro el texto del playbook, hasta la línea EOF que lo cierra. El contenido es este:
+ 
+---
+- 𝗻𝗮𝗺𝗲: 𝗜𝗻𝘀𝘁𝗮𝗹𝗮𝗿 𝘆 𝗮𝗿𝗿𝗮𝗻𝗰𝗮𝗿 𝗡𝗚𝗜𝗡𝗫
+  𝗵𝗼𝘀𝘁𝘀: 𝗹𝗶𝗻𝘂𝘅
+  𝗯𝗲𝗰𝗼𝗺𝗲: 𝘁𝗿𝘂𝗲
+  𝘁𝗮𝘀𝗸𝘀:
+    - 𝗻𝗮𝗺𝗲: 𝗜𝗻𝘀𝘁𝗮𝗹𝗮𝗿 𝗡𝗚𝗜𝗡𝗫
+      𝗮𝗻𝘀𝗶𝗯𝗹𝗲.𝗯𝘂𝗶𝗹𝘁𝗶𝗻.𝗮𝗽𝘁:
+        𝗻𝗮𝗺𝗲: 𝗻𝗴𝗶𝗻𝘅
+        𝘀𝘁𝗮𝘁𝗲: 𝗽𝗿𝗲𝘀𝗲𝗻𝘁
+        𝘂𝗽𝗱𝗮𝘁𝗲_𝗰𝗮𝗰𝗵𝗲: 𝘁𝗿𝘂𝗲
+ 
+    - 𝗻𝗮𝗺𝗲: 𝗜𝗻𝗶𝗰𝗶𝗮𝗿 𝘆 𝗵𝗮𝗯𝗶𝗹𝗶𝘁𝗮𝗿 𝗲𝗹 𝘀𝗲𝗿𝘃𝗶𝗰𝗶𝗼 𝗡𝗚𝗜𝗡𝗫
+      𝗮𝗻𝘀𝗶𝗯𝗹𝗲.𝗯𝘂𝗶𝗹𝘁𝗶𝗻.𝘀𝗲𝗿𝘃𝗶𝗰𝗲:
+        𝗻𝗮𝗺𝗲: 𝗻𝗴𝗶𝗻𝘅
+        𝘀𝘁𝗮𝘁𝗲: 𝘀𝘁𝗮𝗿𝘁𝗲𝗱
+        𝗲𝗻𝗮𝗯𝗹𝗲𝗱: 𝘁𝗿𝘂𝗲
+𝗘𝗢𝗙
+ 
+𝗮𝗻𝘀𝗶𝗯𝗹𝗲-𝗽𝗹𝗮𝘆𝗯𝗼𝗼𝗸 𝗻𝗴𝗶𝗻𝘅.𝘆𝗺𝗹
+Ejecuta el playbook, que instala NGINX en el droplet Ubuntu (67.205.151.7) y deja el servicio iniciado y habilitado para que arranque con el sistema.
+ 
+𝗮𝗻𝘀𝗶𝗯𝗹𝗲 𝗹𝗶𝗻𝘂𝘅 -𝗯 -𝗺 𝗰𝗼𝗺𝗺𝗮𝗻𝗱 -𝗮 "𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝘀𝘁𝗮𝘁𝘂𝘀 𝗻𝗴𝗶𝗻𝘅 --𝗻𝗼-𝗽𝗮𝗴𝗲𝗿"
+Verifica que el servicio funciona. Muestra el estado de NGINX en el droplet, y la línea Active: active (running) confirma que está corriendo.
