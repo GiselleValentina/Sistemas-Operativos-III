@@ -1,167 +1,134 @@
 𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗔𝗥𝗔 𝗘𝗟 𝗟𝗔𝗕𝗢𝗥𝗔𝗧𝗢𝗥𝗜𝗢 𝗗𝗘𝗟 𝗠𝗢́𝗗𝗨𝗟𝗢 𝗜𝗜
 
-𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟮.𝟭: 𝗚𝗘𝗦𝗧𝗜𝗢́𝗡 𝗗𝗘 𝗥𝗘𝗣𝗢𝗦𝗜𝗧𝗢𝗥𝗜𝗢𝗦 𝗬 𝗣𝗔𝗤𝗨𝗘𝗧𝗘𝗦 𝗖𝗢𝗡 𝗗𝗡𝗙 𝗘𝗡 𝗥𝗘𝗗 𝗛𝗔𝗧 𝗘𝗡𝗧𝗘𝗥𝗣𝗥𝗜𝗦𝗘 𝗟𝗜𝗡𝗨𝗫
-
-Paso 1: Actualizar los repositorios del sistema (Update & Upgrade)
+𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟮.𝟭: 𝗥𝗘𝗣𝗢𝗦𝗜𝗧𝗢𝗥𝗜𝗢𝗦 𝗬 𝗣𝗔𝗤𝗨𝗘𝗧𝗘𝗦 𝗖𝗢𝗡 𝗗𝗡𝗙
 
 𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗰𝗵𝗲𝗰𝗸-𝘂𝗽𝗱𝗮𝘁𝗲
-Sincroniza la lista de paquetes y verifica cuáles tienen actualizaciones disponibles.
+Revisa actualizaciones.
 
 𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝘂𝗽𝗴𝗿𝗮𝗱𝗲
-Instala las versiones más recientes tras pedir confirmación.
-
-Paso 2: Enumerar los repositorios actualmente en uso en su servidor
+Actualiza el sistema.
 
 𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗿𝗲𝗽𝗼𝗹𝗶𝘀𝘁
-Muestra los repositorios activos y habilitados.
-
-Paso 3: Buscar la herramienta en la caché de los repositorios
+Enumera los repositorios.
 
 𝗱𝗻𝗳 𝘀𝗲𝗮𝗿𝗰𝗵 𝗯𝗮𝘀𝗵𝘁𝗼𝗽
-Comprueba si Bashtop está disponible en los repositorios habilitados.
-
-Paso 4: Instalar la herramienta "Bashtop Resource Monitor" (desde su repositorio de GitHub)
+Busca Bashtop.
 
 𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 𝗴𝗶𝘁 𝗺𝗮𝗸𝗲
-Instala las herramientas para descargar e instalar el código fuente.
+Instala las herramientas.
 
 𝗴𝗶𝘁 𝗰𝗹𝗼𝗻𝗲 𝗵𝘁𝘁𝗽𝘀://𝗴𝗶𝘁𝗵𝘂𝗯.𝗰𝗼𝗺/𝗮𝗿𝗶𝘀𝘁𝗼𝗰𝗿𝗮𝘁𝗼𝘀/𝗯𝗮𝘀𝗵𝘁𝗼𝗽.𝗴𝗶𝘁
-Descarga el código fuente oficial de Bashtop.
+Descarga Bashtop.
 
 𝗰𝗱 𝗯𝗮𝘀𝗵𝘁𝗼𝗽
-Entra al directorio descargado.
+Entra en la carpeta.
 
 𝘀𝘂𝗱𝗼 𝗺𝗮𝗸𝗲 𝗶𝗻𝘀𝘁𝗮𝗹𝗹
-Instala la aplicación en el sistema.
-
-Paso 5: Presentar la herramienta Bashtop
+Instala Bashtop.
 
 𝗯𝗮𝘀𝗵𝘁𝗼𝗽
-Muestra el monitor de CPU, memoria, discos y procesos. Presione q para salir.
-
-Paso 6: Desinstalar la herramienta y eliminar todos los archivos de configuración
+Muestra la herramienta. Presione q para salir.
 
 𝘀𝘂𝗱𝗼 𝗺𝗮𝗸𝗲 𝘂𝗻𝗶𝗻𝘀𝘁𝗮𝗹𝗹
-Desinstala Bashtop (ejecutar dentro de la carpeta bashtop).
+Desinstala Bashtop.
 
 𝗿𝗺 -𝗿𝗳 ~/.𝗰𝗼𝗻𝗳𝗶𝗴/𝗯𝗮𝘀𝗵𝘁𝗼𝗽
-Borra las configuraciones del usuario.
+Borra la configuración.
 
 𝗰𝗱 ..
-Sale de la carpeta bashtop.
+Sale de la carpeta.
 
 𝗿𝗺 -𝗿𝗳 𝗯𝗮𝘀𝗵𝘁𝗼𝗽
-Borra el código fuente descargado.
-
-Paso 7: Eliminar todas las dependencias asociadas a este programa que ya no estén en uso
+Borra el código descargado.
 
 𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗿𝗲𝗺𝗼𝘃𝗲 𝗴𝗶𝘁 𝗺𝗮𝗸𝗲
-Elimina las herramientas instaladas para esta práctica. Revise la lista antes de confirmar y omita este comando si ya las usaba.
+Elimina las herramientas (omita si ya las usaba).
 
 𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗮𝘂𝘁𝗼𝗿𝗲𝗺𝗼𝘃𝗲
-Elimina las dependencias huérfanas.
+Elimina dependencias sin uso.
 
-============================================================================================================================================================================================
-𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟮.𝟮: 𝗖𝗢𝗡𝗙𝗜𝗚𝗨𝗥𝗔𝗖𝗜𝗢́𝗡 𝗗𝗘 𝗧𝗔𝗥𝗘𝗔𝗦 𝗣𝗥𝗢𝗚𝗥𝗔𝗠𝗔𝗗𝗔𝗦 𝗬 𝗔𝗨𝗧𝗢𝗠𝗔𝗧𝗜𝗭𝗔𝗖𝗜𝗢́𝗡 𝗘𝗡 𝗥𝗛𝗘𝗟
-
-Paso 1: Abrir el editor para programar la actualización nocturna y el reinicio semanal
+============================================================
+𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟮.𝟮: 𝗧𝗔𝗥𝗘𝗔𝗦 𝗣𝗥𝗢𝗚𝗥𝗔𝗠𝗔𝗗𝗔𝗦
 
 𝘀𝘂𝗱𝗼 𝗰𝗿𝗼𝗻𝘁𝗮𝗯 -𝗲
-Abre las tareas programadas del administrador. Presione i para escribir, luego Esc y :wq para guardar.
+Presione i, escriba las dos líneas siguientes, luego Esc y :wq.
 
-Línea agregada dentro de crontab: 𝟬 𝟮𝟯 * * * 𝗱𝗻𝗳 𝘂𝗽𝗴𝗿𝗮𝗱𝗲 -𝘆
-Actualiza el sistema todas las noches a las 11:00 p.m.
+𝟬 𝟮𝟯 * * * 𝗱𝗻𝗳 𝘂𝗽𝗴𝗿𝗮𝗱𝗲 -𝘆
+Actualiza todos los días a las 11 p.m.
 
-Línea agregada dentro de crontab: 𝟬 𝟯 * * 𝟬 /𝘀𝗯𝗶𝗻/𝘀𝗵𝘂𝘁𝗱𝗼𝘄𝗻 -𝗿 𝗻𝗼𝘄
-Reinicia el sistema todos los domingos a las 3:00 a.m.
-
-Paso 2: Verificar la lista de tareas programadas en Cron
+𝟬 𝟯 * * 𝟬 /𝘀𝗯𝗶𝗻/𝘀𝗵𝘂𝘁𝗱𝗼𝘄𝗻 -𝗿 𝗻𝗼𝘄
+Reinicia los domingos a las 3 a.m.
 
 𝘀𝘂𝗱𝗼 𝗰𝗿𝗼𝗻𝘁𝗮𝗯 -𝗹
-Confirma que las tareas se guardaron correctamente.
-
-Paso 3: Instalar y activar el servicio "at"
+Verifica las tareas.
 
 𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 𝗮𝘁
-Instala el comando at.
+Instala at.
 
 𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗲𝗻𝗮𝗯𝗹𝗲 --𝗻𝗼𝘄 𝗮𝘁𝗱
-Inicia el servicio atd y lo habilita en el arranque.
-
-Paso 4: Consultar el contenido inicial del directorio /tmp
+Activa el servicio.
 
 𝗹𝘀 /𝘁𝗺𝗽
-Muestra el contenido antes de programar la eliminación.
-
-Paso 5: Programar la eliminación con permisos de administrador en 1 minuto
+Muestra /tmp antes.
 
 𝗲𝗰𝗵𝗼 "𝗿𝗺 -𝗿𝗳 /𝘁𝗺𝗽/*" | 𝘀𝘂𝗱𝗼 𝗮𝘁 𝗻𝗼𝘄 + 𝟭 𝗺𝗶𝗻𝘂𝘁𝗲
-Programa el borrado del contenido de /tmp para dentro de 60 segundos.
-
-Paso 6: Confirmar la eliminación del contenido de la carpeta
+Programa el borrado.
 
 𝗹𝘀 /𝘁𝗺𝗽
-Espere un minuto y verifique que el contenido visible fue eliminado.
+Espere un minuto y verifique.
 
-============================================================================================================================================================================================
-𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟮.𝟯: 𝗔𝗗𝗠𝗜𝗡𝗜𝗦𝗧𝗥𝗔𝗖𝗜𝗢́𝗡, 𝗙𝗢𝗥𝗠𝗔𝗧𝗘𝗢 𝗬 𝗠𝗢𝗡𝗧𝗔𝗝𝗘 𝗗𝗘 𝗗𝗜𝗦𝗖𝗢𝗦 𝗘𝗡 𝗥𝗛𝗘𝗟
+============================================================
+𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟮.𝟯: 𝗗𝗜𝗦𝗖𝗢𝗦
 
-Paso 1: Vaya a las configuraciones de su VM, cree un disco de 20GB y atáchelo a su Máquina Virtual; reinicie el sistema
+Primero agregue el disco de 20 GB en los ajustes de la VM.
 
 𝘀𝘂𝗱𝗼 𝗿𝗲𝗯𝗼𝗼𝘁
-Reinicia el sistema después de agregar el disco.
+Reinicia el sistema.
 
 𝗹𝘀𝗯𝗹𝗸
-Verifica el nombre del disco nuevo de 20 GB (en esta guía, nvme0n2). Si aparece con otro nombre, use ese.
-
-Paso 2: Formatéelo como una partición ext4
+Identifique el disco vacío de 20 GB antes de continuar. Formatear otro disco borra sus datos.
 
 𝘀𝘂𝗱𝗼 𝗳𝗱𝗶𝘀𝗸 /𝗱𝗲𝘃/𝗻𝘃𝗺𝗲𝟬𝗻𝟮
-Crea la partición. Escriba n, p, 1, Enter, Enter y w para guardar.
+Escriba n, p, 1, Enter, Enter y w.
 
 𝘀𝘂𝗱𝗼 𝗺𝗸𝗳𝘀.𝗲𝘅𝘁𝟰 /𝗱𝗲𝘃/𝗻𝘃𝗺𝗲𝟬𝗻𝟮𝗽𝟭
-Formatea la nueva partición en ext4.
+Formatea en ext4.
 
-Paso 3: Cree una carpeta en el escritorio y móntelo en dicha carpeta utilizando el comando mount
+𝘅𝗱𝗴-𝘂𝘀𝗲𝗿-𝗱𝗶𝗿 𝗗𝗘𝗦𝗞𝗧𝗢𝗣
+Muestra la ruta del escritorio. Si es Desktop, cambie Escritorio por Desktop.
 
 𝗺𝗸𝗱𝗶𝗿 -𝗽 ~/𝗘𝘀𝗰𝗿𝗶𝘁𝗼𝗿𝗶𝗼/𝗱𝗶𝘀𝗰𝗼_𝗽𝗿𝗮𝗰𝘁𝗶𝗰𝗮
-Crea el punto de montaje en el Escritorio. Si su sistema está en inglés, use Desktop en lugar de Escritorio.
+Crea la carpeta.
 
 𝘀𝘂𝗱𝗼 𝗺𝗼𝘂𝗻𝘁 /𝗱𝗲𝘃/𝗻𝘃𝗺𝗲𝟬𝗻𝟮𝗽𝟭 ~/𝗘𝘀𝗰𝗿𝗶𝘁𝗼𝗿𝗶𝗼/𝗱𝗶𝘀𝗰𝗼_𝗽𝗿𝗮𝗰𝘁𝗶𝗰𝗮
-Monta la partición en la carpeta creada.
-
-Paso 4: Entre al directorio y cree un archivo llamado AdrianAlcantara.txt
+Monta el disco.
 
 𝗰𝗱 ~/𝗘𝘀𝗰𝗿𝗶𝘁𝗼𝗿𝗶𝗼/𝗱𝗶𝘀𝗰𝗼_𝗽𝗿𝗮𝗰𝘁𝗶𝗰𝗮
-Entra a la carpeta del disco montado.
+Entra en la carpeta.
 
 𝘀𝘂𝗱𝗼 𝗰𝗵𝗼𝘄𝗻 $𝗨𝗦𝗘𝗥:$𝗨𝗦𝗘𝗥 .
-Asigna el directorio montado a su usuario para poder escribir.
+Da la propiedad a su usuario.
 
 𝘁𝗼𝘂𝗰𝗵 𝗔𝗱𝗿𝗶𝗮𝗻𝗔𝗹𝗰𝗮𝗻𝘁𝗮𝗿𝗮.𝘁𝘅𝘁
-Crea el archivo AdrianAlcantara.txt.
+Crea el archivo.
 
 𝗹𝘀 -𝗹
-Verifica que el archivo fue creado.
-
-Paso 5: Desmonte la unidad y móntela en el directorio /mnt
+Verifica el archivo.
 
 𝗰𝗱
-Sale del punto de montaje para poder desmontarlo.
+Sale de la carpeta.
 
 𝘀𝘂𝗱𝗼 𝘂𝗺𝗼𝘂𝗻𝘁 /𝗱𝗲𝘃/𝗻𝘃𝗺𝗲𝟬𝗻𝟮𝗽𝟭
-Desmonta la partición de la carpeta del Escritorio.
+Desmonta el disco.
 
 𝘀𝘂𝗱𝗼 𝗺𝗼𝘂𝗻𝘁 /𝗱𝗲𝘃/𝗻𝘃𝗺𝗲𝟬𝗻𝟮𝗽𝟭 /𝗺𝗻𝘁
-Monta la misma partición en /mnt.
-
-Paso 6: Ingrese a /mnt y compruebe que el archivo continúa ahí
+Lo monta en /mnt.
 
 𝗰𝗱 /𝗺𝗻𝘁
-Accede al nuevo punto de montaje.
+Entra en /mnt.
 
 𝗹𝘀 -𝗹
-Confirma que AdrianAlcantara.txt sigue en el disco.
+Confirma que el archivo sigue ahí.
 
 𝗰𝗱
-Regresa al directorio personal.
+Regresa a su carpeta personal.
