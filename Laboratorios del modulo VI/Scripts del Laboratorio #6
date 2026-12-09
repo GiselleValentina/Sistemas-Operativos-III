@@ -1,341 +1,637 @@
-𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗔𝗥𝗔 𝗘𝗟 𝗟𝗔𝗕𝗢𝗥𝗔𝗧𝗢𝗥𝗜𝗢 𝗗𝗘𝗟 𝗠𝗢́𝗗𝗨𝗟𝗢 𝗩I
- 
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗔𝗥𝗔 𝗘𝗟 𝗟𝗔𝗕𝗢𝗥𝗔𝗧𝗢𝗥𝗜𝗢 𝗗𝗘𝗟 𝗠𝗢́𝗗𝗨𝗟𝗢 𝗩𝗜
+
+Entorno: Red Hat Enterprise Linux 10.3 en VMware, host Windows 10.
+
+Marcadores que se usan en toda la guía (cámbialos por tus datos reales):
+IP_SERVIDOR = IP de la VM RHEL, obtenida con el comando del Paso 0.
+INTERFAZ = nombre de la tarjeta de red de la VM (por ejemplo ens160), obtenido con el mismo comando.
+USUARIO = tu usuario de RHEL, obtenido con whoami.
+
+============================================================================================================================================================================================
+𝗣𝗔𝗦𝗢 𝟬: 𝗢𝗕𝗧𝗘𝗡𝗘𝗥 𝗜𝗣, 𝗜𝗡𝗧𝗘𝗥𝗙𝗔𝗭 𝗬 𝗨𝗦𝗨𝗔𝗥𝗜𝗢
+
+Teoría: cada máquina virtual recibe su IP de VMware (DHCP), por eso cambia entre equipos. Hay que consultarla antes de usarla.
+
+𝗶𝗽 -𝟰 -𝗯𝗿𝗶𝗲𝗳 𝗮𝗱𝗱𝗿𝗲𝘀𝘀
+Qué hace: muestra el nombre de cada tarjeta de red de la VM y su IPv4.
+Palabras: ip = herramienta de red de Linux. -4 = solo IPv4. -brief = una línea por tarjeta. address = mostrar direcciones.
+Salida: la línea lo es la tarjeta interna (127.0.0.1), ignórala. La línea ens160 tiene tres columnas: nombre de la tarjeta (ese es INTERFAZ), estado (UP = activa) y la IP con su máscara, por ejemplo 192.168.243.130/24. Lo que va antes de la barra es IP_SERVIDOR. El /24 es la máscara 255.255.255.0.
+
+𝘄𝗵𝗼𝗮𝗺𝗶
+Qué hace: muestra con qué usuario estás trabajando.
+Palabras: whoami = "quién soy".
+Salida: una sola palabra, el nombre del usuario. Ese es USUARIO.
+
+𝗶𝗽𝗰𝗼𝗻𝗳𝗶𝗴 (en PowerShell de Windows, solo si quieres saber la IP del host)
+Qué hace: muestra las IP de las tarjetas de red de Windows.
+Palabras: ipconfig = configuración IP de Windows.
+Salida: cada bloque es una tarjeta. En "Adaptador de Ethernet VMware Network Adapter VMnet8" (o VMnet1) está la IP del host dentro de la red de las VM. "Dirección IPv4" es la IP, "Máscara de subred" es su rango y "Puerta de enlace predeterminada" es el router de esa red.
+
 ============================================================================================================================================================================================
 𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟭: 𝗖𝗜𝗙𝗥𝗔𝗗𝗢
- 
+
+Teoría: GnuPG (gpg2) cifra archivos. Con la opción -c usa cifrado simétrico: la misma contraseña cifra y descifra. Sin la contraseña el archivo .gpg no se puede leer.
+
 Paso 1: Descargue la herramienta gpg2, instalarla y configurarla
- 
+
 𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 -𝘆 𝗴𝗻𝘂𝗽𝗴𝟮
-Instala el paquete GnuPG2, que trae el comando gpg2; si ya está instalado, solo te avisa.
- 
+Qué hace: instala el paquete GnuPG2, que trae el comando gpg2; si ya está instalado, solo te avisa.
+Palabras: sudo = ejecutar como administrador. dnf = instalador de paquetes de RHEL. install = instalar. -y = responder "sí" a todas las preguntas. gnupg2 = nombre del paquete.
+Salida: dnf muestra "Dependencies resolved" (calculó qué necesita), una tabla con Package (nombre), Architecture (x86_64), Version, Repository (de dónde lo baja) y Size. "Transaction Summary" es el resumen de cuántos paquetes instalará, "Installing" es cada paquete que se instala y "Complete!" indica que terminó bien. Si ya estaba, dice "Nothing to do. Complete!".
+
 𝗴𝗽𝗴𝟮 --𝘃𝗲𝗿𝘀𝗶𝗼𝗻
-Muestra la versión de gpg2 instalada y confirma que la instalación funciona.
- 
+Qué hace: muestra la versión de gpg2 instalada y confirma que la instalación funciona.
+Palabras: gpg2 = el programa. --version = mostrar versión.
+Salida: "gpg (GnuPG) 2.x.x" es el programa y su versión. "libgcrypt" es la librería de cifrado que usa. "Home:" es la carpeta donde guarda su configuración (~/.gnupg). "Supported algorithms" lista los algoritmos: Pubkey (clave pública), Cipher (cifrado, por ejemplo AES256), Hash (resumen) y Compression (compresión).
+
 𝗴𝗽𝗴𝟮 --𝗹𝗶𝘀𝘁-𝗸𝗲𝘆𝘀
-Lista las claves guardadas y, la primera vez, crea los archivos de configuración de gpg2.
- 
+Qué hace: lista las claves guardadas y, la primera vez, crea los archivos de configuración de gpg2.
+Palabras: --list-keys = mostrar el llavero de claves públicas.
+Salida: "directory '/home/USUARIO/.gnupg' created" es la carpeta de configuración creada. "keybox ... created" es el archivo donde se guardan las claves. "trustdb created" es la base de datos de confianza. Después no lista nada porque aún no hay claves, y eso es normal en cifrado con contraseña.
+
 Paso 2: Cree un directorio, y dentro un archivo y cífrelo utilizando gpg2
- 
+
 𝗺𝗸𝗱𝗶𝗿 𝗰𝗶𝗳𝗿𝗮𝗱𝗼
-Crea una carpeta nueva llamada cifrado.
- 
+Qué hace: crea una carpeta nueva llamada cifrado.
+Palabras: mkdir = make directory (crear carpeta). cifrado = nombre de la carpeta.
+Salida: ninguna. En Linux, si no hay mensaje, salió bien.
+
 𝗰𝗱 𝗰𝗶𝗳𝗿𝗮𝗱𝗼
-Entra a la carpeta cifrado.
- 
+Qué hace: entra a la carpeta cifrado.
+Palabras: cd = change directory (cambiar de carpeta).
+Salida: ninguna. El prompt ahora muestra ~/cifrado.
+
 𝗲𝗰𝗵𝗼 "𝗘𝘀𝘁𝗲 𝗲𝘀 𝘂𝗻 𝗺𝗲𝗻𝘀𝗮𝗷𝗲 𝘀𝗲𝗰𝗿𝗲𝘁𝗼 𝗱𝗲 𝗹𝗮 𝗽𝗿𝗮𝗰𝘁𝗶𝗰𝗮 𝗱𝗲 𝗰𝗶𝗳𝗿𝗮𝗱𝗼" > 𝗽𝗿𝘂𝗲𝗯𝗮_𝗰𝗶𝗳𝗿𝗮𝗱𝗼.𝘁𝘅𝘁
-Crea el archivo prueba_cifrado.txt con esa frase dentro.
- 
+Qué hace: crea el archivo prueba_cifrado.txt con esa frase dentro.
+Palabras: echo = imprime un texto. "..." = el texto. > = en vez de mostrarlo en pantalla, lo guarda en un archivo (si existe, lo sobrescribe). prueba_cifrado.txt = nombre del archivo.
+Salida: ninguna.
+
 𝗴𝗽𝗴𝟮 -𝗰 𝗽𝗿𝘂𝗲𝗯𝗮_𝗰𝗶𝗳𝗿𝗮𝗱𝗼.𝘁𝘅𝘁
-Cifra el archivo con una contraseña (cifrado simétrico) y genera prueba_cifrado.txt.gpg.
- 
+Qué hace: cifra el archivo con una contraseña (cifrado simétrico) y genera prueba_cifrado.txt.gpg.
+Palabras: -c = cifrado simétrico (con contraseña, sin claves). prueba_cifrado.txt = archivo a cifrar.
+Salida: aparece una ventana o línea que dice "Enter passphrase" (escribe la contraseña) y luego "Repeat passphrase" (repítela). No imprime nada más; el resultado es el archivo nuevo. El original no se borra.
+
 𝗹𝘀
-Lista los archivos de la carpeta para comprobar que se creó el archivo cifrado .gpg.
- 
+Qué hace: lista los archivos de la carpeta para comprobar que se creó el archivo cifrado .gpg.
+Palabras: ls = list (listar).
+Salida: deben salir dos nombres: prueba_cifrado.txt (el original) y prueba_cifrado.txt.gpg (el cifrado).
+
 Paso 3: Intente acceder al archivo cifrado
- 
+
 𝗰𝗮𝘁 𝗽𝗿𝘂𝗲𝗯𝗮_𝗰𝗶𝗳𝗿𝗮𝗱𝗼.𝘁𝘅𝘁.𝗴𝗽𝗴
-Intenta mostrar el contenido del archivo cifrado; salen símbolos ilegibles porque no se puede leer sin la contraseña.
- 
+Qué hace: intenta mostrar el contenido del archivo cifrado; salen símbolos ilegibles porque no se puede leer sin la contraseña.
+Palabras: cat = muestra el contenido de un archivo. prueba_cifrado.txt.gpg = el archivo cifrado.
+Salida: caracteres raros y cuadritos (son bytes binarios del cifrado). No es un error: eso demuestra que está protegido. Si la terminal se ve rara después, escribe reset.
+
 Paso 4: Luego descifre el archivo y muestre el contenido del mismo
- 
+
 𝗴𝗽𝗴𝟮 -𝗼 𝗽𝗿𝘂𝗲𝗯𝗮_𝗱𝗲𝘀𝗰𝗶𝗳𝗿𝗮𝗱𝗼.𝘁𝘅𝘁 -𝗱 𝗽𝗿𝘂𝗲𝗯𝗮_𝗰𝗶𝗳𝗿𝗮𝗱𝗼.𝘁𝘅𝘁.𝗴𝗽𝗴
-Descifra el archivo cifrado con la contraseña y guarda el resultado en prueba_descifrado.txt.
- 
+Qué hace: descifra el archivo cifrado con la contraseña y guarda el resultado en prueba_descifrado.txt.
+Palabras: -o = output, el archivo donde se guardará el resultado (prueba_descifrado.txt). -d = decrypt (descifrar). prueba_cifrado.txt.gpg = el archivo a descifrar.
+Salida: pide "Enter passphrase" (la contraseña del Paso 2). Luego "gpg: AES256.CFB encrypted data" indica que se cifró con AES de 256 bits, y "gpg: encrypted with 1 passphrase" indica que se protegió con una contraseña. Si la contraseña es incorrecta sale "gpg: decryption failed: Bad session key".
+
 𝗰𝗮𝘁 𝗽𝗿𝘂𝗲𝗯𝗮_𝗱𝗲𝘀𝗰𝗶𝗳𝗿𝗮𝗱𝗼.𝘁𝘅𝘁
-Muestra el contenido del archivo ya descifrado, que es el texto original.
- 
+Qué hace: muestra el contenido del archivo ya descifrado, que es el texto original.
+Palabras: cat = mostrar contenido. prueba_descifrado.txt = el archivo recuperado.
+Salida: la frase "Este es un mensaje secreto de la practica de cifrado".
+
 ============================================================================================================================================================================================
 𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟮: 𝗜𝗣 𝗧𝗔𝗕𝗟𝗘𝗦 - 𝗨𝗙𝗪/𝗙𝗜𝗥𝗘𝗪𝗔𝗟𝗟-𝗖𝗠𝗗
- 
+
+Teoría: iptables es un filtro de paquetes. Cada regla se agrega a una "cadena". INPUT es el tráfico que entra a la máquina. La acción DROP descarta el paquete sin avisar, así que el cliente espera y termina en "timeout". firewalld (comando firewall-cmd) es el firewall nativo de RHEL: se permiten servicios y todo lo demás se rechaza al instante con un aviso. Si no se puede conectar, el aviso llega de inmediato en vez de un timeout.
+
+Aviso: haz esta práctica desde la consola de VMware, no desde una sesión SSH. Al bloquear el puerto 22 con iptables, una sesión SSH abierta se congela.
+
 Paso 1: Habilite los servicios de http, ftp y ssh en el servidor, muestre ambos servicios funcionando de manera correcta
- 
-𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 -𝘆 𝘃𝘀𝗳𝘁𝗽𝗱
-Instala el servidor FTP (vsftpd), que no estaba instalado.
- 
+
+(Antes, obtén IP_SERVIDOR y USUARIO con el Paso 0: 𝗶𝗽 -𝟰 -𝗯𝗿𝗶𝗲𝗳 𝗮𝗱𝗱𝗿𝗲𝘀𝘀 y 𝘄𝗵𝗼𝗮𝗺𝗶)
+
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 -𝘆 𝗵𝘁𝘁𝗽𝗱 𝘃𝘀𝗳𝘁𝗽𝗱
+Qué hace: instala el servidor web Apache (httpd) y el servidor FTP (vsftpd). Si alguno ya estaba, solo te avisa.
+Palabras: install -y = instalar sin preguntar. httpd = servidor web Apache. vsftpd = servidor FTP.
+Salida: la misma tabla de dnf explicada en la Práctica 1, con dos paquetes (más dependencias) y "Complete!" al final.
+
+𝗲𝗰𝗵𝗼 "𝗦𝗲𝗿𝘃𝗶𝗱𝗼𝗿 𝘄𝗲𝗯 𝗳𝘂𝗻𝗰𝗶𝗼𝗻𝗮𝗻𝗱𝗼" | 𝘀𝘂𝗱𝗼 𝘁𝗲𝗲 /𝘃𝗮𝗿/𝘄𝘄𝘄/𝗵𝘁𝗺𝗹/𝗶𝗻𝗱𝗲𝘅.𝗵𝘁𝗺𝗹
+Qué hace: crea la página principal del servidor web. Sin ella, Apache en RHEL muestra su página de prueba con código 403 y no 200.
+Palabras: echo "..." = el texto de la página. | = pasa ese texto al siguiente comando. sudo tee = escribe el texto en un archivo con permisos de administrador (con > no funcionaría porque /var/www/html pertenece a root). /var/www/html/index.html = la página que Apache sirve por defecto.
+Salida: repite el texto "Servidor web funcionando", porque tee lo escribe en el archivo y también lo muestra.
+
 𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗲𝗻𝗮𝗯𝗹𝗲 --𝗻𝗼𝘄 𝗵𝘁𝘁𝗽𝗱 𝘃𝘀𝗳𝘁𝗽𝗱 𝘀𝘀𝗵𝗱
-Inicia los servicios web, FTP y SSH, y los deja habilitados para que arranquen con el sistema.
- 
+Qué hace: inicia los servicios web, FTP y SSH, y los deja habilitados para que arranquen con el sistema.
+Palabras: systemctl = administra servicios. enable = activar el arranque automático. --now = además, iniciarlo ya. httpd vsftpd sshd = los tres servicios.
+Salida: "Created symlink /etc/systemd/system/multi-user.target.wants/httpd.service → ..." una línea por cada servicio que se habilitó (el enlace es lo que lo hace arrancar solo). Si sshd ya estaba habilitado, no muestra línea para él.
+
 𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗽𝗲𝗿𝗺𝗮𝗻𝗲𝗻𝘁 --𝗮𝗱𝗱-𝘀𝗲𝗿𝘃𝗶𝗰𝗲=𝗳𝘁𝗽
-Agrega el servicio ftp (puerto 21) a las reglas guardadas de firewalld.
- 
+Qué hace: agrega el servicio ftp (puerto 21) a las reglas guardadas de firewalld.
+Palabras: firewall-cmd = control de firewalld. --permanent = guardar la regla para siempre (no se aplica hasta recargar). --add-service=ftp = permitir el servicio ftp.
+Salida: "success" = la regla se guardó.
+
+𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗽𝗲𝗿𝗺𝗮𝗻𝗲𝗻𝘁 --𝗮𝗱𝗱-𝘀𝗲𝗿𝘃𝗶𝗰𝗲=𝗵𝘁𝘁𝗽
+Qué hace: agrega el servicio http (puerto 80) a las reglas guardadas.
+Palabras: igual que el anterior, con http = servicio web en el puerto 80.
+Salida: "success".
+
+𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗽𝗲𝗿𝗺𝗮𝗻𝗲𝗻𝘁 --𝗮𝗱𝗱-𝘀𝗲𝗿𝘃𝗶𝗰𝗲=𝘀𝘀𝗵
+Qué hace: agrega el servicio ssh (puerto 22) a las reglas guardadas (normalmente ya viene, esto lo asegura).
+Palabras: ssh = acceso remoto en el puerto 22.
+Salida: "success" o "Warning: ALREADY_ENABLED: ssh" (ya estaba, no hay problema).
+
 𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗿𝗲𝗹𝗼𝗮𝗱
-Recarga firewalld para aplicar las reglas guardadas.
- 
+Qué hace: recarga firewalld para aplicar las reglas guardadas.
+Palabras: --reload = leer de nuevo las reglas permanentes y ponerlas en uso.
+Salida: "success".
+
 𝗴𝗲𝘁𝘀𝗲𝗯𝗼𝗼𝗹 -𝗮 | 𝗴𝗿𝗲𝗽 𝗳𝘁𝗽
-Lista los permisos (booleanos) de SELinux relacionados con FTP.
- 
+Qué hace: lista los permisos (booleanos) de SELinux relacionados con FTP.
+Palabras: getsebool = ver permisos de SELinux. -a = todos. | = pasa la lista al siguiente comando. grep ftp = deja solo las líneas que contienen "ftp".
+Salida: líneas como "ftpd_full_access --> off". El nombre es el permiso y la flecha indica su estado actual (off = desactivado, on = activado). Debemos activar ftpd_full_access.
+
 𝘀𝘂𝗱𝗼 𝘀𝗲𝘁𝘀𝗲𝗯𝗼𝗼𝗹 -𝗣 𝗳𝘁𝗽𝗱_𝗳𝘂𝗹𝗹_𝗮𝗰𝗰𝗲𝘀𝘀 𝗼𝗻
-Activa de forma permanente el permiso de SELinux para que vsftpd acceda a las carpetas de los usuarios.
- 
+Qué hace: activa de forma permanente el permiso de SELinux para que vsftpd acceda a las carpetas de los usuarios.
+Palabras: setsebool = cambiar un permiso de SELinux. -P = permanente (sobrevive al reinicio). ftpd_full_access = permiso que deja a FTP leer y escribir en los directorios de los usuarios. on = activar.
+Salida: ninguna (puede tardar unos segundos).
+
 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝘀𝘁𝗮𝘁𝘂𝘀 𝗵𝘁𝘁𝗽𝗱 𝘃𝘀𝗳𝘁𝗽𝗱 𝘀𝘀𝗵𝗱 --𝗻𝗼-𝗽𝗮𝗴𝗲𝗿
-Muestra el estatus detallado de los tres servicios, donde se ve que están corriendo.
- 
+Qué hace: muestra el estatus detallado de los tres servicios, donde se ve que están corriendo.
+Palabras: status = estado del servicio. --no-pager = muestra todo de una vez, sin pausar con "more".
+Salida (por cada servicio): "●" en verde = servicio sano. "Loaded: ... enabled" = arranca con el sistema. "Active: active (running) since ..." = está corriendo desde esa fecha. "Main PID" = número del proceso principal. "Tasks" = procesos hijos. "Memory" y "CPU" = recursos que consume. "CGroup" = el grupo de procesos al que pertenece.
+
 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗶𝘀-𝗮𝗰𝘁𝗶𝘃𝗲 𝗵𝘁𝘁𝗽𝗱 𝘃𝘀𝗳𝘁𝗽𝗱 𝘀𝘀𝗵𝗱
-Responde con una palabra por servicio indicando si está activo.
- 
+Qué hace: responde con una palabra por servicio indicando si está activo.
+Palabras: is-active = "¿está activo?".
+Salida: tres líneas "active", en el mismo orden (httpd, vsftpd, sshd). Si alguno dice "inactive" o "failed", no está corriendo.
+
 𝘀𝘂𝗱𝗼 𝘀𝘀 -𝘁𝘂𝗹𝗽𝗻 | 𝗴𝗿𝗲𝗽 -𝗘 ':(𝟮𝟭|𝟮𝟮|𝟴𝟬)\𝗯'
-Muestra que los puertos 21, 22 y 80 están en escucha y qué programa usa cada uno.
- 
-𝗰𝘂𝗿𝗹 -𝗜 𝗵𝘁𝘁𝗽://𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟬𝟵
-Prueba el servicio web pidiendo los encabezados de la página (debe responder 200 OK).
- 
-𝗰𝘂𝗿𝗹 -𝘂 𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮 𝗳𝘁𝗽://𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟬𝟵/
-Prueba el servicio FTP: entra con el usuario y lista los archivos de su carpeta personal.
- 
-𝘀𝘀𝗵 𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮@𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟬𝟵
-Prueba el servicio SSH abriendo una sesión remota en el servidor.
- 
+Qué hace: muestra que los puertos 21, 22 y 80 están en escucha y qué programa usa cada uno.
+Palabras: ss = lista conexiones y puertos. -t = TCP. -u = UDP. -l = solo los que escuchan. -p = mostrar el programa. -n = números en vez de nombres. grep -E = filtro con expresión regular. ':(21|22|80)\b' = busca ":21", ":22" o ":80" justo al final de un número (\b).
+Salida: columnas: Netid (tcp), State (LISTEN = esperando conexiones), Recv-Q y Send-Q (colas), Local Address:Port (por ejemplo *:80 o [::]:22 = escucha en todas las IP), Peer Address:Port (0.0.0.0:* = cualquiera) y Process (users:(("httpd",pid=...)) = el programa que usa ese puerto).
+
+𝗰𝘂𝗿𝗹 -𝗜 𝗵𝘁𝘁𝗽://𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥
+Qué hace: prueba el servicio web pidiendo los encabezados de la página (debe responder 200 OK).
+Palabras: curl = cliente de URLs. -I = solo los encabezados. http:// = protocolo web. IP_SERVIDOR = la IP obtenida en el Paso 0.
+Salida: "HTTP/1.1 200 OK" = la página respondió bien (403 o 404 = error). "Date" = fecha del servidor. "Server: Apache/2.4... (Red Hat Enterprise Linux)" = el software del servidor. "Last-Modified" = última modificación de la página. "Content-Length" = tamaño en bytes. "Content-Type: text/html" = tipo de contenido.
+
+𝗰𝘂𝗿𝗹 -𝘂 𝗨𝗦𝗨𝗔𝗥𝗜𝗢 𝗳𝘁𝗽://𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥/
+Qué hace: prueba el servicio FTP: entra con el usuario y lista los archivos de su carpeta personal.
+Palabras: -u USUARIO = entrar con ese usuario. ftp:// = protocolo FTP. IP_SERVIDOR = la IP obtenida en el Paso 0. La / final = la carpeta raíz del usuario.
+Salida: pide "Enter host password for user 'USUARIO':" (la contraseña de RHEL del usuario). Luego lista como ls -l: permisos (drwxr-xr-x), cantidad de enlaces, dueño, grupo, tamaño, fecha y nombre (Desktop, Documents, etc.).
+
+𝘀𝘀𝗵 𝗨𝗦𝗨𝗔𝗥𝗜𝗢@𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥
+Qué hace: prueba el servicio SSH abriendo una sesión remota en el servidor.
+Palabras: ssh = acceso remoto seguro. USUARIO@IP_SERVIDOR = con qué usuario y a qué máquina.
+Salida: la primera vez dice "The authenticity of host ... can't be established" (no conoce esta máquina) y pregunta "Are you sure you want to continue connecting (yes/no)?". Escribe yes. Luego "Warning: Permanently added ... to the list of known hosts" (la guardó) y pide la contraseña. Al entrar, el prompt es [USUARIO@nombre ~]$.
+
 𝗲𝘅𝗶𝘁
-Cierra la sesión SSH.
- 
+Qué hace: cierra la sesión SSH.
+Palabras: exit = salir de la sesión actual.
+Salida: "logout" y "Connection to IP_SERVIDOR closed.".
+
 Paso 2: Utilizando IP tables bloquee el tráfico del puerto 80, 21 y 22 para bloquear las conexiones hacia ambos servicios, muestre los resultados
- 
+
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 -𝘆 𝗶𝗽𝘁𝗮𝗯𝗹𝗲𝘀-𝗻𝗳𝘁
+Qué hace: instala el comando iptables (en RHEL 10 va en este paquete, que trabaja sobre nftables).
+Palabras: iptables-nft = paquete con el comando iptables.
+Salida: la tabla de dnf con "Complete!", o "Nothing to do" si ya estaba.
+
+𝗶𝗽𝘁𝗮𝗯𝗹𝗲𝘀 --𝘃𝗲𝗿𝘀𝗶𝗼𝗻
+Qué hace: confirma que iptables funciona.
+Palabras: --version = mostrar versión.
+Salida: "iptables v1.8.x (nf_tables)" = versión y motor que usa (nf_tables es el nuevo sistema de filtrado).
+
 𝘀𝘂𝗱𝗼 𝗶𝗽𝘁𝗮𝗯𝗹𝗲𝘀 -𝗔 𝗜𝗡𝗣𝗨𝗧 -𝗽 𝘁𝗰𝗽 --𝗱𝗽𝗼𝗿𝘁 𝟴𝟬 -𝗷 𝗗𝗥𝗢𝗣
-Agrega una regla que descarta el tráfico TCP entrante al puerto 80 (web).
- 
+Qué hace: agrega una regla que descarta el tráfico TCP entrante al puerto 80 (web).
+Palabras: -A INPUT = agregar al final de la cadena INPUT (tráfico que entra a esta máquina). -p tcp = protocolo TCP. --dport 80 = puerto de destino 80. -j DROP = acción: descartar sin responder.
+Salida: ninguna.
+
 𝘀𝘂𝗱𝗼 𝗶𝗽𝘁𝗮𝗯𝗹𝗲𝘀 -𝗔 𝗜𝗡𝗣𝗨𝗧 -𝗽 𝘁𝗰𝗽 --𝗱𝗽𝗼𝗿𝘁 𝟮𝟭 -𝗷 𝗗𝗥𝗢𝗣
-Agrega una regla que descarta el tráfico TCP entrante al puerto 21 (FTP).
- 
+Qué hace: agrega una regla que descarta el tráfico TCP entrante al puerto 21 (FTP).
+Palabras: igual que la anterior, con --dport 21.
+Salida: ninguna.
+
 𝘀𝘂𝗱𝗼 𝗶𝗽𝘁𝗮𝗯𝗹𝗲𝘀 -𝗔 𝗜𝗡𝗣𝗨𝗧 -𝗽 𝘁𝗰𝗽 --𝗱𝗽𝗼𝗿𝘁 𝟮𝟮 -𝗷 𝗗𝗥𝗢𝗣
-Agrega una regla que descarta el tráfico TCP entrante al puerto 22 (SSH).
- 
+Qué hace: agrega una regla que descarta el tráfico TCP entrante al puerto 22 (SSH).
+Palabras: igual que la anterior, con --dport 22.
+Salida: ninguna.
+
 𝘀𝘂𝗱𝗼 𝗶𝗽𝘁𝗮𝗯𝗹𝗲𝘀 -𝗟 -𝗻
-Lista las reglas de iptables para mostrar que las tres reglas DROP quedaron aplicadas.
- 
-𝗰𝘂𝗿𝗹 --𝗰𝗼𝗻𝗻𝗲𝗰𝘁-𝘁𝗶𝗺𝗲𝗼𝘂𝘁 𝟱 -𝗜 𝗵𝘁𝘁𝗽://𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟬𝟵
-Prueba el puerto 80 con un límite de 5 segundos; ahora falla por tiempo agotado.
- 
-𝗰𝘂𝗿𝗹 --𝗰𝗼𝗻𝗻𝗲𝗰𝘁-𝘁𝗶𝗺𝗲𝗼𝘂𝘁 𝟱 𝗳𝘁𝗽://𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟬𝟵/
-Prueba el puerto 21 con un límite de 5 segundos; ahora falla por tiempo agotado.
- 
-𝘀𝘀𝗵 -𝗼 𝗖𝗼𝗻𝗻𝗲𝗰𝘁𝗧𝗶𝗺𝗲𝗼𝘂𝘁=𝟱 𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮@𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟬𝟵
-Prueba el puerto 22 con un límite de 5 segundos; ahora falla por tiempo agotado.
- 
+Qué hace: lista las reglas de iptables para mostrar que las tres reglas DROP quedaron aplicadas.
+Palabras: -L = list (listar). -n = mostrar números y no nombres (más rápido y claro).
+Salida: "Chain INPUT (policy ACCEPT)" = la cadena de entrada acepta por defecto lo que no tenga regla. La cabecera "target prot opt source destination" son las columnas: acción, protocolo, opciones, origen y destino. Cada regla se ve así: "DROP tcp -- 0.0.0.0/0 0.0.0.0/0 tcp dpt:80". DROP = descartar, tcp = protocolo, 0.0.0.0/0 = cualquier IP, dpt:80 = puerto destino 80. Deben aparecer dpt:80, dpt:21 y dpt:22. Las cadenas FORWARD y OUTPUT (reenvío y salida) salen sin reglas.
+
+𝗰𝘂𝗿𝗹 --𝗰𝗼𝗻𝗻𝗲𝗰𝘁-𝘁𝗶𝗺𝗲𝗼𝘂𝘁 𝟱 -𝗜 𝗵𝘁𝘁𝗽://𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥
+Qué hace: prueba el puerto 80 con un límite de 5 segundos; ahora falla por tiempo agotado.
+Palabras: --connect-timeout 5 = esperar máximo 5 segundos para conectar. -I = solo encabezados.
+Salida: "curl: (28) Failed to connect to IP port 80 after 5001 ms: Timeout was reached". (28) es el código de error de curl para tiempo agotado, y el "después de 5001 ms" son los 5 segundos que esperó. Hay timeout y no un rechazo porque DROP no responde.
+
+𝗰𝘂𝗿𝗹 --𝗰𝗼𝗻𝗻𝗲𝗰𝘁-𝘁𝗶𝗺𝗲𝗼𝘂𝘁 𝟱 𝗳𝘁𝗽://𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥/
+Qué hace: prueba el puerto 21 con un límite de 5 segundos; ahora falla por tiempo agotado.
+Palabras: igual que el anterior, con ftp:// (puerto 21).
+Salida: "curl: (28) Failed to connect to IP port 21 after 5001 ms: Timeout was reached".
+
+𝘀𝘀𝗵 -𝗼 𝗖𝗼𝗻𝗻𝗲𝗰𝘁𝗧𝗶𝗺𝗲𝗼𝘂𝘁=𝟱 𝗨𝗦𝗨𝗔𝗥𝗜𝗢@𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥
+Qué hace: prueba el puerto 22 con un límite de 5 segundos; ahora falla por tiempo agotado.
+Palabras: -o ConnectTimeout=5 = pasar la opción "esperar máximo 5 segundos".
+Salida: "ssh: connect to host IP port 22: Connection timed out" = no hubo respuesta en el tiempo límite.
+
 Paso 3: Utilizando IP tables habilite nuevamente el tráfico del puerto 80, 21 y 22 para permitir las conexiones hacia ambos servicios
- 
+
 𝘀𝘂𝗱𝗼 𝗶𝗽𝘁𝗮𝗯𝗹𝗲𝘀 -𝗗 𝗜𝗡𝗣𝗨𝗧 -𝗽 𝘁𝗰𝗽 --𝗱𝗽𝗼𝗿𝘁 𝟴𝟬 -𝗷 𝗗𝗥𝗢𝗣
-Elimina la regla que bloqueaba el puerto 80.
- 
+Qué hace: elimina la regla que bloqueaba el puerto 80.
+Palabras: -D INPUT = borrar de la cadena INPUT la regla idéntica a lo que sigue (debe escribirse igual que al crearla).
+Salida: ninguna.
+
 𝘀𝘂𝗱𝗼 𝗶𝗽𝘁𝗮𝗯𝗹𝗲𝘀 -𝗗 𝗜𝗡𝗣𝗨𝗧 -𝗽 𝘁𝗰𝗽 --𝗱𝗽𝗼𝗿𝘁 𝟮𝟭 -𝗷 𝗗𝗥𝗢𝗣
-Elimina la regla que bloqueaba el puerto 21.
- 
+Qué hace: elimina la regla que bloqueaba el puerto 21.
+Palabras: igual que el anterior, con --dport 21.
+Salida: ninguna.
+
 𝘀𝘂𝗱𝗼 𝗶𝗽𝘁𝗮𝗯𝗹𝗲𝘀 -𝗗 𝗜𝗡𝗣𝗨𝗧 -𝗽 𝘁𝗰𝗽 --𝗱𝗽𝗼𝗿𝘁 𝟮𝟮 -𝗷 𝗗𝗥𝗢𝗣
-Elimina la regla que bloqueaba el puerto 22.
- 
+Qué hace: elimina la regla que bloqueaba el puerto 22.
+Palabras: igual que el anterior, con --dport 22.
+Salida: ninguna.
+
 𝘀𝘂𝗱𝗼 𝗶𝗽𝘁𝗮𝗯𝗹𝗲𝘀 -𝗟 -𝗻
-Lista las reglas para mostrar que ya no hay reglas de bloqueo.
- 
-𝗰𝘂𝗿𝗹 -𝗜 𝗵𝘁𝘁𝗽://𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟬𝟵, 𝗰𝘂𝗿𝗹 -𝘂 𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮 𝗳𝘁𝗽://𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟬𝟵/ y 𝘀𝘀𝗵 𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮@𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟬𝟵
-Repiten las tres pruebas de conexión, que ahora vuelven a funcionar.
- 
+Qué hace: lista las reglas para mostrar que ya no hay reglas de bloqueo.
+Palabras: igual que antes.
+Salida: "Chain INPUT (policy ACCEPT)" y debajo solo la cabecera de columnas, sin ninguna línea DROP.
+
+𝗰𝘂𝗿𝗹 -𝗜 𝗵𝘁𝘁𝗽://𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥, 𝗰𝘂𝗿𝗹 -𝘂 𝗨𝗦𝗨𝗔𝗥𝗜𝗢 𝗳𝘁𝗽://𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥/ y 𝘀𝘀𝗵 𝗨𝗦𝗨𝗔𝗥𝗜𝗢@𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥
+Qué hace: repiten las tres pruebas de conexión, que ahora vuelven a funcionar.
+Palabras: son los mismos tres comandos del Paso 1 (se escriben uno por uno, no con las comas).
+Salida: HTTP/1.1 200 OK, el listado de la carpeta por FTP y la sesión SSH abierta, igual que en el Paso 1.
+
 Paso 4: Utilizando firewall-cmd (distro basada en Red Hat) bloquee el tráfico del puerto 80, 21 y 22 para bloquear las conexiones hacia ambos servicios
- 
+
+Nota: firewalld no filtra el tráfico que la VM se envía a sí misma, por eso estas pruebas se hacen desde el cliente (otra máquina). Si el cliente es Windows, usa curl.exe en vez de curl, porque en PowerShell "curl" es otro comando. Obtén la IP del servidor con 𝗶𝗽 -𝟰 -𝗯𝗿𝗶𝗲𝗳 𝗮𝗱𝗱𝗿𝗲𝘀𝘀 en la VM.
+
 𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗿𝗲𝗺𝗼𝘃𝗲-𝘀𝗲𝗿𝘃𝗶𝗰𝗲=𝗵𝘁𝘁𝗽
-Quita el servicio http (puerto 80) de las reglas activas de firewalld, con lo que se bloquea.
- 
+Qué hace: quita el servicio http (puerto 80) de las reglas activas de firewalld, con lo que se bloquea.
+Palabras: --remove-service=http = dejar de permitir el servicio http. Sin --permanent, el cambio es temporal (hasta recargar o reiniciar).
+Salida: "success".
+
 𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗿𝗲𝗺𝗼𝘃𝗲-𝘀𝗲𝗿𝘃𝗶𝗰𝗲=𝗳𝘁𝗽
-Quita el servicio ftp (puerto 21) de las reglas activas, con lo que se bloquea.
- 
+Qué hace: quita el servicio ftp (puerto 21) de las reglas activas, con lo que se bloquea.
+Palabras: igual que el anterior, con ftp.
+Salida: "success".
+
 𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗿𝗲𝗺𝗼𝘃𝗲-𝘀𝗲𝗿𝘃𝗶𝗰𝗲=𝘀𝘀𝗵
-Quita el servicio ssh (puerto 22) de las reglas activas, con lo que se bloquea.
- 
+Qué hace: quita el servicio ssh (puerto 22) de las reglas activas, con lo que se bloquea.
+Palabras: igual que el anterior, con ssh. Las sesiones SSH ya abiertas siguen, pero las nuevas se bloquean.
+Salida: "success".
+
 𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗹𝗶𝘀𝘁-𝘀𝗲𝗿𝘃𝗶𝗰𝗲𝘀
-Muestra los servicios permitidos, donde ya no aparecen http, ftp ni ssh.
- 
-𝗰𝘂𝗿𝗹 --𝗰𝗼𝗻𝗻𝗲𝗰𝘁-𝘁𝗶𝗺𝗲𝗼𝘂𝘁 𝟱 -𝗜 𝗵𝘁𝘁𝗽://𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟬𝟵, 𝗰𝘂𝗿𝗹 --𝗰𝗼𝗻𝗻𝗲𝗰𝘁-𝘁𝗶𝗺𝗲𝗼𝘂𝘁 𝟱 𝗳𝘁𝗽://𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟬𝟵/ y 𝘀𝘀𝗵 -𝗼 𝗖𝗼𝗻𝗻𝗲𝗰𝘁𝗧𝗶𝗺𝗲𝗼𝘂𝘁=𝟱 𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮@𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟬𝟵 (desde el cliente)
-Prueban los tres servicios desde la otra máquina, y ahora el firewall los rechaza al instante.
- 
+Qué hace: muestra los servicios permitidos, donde ya no aparecen http, ftp ni ssh.
+Palabras: --list-services = listar los servicios permitidos en la zona activa.
+Salida: una sola línea con los servicios permitidos, por ejemplo "cockpit dhcpv6-client". Si no aparecen http, ftp ni ssh, el bloqueo está aplicado.
+
+𝗰𝘂𝗿𝗹 --𝗰𝗼𝗻𝗻𝗲𝗰𝘁-𝘁𝗶𝗺𝗲𝗼𝘂𝘁 𝟱 -𝗜 𝗵𝘁𝘁𝗽://𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥, 𝗰𝘂𝗿𝗹 --𝗰𝗼𝗻𝗻𝗲𝗰𝘁-𝘁𝗶𝗺𝗲𝗼𝘂𝘁 𝟱 𝗳𝘁𝗽://𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥/ y 𝘀𝘀𝗵 -𝗼 𝗖𝗼𝗻𝗻𝗲𝗰𝘁𝗧𝗶𝗺𝗲𝗼𝘂𝘁=𝟱 𝗨𝗦𝗨𝗔𝗥𝗜𝗢@𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥 (desde el cliente)
+Qué hace: prueban los tres servicios desde la otra máquina, y ahora el firewall los rechaza al instante.
+Palabras: los mismos del Paso 2 (se escriben uno por uno).
+Salida: errores inmediatos, sin esperar los 5 segundos. En curl: "curl: (7) Failed to connect to IP port 80 ...: Couldn't connect to server" (el (7) es el código de error por conexión rechazada). En ssh: "ssh: connect to host IP port 22: No route to host" (firewalld responde con un aviso de "prohibido" que el cliente interpreta así). La diferencia con iptables es que DROP no responde (timeout) y firewalld rechaza con respuesta.
+
 Paso 5: Habilite nuevamente el tráfico del puerto 80, 21 y 22 para permitir las conexiones hacia ambos servicios
- 
+
 𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗮𝗱𝗱-𝘀𝗲𝗿𝘃𝗶𝗰𝗲=𝗵𝘁𝘁𝗽
-Vuelve a permitir el servicio http (puerto 80).
- 
+Qué hace: vuelve a permitir el servicio http (puerto 80).
+Palabras: --add-service=http = permitir el servicio http.
+Salida: "success".
+
 𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗮𝗱𝗱-𝘀𝗲𝗿𝘃𝗶𝗰𝗲=𝗳𝘁𝗽
-Vuelve a permitir el servicio ftp (puerto 21).
- 
+Qué hace: vuelve a permitir el servicio ftp (puerto 21).
+Palabras: igual que el anterior, con ftp.
+Salida: "success".
+
 𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗮𝗱𝗱-𝘀𝗲𝗿𝘃𝗶𝗰𝗲=𝘀𝘀𝗵
-Vuelve a permitir el servicio ssh (puerto 22).
- 
+Qué hace: vuelve a permitir el servicio ssh (puerto 22).
+Palabras: igual que el anterior, con ssh.
+Salida: "success".
+
 𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗹𝗶𝘀𝘁-𝘀𝗲𝗿𝘃𝗶𝗰𝗲𝘀
-Muestra los servicios permitidos, donde ya reaparecen ftp, http y ssh.
- 
-𝗰𝘂𝗿𝗹 -𝗜 𝗵𝘁𝘁𝗽://𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟬𝟵, 𝗰𝘂𝗿𝗹 -𝘂 𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮 𝗳𝘁𝗽://𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟬𝟵/ y 𝘀𝘀𝗵 𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮@𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟬𝟵 (desde el cliente)
-Repiten las tres pruebas desde la otra máquina, que ahora funcionan de nuevo.
- 
+Qué hace: muestra los servicios permitidos, donde ya reaparecen ftp, http y ssh.
+Palabras: igual que en el Paso 4.
+Salida: la línea de servicios permitidos, ahora con ftp, http y ssh incluidos.
+
+𝗰𝘂𝗿𝗹 -𝗜 𝗵𝘁𝘁𝗽://𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥, 𝗰𝘂𝗿𝗹 -𝘂 𝗨𝗦𝗨𝗔𝗥𝗜𝗢 𝗳𝘁𝗽://𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥/ y 𝘀𝘀𝗵 𝗨𝗦𝗨𝗔𝗥𝗜𝗢@𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥 (desde el cliente)
+Qué hace: repiten las tres pruebas desde la otra máquina, que ahora funcionan de nuevo.
+Palabras: los mismos del Paso 1 (uno por uno; con curl.exe si el cliente es Windows).
+Salida: HTTP/1.1 200 OK, el listado FTP y la sesión SSH abierta.
+
 ============================================================================================================================================================================================
 𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟯: 𝗜𝗡𝗦𝗧𝗔𝗟𝗔𝗖𝗜𝗢́𝗡 𝗗𝗘 𝗜𝗗𝗦 𝗦𝗡𝗢𝗥𝗧
- 
+
+Teoría: un IDS (sistema de detección de intrusos) observa el tráfico de red y avisa cuando coincide con una regla, pero no lo bloquea. Snort 3 trabaja con reglas del tipo acción, protocolo, origen -> destino y (opciones). Aquí se instala compilándolo desde el código fuente. Se necesitan tres piezas: libdnet, libdaq (la librería con la que Snort captura paquetes) y Snort. Durante todo el proceso se usa la IP de la VM (IP_SERVIDOR) y el nombre de la tarjeta (INTERFAZ).
+
+Paso 0 de la práctica: obtener los datos
+
+𝗶𝗽 -𝟰 -𝗯𝗿𝗶𝗲𝗳 𝗮𝗱𝗱𝗿𝗲𝘀𝘀
+Qué hace: da la IP de la VM (IP_SERVIDOR) y el nombre de la tarjeta (INTERFAZ).
+Palabras y salida: igual que en el Paso 0 general (la columna de nombre es INTERFAZ y la IP va antes de la barra).
+
 Paso 1: Descargar e instalar el IDS Snort
- 
+
+Antes: varios paquetes de desarrollo no están en los repositorios base de RHEL, hay que activar CRB (CodeReady Builder) y EPEL.
+
+𝘀𝘂𝗱𝗼 𝘀𝘂𝗯𝘀𝗰𝗿𝗶𝗽𝘁𝗶𝗼𝗻-𝗺𝗮𝗻𝗮𝗴𝗲𝗿 𝗿𝗲𝗽𝗼𝘀 --𝗲𝗻𝗮𝗯𝗹𝗲 𝗰𝗼𝗱𝗲𝗿𝗲𝗮𝗱𝘆-𝗯𝘂𝗶𝗹𝗱𝗲𝗿-𝗳𝗼𝗿-𝗿𝗵𝗲𝗹-𝟭𝟬-$(𝗮𝗿𝗰𝗵)-𝗿𝗽𝗺𝘀
+Qué hace: activa el repositorio CRB, donde están los paquetes -devel que Snort necesita.
+Palabras: subscription-manager repos = administra los repositorios de tu suscripción de Red Hat. --enable = activar. codeready-builder-for-rhel-10-... = nombre del repositorio. $(arch) = el sistema lo reemplaza por la arquitectura de tu equipo (x86_64). Requiere que la VM esté registrada con tu suscripción (por ejemplo, la gratuita de desarrollador).
+Salida: "Repository 'codeready-builder-for-rhel-10-x86_64-rpms' is enabled for this system." = quedó activado. Si dice que el sistema no está registrado, hay que registrarlo antes.
+
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 -𝘆 𝗵𝘁𝘁𝗽𝘀://𝗱𝗹.𝗳𝗲𝗱𝗼𝗿𝗮𝗽𝗿𝗼𝗷𝗲𝗰𝘁.𝗼𝗿𝗴/𝗽𝘂𝗯/𝗲𝗽𝗲𝗹/𝗲𝗽𝗲𝗹-𝗿𝗲𝗹𝗲𝗮𝘀𝗲-𝗹𝗮𝘁𝗲𝘀𝘁-𝟭𝟬.𝗻𝗼𝗮𝗿𝗰𝗵.𝗿𝗽𝗺
+Qué hace: instala el repositorio EPEL (paquetes extra de la comunidad), necesario para luajit y para Google Authenticator de la Práctica 4.
+Palabras: install -y = instalar sin preguntar. La URL = el paquete epel-release para la versión 10; dnf lo descarga e instala. noarch = sirve para cualquier arquitectura.
+Salida: la tabla de dnf con el paquete epel-release y "Complete!".
+
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗿𝗲𝗽𝗼𝗹𝗶𝘀𝘁
+Qué hace: confirma que CRB y EPEL quedaron activos.
+Palabras: repolist = listar los repositorios habilitados.
+Salida: columnas "repo id" y "repo name". Deben aparecer los repositorios epel y codeready-builder (o crb).
+
 𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 𝗴𝗶𝘁 𝗴𝗰𝗰 𝗴𝗰𝗰-𝗰++ 𝗺𝗮𝗸𝗲 𝗰𝗺𝗮𝗸𝗲 𝗮𝘂𝘁𝗼𝗰𝗼𝗻𝗳 𝗮𝘂𝘁𝗼𝗺𝗮𝗸𝗲 𝗹𝗶𝗯𝘁𝗼𝗼𝗹 𝗳𝗹𝗲𝘅 𝗯𝗶𝘀𝗼𝗻 𝗽𝗸𝗴𝗰𝗼𝗻𝗳-𝗽𝗸𝗴-𝗰𝗼𝗻𝗳𝗶𝗴 𝘄𝗴𝗲𝘁 𝘂𝗻𝘇𝗶𝗽 𝗻𝗮𝗻𝗼 𝗹𝗶𝗯𝗽𝗰𝗮𝗽-𝗱𝗲𝘃𝗲𝗹 𝗽𝗰𝗿𝗲𝟮-𝗱𝗲𝘃𝗲𝗹 𝗵𝘄𝗹𝗼𝗰-𝗱𝗲𝘃𝗲𝗹 𝗼𝗽𝗲𝗻𝘀𝘀𝗹-𝗱𝗲𝘃𝗲𝗹 𝗹𝘂𝗮𝗷𝗶𝘁-𝗱𝗲𝘃𝗲𝗹 𝘇𝗹𝗶𝗯-𝗱𝗲𝘃𝗲𝗹 𝗹𝗶𝗯𝗺𝗻𝗹-𝗱𝗲𝘃𝗲𝗹 𝗹𝗶𝗯𝗻𝗲𝘁𝗳𝗶𝗹𝘁𝗲𝗿_𝗾𝘂𝗲𝘂𝗲-𝗱𝗲𝘃𝗲𝗹 𝗹𝗶𝗯𝘁𝗶𝗿𝗽𝗰-𝗱𝗲𝘃𝗲𝗹 𝘅𝘇-𝗱𝗲𝘃𝗲𝗹 𝗹𝗶𝗯𝘂𝘂𝗶𝗱-𝗱𝗲𝘃𝗲𝗹 𝗰𝗵𝗲𝗰𝗸-𝗱𝗲𝘃𝗲𝗹 -𝘆
-Instala las herramientas de compilación y las librerías que Snort necesita.
- 
+Qué hace: instala las herramientas de compilación y las librerías que Snort necesita.
+Palabras: sudo dnf install = instalar paquetes como administrador. -y (al final) = sin preguntar. Paquetes: git = descarga código desde GitHub. gcc y gcc-c++ = compiladores de C y C++. make = ejecuta la compilación. cmake = prepara la compilación de Snort. autoconf, automake y libtool = generan los scripts de compilación de libdnet y libdaq. flex y bison = generadores de analizadores (los usa el código de Snort). pkgconf-pkg-config = ayuda a encontrar las librerías instaladas. wget = descarga archivos. unzip = descomprime .zip. nano = editor de texto. libpcap-devel = captura de paquetes. pcre2-devel = expresiones regulares. hwloc-devel = detección del hardware. openssl-devel = criptografía. luajit-devel = lenguaje Lua (la configuración de Snort 3 es Lua). zlib-devel = compresión. libmnl-devel = comunicación con el kernel. libnetfilter_queue-devel = cola de paquetes de netfilter. libtirpc-devel = llamadas remotas (RPC). xz-devel = compresión xz. libuuid-devel = identificadores únicos. check-devel = pruebas de código. El sufijo -devel indica que son los archivos para compilar, no solo para ejecutar.
+Salida: la tabla de dnf (columnas Package, Architecture, Version, Repository y Size) con "Installing" y las dependencias; el "Repository" debe mostrar BaseOS, AppStream, crb o epel. Termina con "Complete!". Si dice "No match for argument: paquete", ese repositorio no está activo (revisa el paso de CRB y EPEL).
+
 𝗴𝗶𝘁 𝗰𝗹𝗼𝗻𝗲 𝗵𝘁𝘁𝗽𝘀://𝗴𝗶𝘁𝗵𝘂𝗯.𝗰𝗼𝗺/𝗱𝘂𝗴𝘀𝗼𝗻𝗴/𝗹𝗶𝗯𝗱𝗻𝗲𝘁.𝗴𝗶𝘁
-Descarga el código fuente de la librería libdnet desde GitHub.
- 
+Qué hace: descarga el código fuente de la librería libdnet desde GitHub.
+Palabras: git clone = copiar un repositorio. La URL = dónde está el repositorio.
+Salida: "Cloning into 'libdnet'..." y líneas de progreso (remote: Enumerating/Counting/Compressing objects, Receiving objects, Resolving deltas con porcentajes). Al final queda la carpeta libdnet.
+
 𝗰𝗱 𝗹𝗶𝗯𝗱𝗻𝗲𝘁
-Entra a la carpeta descargada.
- 
+Qué hace: entra a la carpeta descargada.
+Palabras: cd = cambiar de carpeta.
+Salida: ninguna.
+
 ./𝗰𝗼𝗻𝗳𝗶𝗴𝘂𝗿𝗲
-Verifica el sistema y prepara la compilación.
- 
+Qué hace: verifica el sistema y prepara la compilación.
+Palabras: ./ = ejecutar un archivo de esta carpeta. configure = script que revisa qué hay instalado.
+Salida: muchas líneas "checking for ... yes/no" (cada una revisa algo), y termina con "config.status: creating Makefile" (se creó el archivo de la compilación).
+
 𝗺𝗮𝗸𝗲 -𝗷𝟮
-Compila el código fuente usando 2 procesos en paralelo.
- 
+Qué hace: compila el código fuente usando 2 procesos en paralelo.
+Palabras: make = compilar. -j2 = usar 2 procesos a la vez.
+Salida: líneas de compilación (CC archivo.o = compilando un archivo; CCLD = enlazando). Si no dice "Error", terminó bien.
+
 𝘀𝘂𝗱𝗼 𝗺𝗮𝗸𝗲 𝗶𝗻𝘀𝘁𝗮𝗹𝗹
-Copia la librería compilada a las rutas del sistema.
- 
+Qué hace: copia la librería compilada a las rutas del sistema.
+Palabras: make install = instalar lo compilado.
+Salida: líneas "Installing" o "/usr/bin/install -c ... /usr/local/lib" que indican dónde copió cada archivo.
+
 𝘀𝘂𝗱𝗼 𝗹𝗱𝗰𝗼𝗻𝗳𝗶𝗴
-Actualiza la lista de librerías que el sistema reconoce.
- 
+Qué hace: actualiza la lista de librerías que el sistema reconoce.
+Palabras: ldconfig = reconstruye el índice de librerías compartidas.
+Salida: ninguna.
+
 𝗰𝗱 ~
-Regresa a la carpeta home del usuario.
- 
+Qué hace: regresa a la carpeta home del usuario.
+Palabras: ~ = carpeta personal.
+Salida: ninguna.
+
 𝗴𝗶𝘁 𝗰𝗹𝗼𝗻𝗲 𝗵𝘁𝘁𝗽𝘀://𝗴𝗶𝘁𝗵𝘂𝗯.𝗰𝗼𝗺/𝘀𝗻𝗼𝗿𝘁𝟯/𝗹𝗶𝗯𝗱𝗮𝗾.𝗴𝗶𝘁
-Descarga la librería que permite a Snort capturar paquetes de la red.
- 
+Qué hace: descarga la librería que permite a Snort capturar paquetes de la red.
+Palabras: igual que el clone anterior, con el repositorio oficial libdaq (Data AcQuisition).
+Salida: "Cloning into 'libdaq'..." con progreso, y queda la carpeta libdaq.
+
 𝗰𝗱 𝗹𝗶𝗯𝗱𝗮𝗾
-Entra a la carpeta descargada.
- 
+Qué hace: entra a la carpeta descargada.
+Palabras: cd = cambiar de carpeta.
+Salida: ninguna.
+
 ./𝗯𝗼𝗼𝘁𝘀𝘁𝗿𝗮𝗽
-Genera el script configure con las herramientas autotools.
- 
+Qué hace: genera el script configure con las herramientas autotools.
+Palabras: bootstrap = script que ejecuta autoconf, automake y libtool.
+Salida: líneas como "libtoolize: putting auxiliary files in ..." y "configure.ac: installing ...". Al final se crea el archivo configure.
+
 ./𝗰𝗼𝗻𝗳𝗶𝗴𝘂𝗿𝗲
-Verifica el sistema y prepara la compilación.
- 
+Qué hace: verifica el sistema y prepara la compilación.
+Palabras: igual que en libdnet.
+Salida: líneas "checking ..." y al final "config.status: creating Makefile".
+
 𝗺𝗮𝗸𝗲 -𝗷𝟮
-Compila el código fuente usando 2 procesos en paralelo.
- 
+Qué hace: compila el código fuente usando 2 procesos en paralelo.
+Palabras: igual que en libdnet.
+Salida: líneas de compilación sin "Error".
+
 𝘀𝘂𝗱𝗼 𝗺𝗮𝗸𝗲 𝗶𝗻𝘀𝘁𝗮𝗹𝗹
-Copia la librería compilada a las rutas del sistema.
- 
+Qué hace: copia la librería compilada a las rutas del sistema.
+Palabras: igual que en libdnet.
+Salida: líneas de instalación en /usr/local/lib y /usr/local/include (aquí también quedan los módulos de captura en /usr/local/lib/daq).
+
 𝘀𝘂𝗱𝗼 𝗹𝗱𝗰𝗼𝗻𝗳𝗶𝗴
-Actualiza la lista de librerías que el sistema reconoce.
- 
+Qué hace: actualiza la lista de librerías que el sistema reconoce.
+Palabras: igual que antes.
+Salida: ninguna.
+
 𝗰𝗱 ~
-Regresa a la carpeta home del usuario.
- 
+Qué hace: regresa a la carpeta home del usuario.
+Palabras: igual que antes.
+Salida: ninguna.
+
 𝗴𝗶𝘁 𝗰𝗹𝗼𝗻𝗲 𝗵𝘁𝘁𝗽𝘀://𝗴𝗶𝘁𝗵𝘂𝗯.𝗰𝗼𝗺/𝘀𝗻𝗼𝗿𝘁𝟯/𝘀𝗻𝗼𝗿𝘁𝟯.𝗴𝗶𝘁
-Descarga el código fuente oficial de Snort 3.
- 
+Qué hace: descarga el código fuente oficial de Snort 3.
+Palabras: igual que los clone anteriores, con el repositorio de Snort 3.
+Salida: "Cloning into 'snort3'..." con progreso, y queda la carpeta snort3.
+
 𝗰𝗱 𝘀𝗻𝗼𝗿𝘁𝟯
-Entra a la carpeta descargada.
- 
+Qué hace: entra a la carpeta descargada.
+Palabras: cd = cambiar de carpeta.
+Salida: ninguna.
+
 ./𝗰𝗼𝗻𝗳𝗶𝗴𝘂𝗿𝗲_𝗰𝗺𝗮𝗸𝗲.𝘀𝗵 --𝗽𝗿𝗲𝗳𝗶𝘅=/𝘂𝘀𝗿/𝗹𝗼𝗰𝗮𝗹/𝘀𝗻𝗼𝗿𝘁
-Prepara la compilación e indica que Snort se instalará en /usr/local/snort.
- 
+Qué hace: prepara la compilación e indica que Snort se instalará en /usr/local/snort.
+Palabras: configure_cmake.sh = script de Snort que ejecuta cmake. --prefix=/usr/local/snort = carpeta donde se instalará.
+Salida: líneas de cmake ("-- Found ..." por cada librería que encontró, "-- Looking for ... - found") y un resumen con "Configuring done" y "Generating done"; además crea la carpeta build. Si dice "Could not find DAQ", libdaq no quedó instalada (revisa su paso).
+
 𝗰𝗱 𝗯𝘂𝗶𝗹𝗱
-Entra a la carpeta donde cmake dejó los archivos de compilación.
- 
+Qué hace: entra a la carpeta donde cmake dejó los archivos de compilación.
+Palabras: build = carpeta de compilación.
+Salida: ninguna.
+
 𝗺𝗮𝗸𝗲 -𝗷𝟮
-Compila Snort usando 2 procesos en paralelo.
- 
+Qué hace: compila Snort usando 2 procesos en paralelo.
+Palabras: igual que antes.
+Salida: líneas "[ 12%] Building CXX object ..." con porcentaje de avance; el 100% = terminó. Tarda bastante (varios minutos).
+
 𝘀𝘂𝗱𝗼 𝗺𝗮𝗸𝗲 𝗶𝗻𝘀𝘁𝗮𝗹𝗹
-Copia Snort compilado a /usr/local/snort.
- 
+Qué hace: copia Snort compilado a /usr/local/snort.
+Palabras: igual que antes.
+Salida: líneas "-- Installing: /usr/local/snort/..." con cada archivo copiado (programa, configuración snort.lua y reglas de ejemplo).
+
 𝘀𝘂𝗱𝗼 𝘀𝗵 -𝗰 '𝗲𝗰𝗵𝗼 "/𝘂𝘀𝗿/𝗹𝗼𝗰𝗮𝗹/𝗹𝗶𝗯" > /𝗲𝘁𝗰/𝗹𝗱.𝘀𝗼.𝗰𝗼𝗻𝗳.𝗱/𝘀𝗻𝗼𝗿𝘁.𝗰𝗼𝗻𝗳'
-Crea un archivo que agrega /usr/local/lib a las rutas donde el sistema busca librerías.
- 
+Qué hace: crea un archivo que agrega /usr/local/lib a las rutas donde el sistema busca librerías.
+Palabras: sudo sh -c '...' = ejecuta todo lo que está entre comillas como administrador (así el > también tiene permisos). echo "/usr/local/lib" = escribe esa ruta. > = guarda en el archivo (lo reemplaza). /etc/ld.so.conf.d/snort.conf = archivo donde el sistema lee rutas extra de librerías.
+Salida: ninguna.
+
 𝘀𝘂𝗱𝗼 𝘀𝗵 -𝗰 '𝗲𝗰𝗵𝗼 "/𝘂𝘀𝗿/𝗹𝗼𝗰𝗮𝗹/𝗹𝗶𝗯𝟲𝟰" >> /𝗲𝘁𝗰/𝗹𝗱.𝘀𝗼.𝗰𝗼𝗻𝗳.𝗱/𝘀𝗻𝗼𝗿𝘁.𝗰𝗼𝗻𝗳'
-Agrega /usr/local/lib64 al mismo archivo sin borrar lo anterior.
- 
+Qué hace: agrega /usr/local/lib64 al mismo archivo sin borrar lo anterior.
+Palabras: igual que el anterior, pero >> = agregar al final del archivo sin borrar lo que ya tiene.
+Salida: ninguna.
+
 𝘀𝘂𝗱𝗼 𝗹𝗱𝗰𝗼𝗻𝗳𝗶𝗴
-Hace que el sistema reconozca las rutas recién registradas.
- 
+Qué hace: hace que el sistema reconozca las rutas recién registradas.
+Palabras: igual que antes.
+Salida: ninguna.
+
 𝘀𝘂𝗱𝗼 𝗹𝗻 -𝘀𝗳 /𝘂𝘀𝗿/𝗹𝗼𝗰𝗮𝗹/𝘀𝗻𝗼𝗿𝘁/𝗯𝗶𝗻/𝘀𝗻𝗼𝗿𝘁 /𝘂𝘀𝗿/𝗯𝗶𝗻/𝘀𝗻𝗼𝗿𝘁
-Crea un acceso directo para ejecutar solo snort desde cualquier carpeta.
- 
+Qué hace: crea un acceso directo para ejecutar solo snort desde cualquier carpeta.
+Palabras: ln = crear un enlace. -s = enlace simbólico (un acceso directo). -f = reemplazar si ya existe. Primera ruta = el programa real. Segunda ruta = dónde queda el acceso directo (/usr/bin está en el PATH).
+Salida: ninguna.
+
 𝗹𝗱𝗰𝗼𝗻𝗳𝗶𝗴 -𝗽 | 𝗴𝗿𝗲𝗽 𝗹𝗶𝗯𝗱𝗮𝗾
-Muestra si el sistema ya reconoce la librería libdaq (usado al corregir el error).
- 
+Qué hace: muestra si el sistema ya reconoce la librería libdaq (usado al corregir el error).
+Palabras: ldconfig -p = imprime la lista de librerías conocidas. | grep libdaq = deja solo las que contienen "libdaq".
+Salida: líneas como "libdaq.so.3 (libc6,x86-64) => /usr/local/lib/libdaq.so.3": nombre de la librería, formato (libc6,x86-64) y la ruta donde está. Si no sale nada, el sistema no la encuentra y Snort dará error al iniciar.
+
 Paso 2: Crear las reglas de detección (ICMP, puerto 21, 22 y 80)
- 
+
 𝘀𝘂𝗱𝗼 𝗻𝗮𝗻𝗼 /𝘂𝘀𝗿/𝗹𝗼𝗰𝗮𝗹/𝘀𝗻𝗼𝗿𝘁/𝗲𝘁𝗰/𝘀𝗻𝗼𝗿𝘁/𝗹𝗼𝗰𝗮𝗹.𝗿𝘂𝗹𝗲𝘀
-Abre el editor para crear el archivo donde se escriben las 4 reglas.
- 
+Qué hace: abre el editor para crear el archivo donde se escriben las 4 reglas.
+Palabras: nano = editor de texto de terminal. La ruta = el archivo nuevo local.rules.
+Salida: se abre una pantalla en blanco. Abajo hay atajos (^O = Ctrl+O guarda, ^X = Ctrl+X sale).
+
+Escribe estas 4 líneas dentro de nano:
+
+𝗮𝗹𝗲𝗿𝘁 𝗶𝗰𝗺𝗽 𝗮𝗻𝘆 𝗮𝗻𝘆 -> 𝗮𝗻𝘆 𝗮𝗻𝘆 (𝗺𝘀𝗴:"𝗧𝗿𝗮𝗳𝗶𝗰𝗼 𝗜𝗖𝗠𝗣 𝗱𝗲𝘁𝗲𝗰𝘁𝗮𝗱𝗼"; 𝘀𝗶𝗱:𝟭𝟬𝟬𝟬𝟬𝟬𝟭; 𝗿𝗲𝘃:𝟭;)
+𝗮𝗹𝗲𝗿𝘁 𝘁𝗰𝗽 𝗮𝗻𝘆 𝗮𝗻𝘆 -> 𝗮𝗻𝘆 𝟮𝟭 (𝗺𝘀𝗴:"𝗧𝗿𝗮𝗳𝗶𝗰𝗼 𝗮𝗹 𝗽𝘂𝗲𝗿𝘁𝗼 𝟮𝟭 𝗙𝗧𝗣 𝗱𝗲𝘁𝗲𝗰𝘁𝗮𝗱𝗼"; 𝘀𝗶𝗱:𝟭𝟬𝟬𝟬𝟬𝟬𝟮; 𝗿𝗲𝘃:𝟭;)
+𝗮𝗹𝗲𝗿𝘁 𝘁𝗰𝗽 𝗮𝗻𝘆 𝗮𝗻𝘆 -> 𝗮𝗻𝘆 𝟮𝟮 (𝗺𝘀𝗴:"𝗧𝗿𝗮𝗳𝗶𝗰𝗼 𝗮𝗹 𝗽𝘂𝗲𝗿𝘁𝗼 𝟮𝟮 𝗦𝗦𝗛 𝗱𝗲𝘁𝗲𝗰𝘁𝗮𝗱𝗼"; 𝘀𝗶𝗱:𝟭𝟬𝟬𝟬𝟬𝟬𝟯; 𝗿𝗲𝘃:𝟭;)
+𝗮𝗹𝗲𝗿𝘁 𝘁𝗰𝗽 𝗮𝗻𝘆 𝗮𝗻𝘆 -> 𝗮𝗻𝘆 𝟴𝟬 (𝗺𝘀𝗴:"𝗧𝗿𝗮𝗳𝗶𝗰𝗼 𝗮𝗹 𝗽𝘂𝗲𝗿𝘁𝗼 𝟴𝟬 𝗛𝗧𝗧𝗣 𝗱𝗲𝘁𝗲𝗰𝘁𝗮𝗱𝗼"; 𝘀𝗶𝗱:𝟭𝟬𝟬𝟬𝟬𝟬𝟰; 𝗿𝗲𝘃:𝟭;)
+
+Significado de cada palabra de una regla: alert = la acción, genera una alerta. icmp o tcp = el protocolo. El primer "any any" = cualquier IP y cualquier puerto de origen. -> = sentido del tráfico (de origen a destino). El segundo "any 21" = cualquier IP de destino y el puerto 21 (en la regla ICMP, "any any" porque ICMP no tiene puertos). msg:"..." = el texto que sale en la alerta. sid:1000001 = número único de la regla (los propios deben ser mayores a 1000000). rev:1 = versión de la regla. Los paréntesis encierran las opciones y cada opción termina en punto y coma.
+
+Para guardar: Ctrl+O, Enter (confirma el nombre) y Ctrl+X (salir).
+
 𝘀𝘂𝗱𝗼 𝘀𝗻𝗼𝗿𝘁 -𝗧 -𝗰 /𝘂𝘀𝗿/𝗹𝗼𝗰𝗮𝗹/𝘀𝗻𝗼𝗿𝘁/𝗲𝘁𝗰/𝘀𝗻𝗼𝗿𝘁/𝘀𝗻𝗼𝗿𝘁.𝗹𝘂𝗮 -𝗥 /𝘂𝘀𝗿/𝗹𝗼𝗰𝗮𝗹/𝘀𝗻𝗼𝗿𝘁/𝗲𝘁𝗰/𝘀𝗻𝗼𝗿𝘁/𝗹𝗼𝗰𝗮𝗹.𝗿𝘂𝗹𝗲𝘀 --𝗱𝗮𝗾-𝗱𝗶𝗿 /𝘂𝘀𝗿/𝗹𝗼𝗰𝗮𝗹/𝗹𝗶𝗯/𝗱𝗮𝗾
-Prueba que la configuración y las reglas no tengan errores, sin iniciar la captura.
- 
+Qué hace: prueba que la configuración y las reglas no tengan errores, sin iniciar la captura.
+Palabras: snort = el IDS. -T = test, solo validar. -c .../snort.lua = el archivo de configuración principal. -R .../local.rules = el archivo de reglas que acabamos de crear. --daq-dir /usr/local/lib/daq = carpeta con los módulos de captura de libdaq.
+Salida: "--== Initializing Snort ==--" y bloques "Initializing ..." (cada módulo que cargó). "rule counts" muestra cuántas reglas leyó (debe decir 4 en total). Termina con "Snort successfully validated the configuration (with 0 warnings)." = todo correcto. Si dice "ERROR", indica el archivo y la línea con el problema.
+
 Paso 3: Ejecutar el IDS
- 
-𝘀𝘂𝗱𝗼 𝘀𝗻𝗼𝗿𝘁 -𝗰 /𝘂𝘀𝗿/𝗹𝗼𝗰𝗮𝗹/𝘀𝗻𝗼𝗿𝘁/𝗲𝘁𝗰/𝘀𝗻𝗼𝗿𝘁/𝘀𝗻𝗼𝗿𝘁.𝗹𝘂𝗮 -𝗥 /𝘂𝘀𝗿/𝗹𝗼𝗰𝗮𝗹/𝘀𝗻𝗼𝗿𝘁/𝗲𝘁𝗰/𝘀𝗻𝗼𝗿𝘁/𝗹𝗼𝗰𝗮𝗹.𝗿𝘂𝗹𝗲𝘀 -𝗶 𝗲𝗻𝘀𝟭𝟲𝟬 --𝗱𝗮𝗾-𝗱𝗶𝗿 /𝘂𝘀𝗿/𝗹𝗼𝗰𝗮𝗹/𝗹𝗶𝗯/𝗱𝗮𝗾 -𝗔 𝗮𝗹𝗲𝗿𝘁_𝗳𝗮𝘀𝘁 -𝗸 𝗻𝗼𝗻𝗲
-Inicia Snort vigilando la interfaz ens160 con las reglas creadas y muestra las alertas en pantalla.
- 
-Paso 4: Pruebas desde la máquina host (Windows 11, PowerShell)
- 
-𝗽𝗶𝗻𝗴 𝟭𝟵𝟮.𝟭𝟲𝟴.𝟮𝟰𝟯.𝟭𝟯𝟬
-Envía paquetes ICMP a la VM para activar la regla 1.
- 
-𝗧𝗲𝘀𝘁-𝗡𝗲𝘁𝗖𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝟭𝟵𝟮.𝟭𝟲𝟴.𝟮𝟰𝟯.𝟭𝟯𝟬 -𝗣𝗼𝗿𝘁 𝟮𝟭
-Intenta conectarse al puerto 21 de la VM para activar la regla 2.
- 
-𝗧𝗲𝘀𝘁-𝗡𝗲𝘁𝗖𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝟭𝟵𝟮.𝟭𝟲𝟴.𝟮𝟰𝟯.𝟭𝟯𝟬 -𝗣𝗼𝗿𝘁 𝟮𝟮
-Intenta conectarse al puerto 22 de la VM para activar la regla 3.
- 
-𝗧𝗲𝘀𝘁-𝗡𝗲𝘁𝗖𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝟭𝟵𝟮.𝟭𝟲𝟴.𝟮𝟰𝟯.𝟭𝟯𝟬 -𝗣𝗼𝗿𝘁 𝟴𝟬
-Intenta conectarse al puerto 80 de la VM para activar la regla 4.
- 
+
+𝘀𝘂𝗱𝗼 𝘀𝗻𝗼𝗿𝘁 -𝗰 /𝘂𝘀𝗿/𝗹𝗼𝗰𝗮𝗹/𝘀𝗻𝗼𝗿𝘁/𝗲𝘁𝗰/𝘀𝗻𝗼𝗿𝘁/𝘀𝗻𝗼𝗿𝘁.𝗹𝘂𝗮 -𝗥 /𝘂𝘀𝗿/𝗹𝗼𝗰𝗮𝗹/𝘀𝗻𝗼𝗿𝘁/𝗲𝘁𝗰/𝘀𝗻𝗼𝗿𝘁/𝗹𝗼𝗰𝗮𝗹.𝗿𝘂𝗹𝗲𝘀 -𝗶 𝗜𝗡𝗧𝗘𝗥𝗙𝗔𝗭 --𝗱𝗮𝗾-𝗱𝗶𝗿 /𝘂𝘀𝗿/𝗹𝗼𝗰𝗮𝗹/𝗹𝗶𝗯/𝗱𝗮𝗾 -𝗔 𝗮𝗹𝗲𝗿𝘁_𝗳𝗮𝘀𝘁 -𝗸 𝗻𝗼𝗻𝗲
+Qué hace: inicia Snort vigilando la interfaz INTERFAZ (la obtenida en el Paso 0) con las reglas creadas y muestra las alertas en pantalla.
+Palabras: sudo = capturar tráfico requiere administrador. -c y -R = igual que en la prueba. -i INTERFAZ = tarjeta de red que vigila. --daq-dir = módulos de captura. -A alert_fast = mostrar cada alerta en una línea en pantalla. -k none = no verificar los checksums (en máquinas virtuales suelen salir incorrectos y Snort descartaría los paquetes).
+Salida: primero "--== Initializing Snort ==--" y los módulos cargados. "Commencing packet processing" y "++ [0] INTERFAZ" indican que ya está vigilando esa tarjeta. Se queda esperando. Cada alerta aparecerá en una línea (ver Paso 4). Para detener Snort presiona Ctrl+C; al detenerse muestra "Packet Statistics" con el resumen de paquetes procesados y alertas.
+
+Paso 4: Pruebas desde la máquina host (Windows 10, PowerShell)
+
+(Con Snort corriendo en la VM, abre PowerShell en Windows. IP_SERVIDOR es la IP obtenida en el Paso 0.)
+
+𝗽𝗶𝗻𝗴 𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥
+Qué hace: envía paquetes ICMP a la VM para activar la regla 1.
+Palabras: ping = envía un "¿estás ahí?" (ICMP). IP_SERVIDOR = la VM.
+Salida en Windows: "Respuesta desde IP: bytes=32 tiempo<1ms TTL=64" (la VM respondió; bytes = tamaño, tiempo = latencia, TTL = vida del paquete). Al final, estadísticas "Enviados = 4, Recibidos = 4, Perdidos = 0". En la VM, cada ping genera una alerta como: "12/09-10:15:32.123456 [**] [1:1000001:1] "Trafico ICMP detectado" [**] [Priority: 0] {ICMP} IP_HOST -> IP_SERVIDOR". Significado: fecha y hora con microsegundos; [1:1000001:1] = generador:sid:revisión de la regla; entre comillas = el msg de la regla; [Priority: 0] = prioridad; {ICMP} = protocolo; origen -> destino = quién envió el tráfico y a quién.
+
+𝗧𝗲𝘀𝘁-𝗡𝗲𝘁𝗖𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥 -𝗣𝗼𝗿𝘁 𝟮𝟭
+Qué hace: intenta conectarse al puerto 21 de la VM para activar la regla 2.
+Palabras: Test-NetConnection = comando de PowerShell que prueba una conexión TCP. -Port 21 = puerto a probar.
+Salida en Windows: ComputerName = destino. RemoteAddress = su IP. RemotePort = 21. InterfaceAlias = tarjeta de Windows usada. SourceAddress = IP del host. TcpTestSucceeded = True si el puerto aceptó la conexión, False si no. No importa si sale False (por ejemplo, si el firewall de la VM lo bloquea o no hay servicio): Snort ve el paquete de todas formas y genera la alerta [1:1000002:1] con {TCP} IP_HOST:puerto_origen -> IP_SERVIDOR:21.
+
+𝗧𝗲𝘀𝘁-𝗡𝗲𝘁𝗖𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥 -𝗣𝗼𝗿𝘁 𝟮𝟮
+Qué hace: intenta conectarse al puerto 22 de la VM para activar la regla 3.
+Palabras: igual que el anterior, con -Port 22.
+Salida: igual que el anterior; en la VM aparece la alerta [1:1000003:1] con "...:22".
+
+𝗧𝗲𝘀𝘁-𝗡𝗲𝘁𝗖𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥 -𝗣𝗼𝗿𝘁 𝟴𝟬
+Qué hace: intenta conectarse al puerto 80 de la VM para activar la regla 4.
+Palabras: igual que el anterior, con -Port 80.
+Salida: igual que el anterior; en la VM aparece la alerta [1:1000004:1] con "...:80".
+
 ============================================================================================================================================================================================
 𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟰: 𝗖𝗢𝗡𝗙𝗜𝗚𝗨𝗥𝗔𝗥 𝟮𝗙𝗔 𝗖𝗢𝗡 𝗚𝗢𝗢𝗚𝗟𝗘 𝗔𝗨𝗧𝗛𝗘𝗡𝗧𝗜𝗖𝗔𝗧𝗢𝗥, 𝗠𝗢́𝗗𝗨𝗟𝗢 𝗣𝗔𝗠 𝗣𝗔𝗥𝗔 𝗔𝗖𝗖𝗘𝗦𝗢 𝗦𝗦𝗛
- 
+
+Teoría: 2FA (doble factor) pide dos cosas para entrar: algo que sabes (la contraseña) y algo que tienes (el código de 6 dígitos que cambia cada 30 segundos en el teléfono). PAM es el sistema de autenticación de Linux. SSH le delega el login y PAM, con el módulo de Google Authenticator, pide el código. Para esta práctica necesitas el repositorio EPEL instalado en el Paso 1 de la Práctica 3 y la app Google Authenticator en tu teléfono. Datos: USUARIO con 𝘄𝗵𝗼𝗮𝗺𝗶 e IP_SERVIDOR con 𝗶𝗽 -𝟰 -𝗯𝗿𝗶𝗲𝗳 𝗮𝗱𝗱𝗿𝗲𝘀𝘀.
+
 Paso 1: Instalar y configurar Google Authenticator para el usuario que accede por SSH
- 
+
 𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 𝗴𝗼𝗼𝗴𝗹𝗲-𝗮𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗼𝗿 -𝘆
-Instala el paquete de Google Authenticator desde el repositorio EPEL.
- 
+Qué hace: instala el paquete de Google Authenticator desde el repositorio EPEL.
+Palabras: install -y = instalar sin preguntar. google-authenticator = paquete con el módulo PAM y el comando de configuración.
+Salida: la tabla de dnf con el paquete (Repository = epel) y "Complete!".
+
 𝗴𝗼𝗼𝗴𝗹𝗲-𝗮𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗼𝗿
-Genera la clave secreta, crea el archivo ~/.google_authenticator y permite vincular la app del teléfono (por QR o escribiendo la clave a mano).
- 
+Qué hace: genera la clave secreta, crea el archivo ~/.google_authenticator y permite vincular la app del teléfono (por QR o escribiendo la clave a mano). Ejecútalo como USUARIO, sin sudo.
+Palabras: google-authenticator = el programa de configuración (hace varias preguntas).
+Salida y respuestas: "Do you want authentication tokens to be time-based (y/n)" = ¿códigos que cambian con el tiempo? Responde y. Luego muestra un código QR (escanéalo con la app), "Your new secret key is:" (la clave para escribir a mano en la app), "Your verification code is" (un primer código) y "Your emergency scratch codes are:" (5 códigos de emergencia de un solo uso; guárdalos). Después pregunta: "Do you want me to update your ~/.google_authenticator file (y/n)" = ¿guardar la configuración? Responde y. "Do you want to disallow multiple uses of the same authentication token?" = ¿un código solo se puede usar una vez? Responde y. "Do you want to do so?" para ampliar la ventana de tiempo (tolerancia por si el reloj no coincide) = responde n. "Do you want to enable rate-limiting?" = ¿limitar los intentos fallidos por minuto? Responde y.
+
 Paso 2: Configurar PAM para usar Google Authenticator
- 
+
 𝘀𝘂𝗱𝗼 𝗺𝗸𝗱𝗶𝗿 -𝗽 /𝘃𝗮𝗿/𝗹𝗶𝗯/𝗴𝗼𝗼𝗴𝗹𝗲-𝗮𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗼𝗿
-Crea la carpeta donde se guardará el archivo secreto en una ubicación que SELinux permite.
- 
-𝘀𝘂𝗱𝗼 𝗰𝗽 ~/.𝗴𝗼𝗼𝗴𝗹𝗲_𝗮𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗼𝗿 /𝘃𝗮𝗿/𝗹𝗶𝗯/𝗴𝗼𝗼𝗴𝗹𝗲-𝗮𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗼𝗿/𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮
-Copia el archivo secreto del usuario a la nueva carpeta.
- 
-𝘀𝘂𝗱𝗼 𝗰𝗵𝗼𝘄𝗻 𝗿𝗼𝗼𝘁:𝗿𝗼𝗼𝘁 /𝘃𝗮𝗿/𝗹𝗶𝗯/𝗴𝗼𝗼𝗴𝗹𝗲-𝗮𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗼𝗿/𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮
-Deja el archivo a nombre de root.
- 
-𝘀𝘂𝗱𝗼 𝗰𝗵𝗺𝗼𝗱 𝟲𝟬𝟬 /𝘃𝗮𝗿/𝗹𝗶𝗯/𝗴𝗼𝗼𝗴𝗹𝗲-𝗮𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗼𝗿/𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮
-Restringe el acceso al archivo: solo el dueño puede leerlo y escribirlo.
- 
+Qué hace: crea la carpeta donde se guardará el archivo secreto en una ubicación que SELinux permite.
+Palabras: mkdir = crear carpeta. -p = no da error si ya existe. La ruta = la nueva carpeta.
+Salida: ninguna.
+
+𝘀𝘂𝗱𝗼 𝗰𝗽 ~/.𝗴𝗼𝗼𝗴𝗹𝗲_𝗮𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗼𝗿 /𝘃𝗮𝗿/𝗹𝗶𝗯/𝗴𝗼𝗼𝗴𝗹𝗲-𝗮𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗼𝗿/𝗨𝗦𝗨𝗔𝗥𝗜𝗢
+Qué hace: copia el archivo secreto del usuario a la nueva carpeta.
+Palabras: cp = copiar. ~/.google_authenticator = el archivo origen (el punto inicial = archivo oculto). El destino lleva el nombre del usuario (USUARIO), porque PAM lo busca por ese nombre.
+Salida: ninguna.
+
+𝘀𝘂𝗱𝗼 𝗰𝗵𝗼𝘄𝗻 𝗿𝗼𝗼𝘁:𝗿𝗼𝗼𝘁 /𝘃𝗮𝗿/𝗹𝗶𝗯/𝗴𝗼𝗼𝗴𝗹𝗲-𝗮𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗼𝗿/𝗨𝗦𝗨𝗔𝗥𝗜𝗢
+Qué hace: deja el archivo a nombre de root.
+Palabras: chown = cambiar el dueño. root:root = usuario dueño y grupo dueño.
+Salida: ninguna.
+
+𝘀𝘂𝗱𝗼 𝗰𝗵𝗺𝗼𝗱 𝟲𝟬𝟬 /𝘃𝗮𝗿/𝗹𝗶𝗯/𝗴𝗼𝗼𝗴𝗹𝗲-𝗮𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗼𝗿/𝗨𝗦𝗨𝗔𝗥𝗜𝗢
+Qué hace: restringe el acceso al archivo: solo el dueño puede leerlo y escribirlo.
+Palabras: chmod = cambiar permisos. 600 = dueño: leer y escribir (6); grupo y otros: nada (0 y 0).
+Salida: ninguna.
+
 𝘀𝘂𝗱𝗼 𝗿𝗲𝘀𝘁𝗼𝗿𝗲𝗰𝗼𝗻 -𝗥𝘃 /𝘃𝗮𝗿/𝗹𝗶𝗯/𝗴𝗼𝗼𝗴𝗹𝗲-𝗮𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗼𝗿
-Aplica la etiqueta SELinux correcta a la carpeta y su contenido.
- 
+Qué hace: aplica la etiqueta SELinux correcta a la carpeta y su contenido.
+Palabras: restorecon = restablece la etiqueta de seguridad de SELinux. -R = incluye todo el contenido. -v = muestra los cambios.
+Salida: líneas "Relabeled /var/lib/google-authenticator/USUARIO from unconfined_u:object_r:var_lib_t:s0 to ..." (muestra la etiqueta anterior y la nueva). Si no hay cambios, no imprime nada.
+
 𝗲𝗰𝗵𝗼 '𝗮𝘂𝘁𝗵 𝗿𝗲𝗾𝘂𝗶𝗿𝗲𝗱 𝗽𝗮𝗺_𝗴𝗼𝗼𝗴𝗹𝗲_𝗮𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗼𝗿.𝘀𝗼' | 𝘀𝘂𝗱𝗼 𝘁𝗲𝗲 -𝗮 /𝗲𝘁𝗰/𝗽𝗮𝗺.𝗱/𝘀𝘀𝗵𝗱
-Agrega al final del archivo de PAM de SSH la línea que activa el módulo de Google Authenticator.
- 
+Qué hace: agrega al final del archivo de PAM de SSH la línea que activa el módulo de Google Authenticator.
+Palabras: echo '...' = el texto de la línea. | = lo pasa al siguiente comando. sudo tee -a = escribe como administrador agregando al final (-a = append, no borra lo existente). /etc/pam.d/sshd = archivo de PAM del servicio SSH. En la línea: auth = tipo de regla (autenticación). required = obligatoria, si falla se niega el acceso. pam_google_authenticator.so = el módulo que pide el código.
+Salida: repite la línea que agregó.
+
 𝘀𝘂𝗱𝗼 𝘀𝗲𝗱 -𝗶 '𝘀|^𝗮𝘂𝘁𝗵 𝗿𝗲𝗾𝘂𝗶𝗿𝗲𝗱 𝗽𝗮𝗺_𝗴𝗼𝗼𝗴𝗹𝗲_𝗮𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗼𝗿.𝘀𝗼.*|𝗮𝘂𝘁𝗵 𝗿𝗲𝗾𝘂𝗶𝗿𝗲𝗱 𝗽𝗮𝗺_𝗴𝗼𝗼𝗴𝗹𝗲_𝗮𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗼𝗿.𝘀𝗼 𝘀𝗲𝗰𝗿𝗲𝘁=/𝘃𝗮𝗿/𝗹𝗶𝗯/𝗴𝗼𝗼𝗴𝗹𝗲-𝗮𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗼𝗿/${𝗨𝗦𝗘𝗥} 𝘂𝘀𝗲𝗿=𝗿𝗼𝗼𝘁|' /𝗲𝘁𝗰/𝗽𝗮𝗺.𝗱/𝘀𝘀𝗵𝗱
-Modifica la línea de PAM para que lea el archivo secreto desde la nueva ruta.
- 
+Qué hace: modifica la línea de PAM para que lea el archivo secreto desde la nueva ruta.
+Palabras: sed = editor de texto por comando. -i = modifica el archivo directamente. s|A|B| = sustituir A por B (| separa las partes). ^auth required pam_google_authenticator.so.* = A, la línea que empieza así (^ = inicio de línea, .* = lo que siga). B = la línea nueva, con estas opciones: secret=/var/lib/google-authenticator/${USER} = dónde está el archivo secreto (${USER} lo reemplaza PAM por el usuario que entra; se escribe literal). user=root = lo lee como root. /etc/pam.d/sshd = el archivo a modificar.
+Salida: ninguna.
+
 𝘀𝘂𝗱𝗼 𝘁𝗮𝗶𝗹 -𝗻 𝟯 /𝗲𝘁𝗰/𝗽𝗮𝗺.𝗱/𝘀𝘀𝗵𝗱
-Muestra las últimas líneas del archivo para verificar que la línea de PAM quedó correcta.
- 
+Qué hace: muestra las últimas líneas del archivo para verificar que la línea de PAM quedó correcta.
+Palabras: tail = muestra el final de un archivo. -n 3 = las últimas 3 líneas.
+Salida: tres líneas; la última debe ser "auth required pam_google_authenticator.so secret=/var/lib/google-authenticator/${USER} user=root".
+
 Paso 3: Configurar SSH para solicitar 2FA
- 
+
 𝘀𝘂𝗱𝗼 𝘁𝗲𝗲 /𝗲𝘁𝗰/𝘀𝘀𝗵/𝘀𝘀𝗵𝗱_𝗰𝗼𝗻𝗳𝗶𝗴.𝗱/𝟭𝟬-𝟮𝗳𝗮.𝗰𝗼𝗻𝗳 <<'𝗘𝗢𝗙'
 𝗞𝗯𝗱𝗜𝗻𝘁𝗲𝗿𝗮𝗰𝘁𝗶𝘃𝗲𝗔𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗶𝗼𝗻 𝘆𝗲𝘀
 𝗨𝘀𝗲𝗣𝗔𝗠 𝘆𝗲𝘀
 𝗔𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗶𝗼𝗻𝗠𝗲𝘁𝗵𝗼𝗱𝘀 𝗸𝗲𝘆𝗯𝗼𝗮𝗿𝗱-𝗶𝗻𝘁𝗲𝗿𝗮𝗰𝘁𝗶𝘃𝗲
 𝗘𝗢𝗙
-Crea un archivo de configuración de SSH que activa el método interactivo y obliga a pasar por PAM (contraseña más código).
- 
+Qué hace: crea un archivo de configuración de SSH que activa el método interactivo y obliga a pasar por PAM (contraseña más código).
+Palabras: sudo tee = escribe en el archivo como administrador. /etc/ssh/sshd_config.d/10-2fa.conf = archivo nuevo de configuración (el 10 hace que se lea antes que los demás). <<'EOF' = todo lo que escribas en las siguientes líneas hasta la palabra EOF es el contenido del archivo. KbdInteractiveAuthentication yes = permite el método de preguntas interactivas (contraseña y código). UsePAM yes = SSH usa PAM para autenticar. AuthenticationMethods keyboard-interactive = el único método permitido es el interactivo (pide contraseña y código).
+Salida: mientras escribes, cada línea muestra el prompt ">". Al terminar, tee repite las tres líneas del archivo.
+
 𝘀𝘂𝗱𝗼 𝘀𝘀𝗵𝗱 -𝘁
-Verifica que la configuración de SSH no tenga errores antes de reiniciar.
- 
+Qué hace: verifica que la configuración de SSH no tenga errores antes de reiniciar.
+Palabras: sshd = el servidor SSH. -t = test, solo valida la configuración.
+Salida: ninguna = configuración correcta. Si hay error, indica el archivo y la línea.
+
 𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗿𝗲𝘀𝘁𝗮𝗿𝘁 𝘀𝘀𝗵𝗱
-Reinicia el servicio SSH para aplicar los cambios.
- 
+Qué hace: reinicia el servicio SSH para aplicar los cambios.
+Palabras: restart = detener y volver a iniciar el servicio.
+Salida: ninguna.
+
 Paso 4: Demostración desde la máquina host hasta la VM
- 
-𝘀𝘀𝗵 𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮@𝟭𝟵𝟮.𝟭𝟲𝟴.𝟮𝟰𝟯.𝟭𝟯𝟬
-Se conecta por SSH desde la laptop a la VM; pide la contraseña y luego el código de Google Authenticator.
- 
+
+𝘀𝘀𝗵 𝗨𝗦𝗨𝗔𝗥𝗜𝗢@𝗜𝗣_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥
+Qué hace: se conecta por SSH desde la laptop (PowerShell de Windows 10) a la VM; pide la contraseña y luego el código de Google Authenticator.
+Palabras: ssh = acceso remoto. USUARIO@IP_SERVIDOR = el usuario y la IP obtenida en el Paso 0 (𝗶𝗽 -𝟰 -𝗯𝗿𝗶𝗲𝗳 𝗮𝗱𝗱𝗿𝗲𝘀𝘀 en la VM).
+Salida: la primera vez pregunta "Are you sure you want to continue connecting (yes/no)?" (escribe yes). Luego pide "(USUARIO@IP_SERVIDOR) Password:" (la contraseña) y "(USUARIO@IP_SERVIDOR) Verification code:" (el código de 6 dígitos de la app). Si ambos son correctos aparece el prompt [USUARIO@nombre ~]$ = acceso exitoso. Si falla, sale "Permission denied, please try again."
+
 Comandos de diagnóstico usados para resolver el error
- 
+
 𝘀𝘂𝗱𝗼 𝘁𝗮𝗶𝗹 -𝗻 𝟮𝟬 /𝘃𝗮𝗿/𝗹𝗼𝗴/𝘀𝗲𝗰𝘂𝗿𝗲
-Muestra el registro de autenticaciones para ver por qué se rechazaba el acceso.
- 
+Qué hace: muestra el registro de autenticaciones para ver por qué se rechazaba el acceso.
+Palabras: tail -n 20 = las últimas 20 líneas. /var/log/secure = registro de seguridad de RHEL.
+Salida: cada línea tiene fecha, nombre de la máquina, el proceso (sshd[PID]) y el mensaje. Busca "pam_google_authenticator" con textos como "Failed to read ... secret file" (no pudo leer el archivo, suele ser SELinux o permisos) o "Invalid verification code" (código incorrecto). "Accepted keyboard-interactive/pam for USUARIO" = entró bien.
+
 𝘀𝘂𝗱𝗼 𝗮𝘂𝘀𝗲𝗮𝗿𝗰𝗵 -𝗺 𝗮𝘃𝗰 -𝘁𝘀 𝗿𝗲𝗰𝗲𝗻𝘁
-Muestra los bloqueos recientes de SELinux.
+Qué hace: muestra los bloqueos recientes de SELinux.
+Palabras: ausearch = busca en el registro de auditoría. -m avc = solo mensajes AVC (denegaciones de SELinux). -ts recent = de los últimos 10 minutos.
+Salida: bloques "type=AVC ... denied { read } for ... comm="sshd" name="USUARIO" ..." (denied = SELinux bloqueó; { read } = la acción; comm = el programa; name = el archivo; scontext y tcontext = etiquetas de quien intentó y del archivo). "<no matches>" = SELinux no bloqueó nada.
+
+============================================================================================================================================================================================
