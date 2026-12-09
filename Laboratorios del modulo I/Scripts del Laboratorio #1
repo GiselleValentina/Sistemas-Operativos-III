@@ -1,91 +1,87 @@
-COMANDOS UTILIZADOS PARA EL LABORATORIO DEL MÓDULO I
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗔𝗥𝗔 𝗘𝗟 𝗟𝗔𝗕𝗢𝗥𝗔𝗧𝗢𝗥𝗜𝗢 𝗗𝗘𝗟 𝗠𝗢́𝗗𝗨𝗟𝗢 𝗜
 
-𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟭.𝟭: 𝗜𝗡𝗦𝗧𝗔𝗟𝗔𝗖𝗜𝗢́𝗡 𝗗𝗘𝗟 𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥 𝗥𝗘𝗗 𝗛𝗔𝗧 𝗘𝗡𝗧𝗘𝗥𝗣𝗥𝗜𝗦𝗘 𝗟𝗜𝗡𝗨𝗫
+𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟭.𝟭: 𝗜𝗡𝗦𝗧𝗔𝗟𝗔𝗖𝗜𝗢́𝗡 𝗗𝗘𝗟 𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥 𝗥𝗘𝗗 𝗛𝗔𝗧 𝗘𝗡𝗧𝗘𝗥𝗣𝗥𝗜𝗦𝗘 𝗟𝗜𝗡𝗨𝗫
 
 (En este laboratorio no se requirió el uso de comandos)
 
-============================================================================================================================================================================================
-𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟭.𝟮: 𝗖𝗢𝗡𝗙𝗜𝗚𝗨𝗥𝗔𝗖𝗜𝗢́𝗡 𝗗𝗘 𝗣𝗔𝗥𝗔𝗠𝗘𝗧𝗥𝗢𝗦 𝗗𝗘 𝗥𝗘𝗗
-
-1) Configure los parametros de red utilizando DHCP e IP estatica a través de la terminal (explique TODAS las formas que redhat permite configurarlo)
+============================================================
+𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟭.𝟮: 𝗖𝗢𝗡𝗙𝗜𝗚𝗨𝗥𝗔𝗖𝗜𝗢́𝗡 𝗗𝗘 𝗣𝗔𝗥𝗔𝗠𝗘𝗧𝗥𝗢𝗦 𝗗𝗘 𝗥𝗘𝗗
 
 Paso previo
 
 𝗶𝗽 𝗮𝗱𝗱𝗿 𝘀𝗵𝗼𝘄
-Muestra todas las interfaces de red y sus direcciones IP actuales.
+Muestra las interfaces y sus IP.
 
 𝗻𝗺𝗰𝗹𝗶 𝗰𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝘀𝗵𝗼𝘄
-Confirma el nombre del perfil de red (en esta guía es ens160).
+Confirma el nombre del perfil de red.
 
 𝗶𝗽 𝗿𝗼𝘂𝘁𝗲
-Muestra el gateway de la red (en esta guía es 192.168.0.1).
+Muestra el gateway.
 
 Forma 1: Línea de comandos (nmcli)
 
 𝘀𝘂𝗱𝗼 𝗻𝗺𝗰𝗹𝗶 𝗰𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝗺𝗼𝗱𝗶𝗳𝘆 𝗲𝗻𝘀𝟭𝟲𝟬 𝗶𝗽𝘃𝟰.𝗺𝗲𝘁𝗵𝗼𝗱 𝗮𝘂𝘁𝗼
-Configura la interfaz ens160 para obtener IP por DHCP.
+Configura DHCP.
 
 𝘀𝘂𝗱𝗼 𝗻𝗺𝗰𝗹𝗶 𝗰𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝘂𝗽 𝗲𝗻𝘀𝟭𝟲𝟬
-Aplica la configuración y reactiva la tarjeta ens160.
+Aplica la configuración.
 
 𝗶𝗽 -𝟰 𝗮𝗱𝗱𝗿 𝘀𝗵𝗼𝘄 𝗲𝗻𝘀𝟭𝟲𝟬
-Verifica la IP recibida por DHCP.
+Verifica la IP por DHCP.
 
 𝘀𝘂𝗱𝗼 𝗻𝗺𝗰𝗹𝗶 𝗰𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝗺𝗼𝗱𝗶𝗳𝘆 𝗲𝗻𝘀𝟭𝟲𝟬 𝗶𝗽𝘃𝟰.𝗺𝗲𝘁𝗵𝗼𝗱 𝗺𝗮𝗻𝘂𝗮𝗹 𝗶𝗽𝘃𝟰.𝗮𝗱𝗱𝗿𝗲𝘀𝘀𝗲𝘀 𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟱𝟬/𝟮𝟰 𝗶𝗽𝘃𝟰.𝗴𝗮𝘁𝗲𝘄𝗮𝘆 𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭
-Asigna la IP fija 192.168.0.150, máscara /24 y gateway 192.168.0.1.
+Asigna IP estática.
 
 𝘀𝘂𝗱𝗼 𝗻𝗺𝗰𝗹𝗶 𝗰𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝘂𝗽 𝗲𝗻𝘀𝟭𝟲𝟬
 Aplica la IP estática.
 
 𝗶𝗽 -𝟰 𝗮𝗱𝗱𝗿 𝘀𝗵𝗼𝘄 𝗲𝗻𝘀𝟭𝟲𝟬
-Muestra únicamente la dirección IPv4 asignada a ens160.
-
-Para volver de IP estática a DHCP:
+Verifica la IP.
 
 𝘀𝘂𝗱𝗼 𝗻𝗺𝗰𝗹𝗶 𝗰𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝗺𝗼𝗱𝗶𝗳𝘆 𝗲𝗻𝘀𝟭𝟲𝟬 𝗶𝗽𝘃𝟰.𝗺𝗲𝘁𝗵𝗼𝗱 𝗮𝘂𝘁𝗼 𝗶𝗽𝘃𝟰.𝗮𝗱𝗱𝗿𝗲𝘀𝘀𝗲𝘀 "" 𝗶𝗽𝘃𝟰.𝗴𝗮𝘁𝗲𝘄𝗮𝘆 ""
-Activa DHCP y borra la IP y el gateway fijos.
+Vuelve a DHCP y borra los datos fijos.
 
 𝘀𝘂𝗱𝗼 𝗻𝗺𝗰𝗹𝗶 𝗰𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝘂𝗽 𝗲𝗻𝘀𝟭𝟲𝟬
 Aplica el cambio.
 
-Forma 2: Interfaz gráfica en texto (nmtui)
+Forma 2: Interfaz en texto (nmtui)
 
 𝘀𝘂𝗱𝗼 𝗻𝗺𝘁𝘂𝗶
-Abre el menú para configurar la red (Automático = DHCP, Manual = IP estática).
+Configure Automático (DHCP) o Manual (IP estática, ejemplo 192.168.0.160/24).
 
 𝘀𝘂𝗱𝗼 𝗻𝗺𝗰𝗹𝗶 𝗰𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝘂𝗽 𝗲𝗻𝘀𝟭𝟲𝟬
-Aplica los cambios guardados en el menú.
+Aplica los cambios.
 
 𝗶𝗽 𝗮𝗱𝗱𝗿 𝘀𝗵𝗼𝘄 𝗲𝗻𝘀𝟭𝟲𝟬
-Verifica la IP fija (192.168.0.160) asignada desde el menú visual.
+Verifica la IP.
 
-Forma 3: Archivos de configuración (Keyfiles)
+Forma 3: Keyfiles
 
 𝘀𝘂𝗱𝗼 𝗻𝗮𝗻𝗼 /𝗲𝘁𝗰/𝗡𝗲𝘁𝘄𝗼𝗿𝗸𝗠𝗮𝗻𝗮𝗴𝗲𝗿/𝘀𝘆𝘀𝘁𝗲𝗺-𝗰𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻𝘀/𝗲𝗻𝘀𝟭𝟲𝟬.𝗻𝗺𝗰𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻
-Abre el archivo de la tarjeta. Para IP estática, la sección [ipv4] queda así:
+Deje la sección [ipv4] así:
 
 [𝗶𝗽𝘃𝟰]
 𝗺𝗲𝘁𝗵𝗼𝗱=𝗺𝗮𝗻𝘂𝗮𝗹
 𝗮𝗱𝗱𝗿𝗲𝘀𝘀𝟭=𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟳𝟬/𝟮𝟰,𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭
 
-Para DHCP, use 𝗺𝗲𝘁𝗵𝗼𝗱=𝗮𝘂𝘁𝗼 y borre la línea address1.
+Para DHCP, use method=auto y borre address1.
 
 𝘀𝘂𝗱𝗼 𝗻𝗺𝗰𝗹𝗶 𝗰𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝗿𝗲𝗹𝗼𝗮𝗱
-Carga en memoria los cambios guardados en el archivo de texto.
+Recarga los archivos.
 
 𝘀𝘂𝗱𝗼 𝗻𝗺𝗰𝗹𝗶 𝗰𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝘂𝗽 𝗲𝗻𝘀𝟭𝟲𝟬
-Reactiva la interfaz para aplicar los parámetros del archivo.
+Aplica la configuración.
 
 𝗶𝗽 𝗮𝗱𝗱𝗿 𝘀𝗵𝗼𝘄 𝗲𝗻𝘀𝟭𝟲𝟬
-Confirma la IP activa cargada desde el archivo de configuración.
+Verifica la IP.
 
-Forma 4: Configuración declarativa (nmstatectl)
+Forma 4: nmstatectl
 
 𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 -𝘆 𝗻𝗺𝘀𝘁𝗮𝘁𝗲
-Instala la herramienta nmstate.
+Instala nmstate.
 
 𝗻𝗮𝗻𝗼 𝗿𝗲𝗱.𝘆𝗺𝗹
-Crea el archivo con la configuración (respete los espacios):
+Escriba (respete los espacios):
 
 𝗶𝗻𝘁𝗲𝗿𝗳𝗮𝗰𝗲𝘀:
 - 𝗻𝗮𝗺𝗲: 𝗲𝗻𝘀𝟭𝟲𝟬
@@ -103,169 +99,152 @@ Crea el archivo con la configuración (respete los espacios):
     𝗻𝗲𝘅𝘁-𝗵𝗼𝗽-𝗮𝗱𝗱𝗿𝗲𝘀𝘀: 𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭
     𝗻𝗲𝘅𝘁-𝗵𝗼𝗽-𝗶𝗻𝘁𝗲𝗿𝗳𝗮𝗰𝗲: 𝗲𝗻𝘀𝟭𝟲𝟬
 
-Para DHCP, use 𝗱𝗵𝗰𝗽: 𝘁𝗿𝘂𝗲 y quite address y todo el bloque routes.
+Para DHCP, use dhcp: true y quite address y routes.
 
 𝘀𝘂𝗱𝗼 𝗻𝗺𝘀𝘁𝗮𝘁𝗲𝗰𝘁𝗹 𝗮𝗽𝗽𝗹𝘆 𝗿𝗲𝗱.𝘆𝗺𝗹
-Aplica la configuración del archivo.
+Aplica el archivo.
 
 𝗶𝗽 𝗮𝗱𝗱𝗿 𝘀𝗵𝗼𝘄 𝗲𝗻𝘀𝟭𝟲𝟬
-Verifica la IP asignada.
+Verifica la IP.
 
-Forma 5: Comandos directos del kernel (ip) - temporal, ejecutar desde la consola de la VM
+Forma 5: Comandos ip (temporal, desde la consola de la VM)
 
 𝘀𝘂𝗱𝗼 𝗻𝗺𝗰𝗹𝗶 𝗱𝗲𝘃𝗶𝗰𝗲 𝘀𝗲𝘁 𝗲𝗻𝘀𝟭𝟲𝟬 𝗺𝗮𝗻𝗮𝗴𝗲𝗱 𝗻𝗼
-Quita la interfaz del control de NetworkManager.
+Quita la interfaz de NetworkManager.
 
 𝘀𝘂𝗱𝗼 𝗶𝗽 𝗮𝗱𝗱𝗿 𝗳𝗹𝘂𝘀𝗵 𝗱𝗲𝘃 𝗲𝗻𝘀𝟭𝟲𝟬
-Borra las direcciones IP asignadas a la tarjeta.
+Borra las IP.
 
 𝘀𝘂𝗱𝗼 𝗶𝗽 𝗹𝗶𝗻𝗸 𝘀𝗲𝘁 𝗲𝗻𝘀𝟭𝟲𝟬 𝘂𝗽
-Enciende la interfaz de red.
+Enciende la interfaz.
 
 𝘀𝘂𝗱𝗼 𝗶𝗽 𝗮𝗱𝗱𝗿 𝗮𝗱𝗱 𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭𝟬𝟮/𝟮𝟰 𝗱𝗲𝘃 𝗲𝗻𝘀𝟭𝟲𝟬
-Asigna temporalmente la IP 192.168.0.102/24.
+Asigna una IP temporal.
 
 𝘀𝘂𝗱𝗼 𝗶𝗽 𝗿𝗼𝘂𝘁𝗲 𝗿𝗲𝗽𝗹𝗮𝗰𝗲 𝗱𝗲𝗳𝗮𝘂𝗹𝘁 𝘃𝗶𝗮 𝟭𝟵𝟮.𝟭𝟲𝟴.𝟬.𝟭 𝗱𝗲𝘃 𝗲𝗻𝘀𝟭𝟲𝟬
-Define la ruta por defecto hacia el router.
+Define el gateway.
 
 𝗶𝗽 𝗮𝗱𝗱𝗿 𝘀𝗵𝗼𝘄 𝗲𝗻𝘀𝟭𝟲𝟬
-Muestra la IP asignada directamente en el kernel.
+Verifica la IP.
 
 𝘀𝘂𝗱𝗼 𝗻𝗺𝗰𝗹𝗶 𝗱𝗲𝘃𝗶𝗰𝗲 𝘀𝗲𝘁 𝗲𝗻𝘀𝟭𝟲𝟬 𝗺𝗮𝗻𝗮𝗴𝗲𝗱 𝘆𝗲𝘀
 Devuelve la interfaz a NetworkManager.
 
 𝘀𝘂𝗱𝗼 𝗻𝗺𝗰𝗹𝗶 𝗰𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝘂𝗽 𝗲𝗻𝘀𝟭𝟲𝟬
-Restaura la configuración guardada.
+Restaura la configuración.
 
-2) Configure los DNS de google 8.8.8.8 - 8.8.4.4 en su sistema
+DNS de Google
 
 𝘀𝘂𝗱𝗼 𝗻𝗺𝗰𝗹𝗶 𝗰𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝗺𝗼𝗱𝗶𝗳𝘆 𝗲𝗻𝘀𝟭𝟲𝟬 𝗶𝗽𝘃𝟰.𝗱𝗻𝘀 "𝟴.𝟴.𝟴.𝟴 𝟴.𝟴.𝟰.𝟰" 𝗶𝗽𝘃𝟰.𝗶𝗴𝗻𝗼𝗿𝗲-𝗮𝘂𝘁𝗼-𝗱𝗻𝘀 𝘆𝗲𝘀
-Guarda los DNS de Google e ignora los entregados por DHCP.
+Guarda los DNS.
 
 𝘀𝘂𝗱𝗼 𝗻𝗺𝗰𝗹𝗶 𝗰𝗼𝗻𝗻𝗲𝗰𝘁𝗶𝗼𝗻 𝘂𝗽 𝗲𝗻𝘀𝟭𝟲𝟬
-Reactiva la tarjeta para aplicar los nuevos servidores DNS.
+Aplica los DNS.
 
 𝗰𝗮𝘁 /𝗲𝘁𝗰/𝗿𝗲𝘀𝗼𝗹𝘃.𝗰𝗼𝗻𝗳
-Muestra el archivo del sistema para confirmar los DNS asignados.
+Verifica los DNS.
 
 𝗽𝗶𝗻𝗴 -𝗰 𝟰 𝗴𝗼𝗼𝗴𝗹𝗲.𝗰𝗼𝗺
-Comprueba la conectividad a Internet y la resolución de nombres.
+Prueba la conexión.
 
-============================================================================================================================================================================================
-𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟭.𝟯: 𝗚𝗘𝗦𝗧𝗜𝗢́𝗡 𝗗𝗘 𝗨𝗦𝗨𝗔𝗥𝗜𝗢 𝗬 𝗚𝗥𝗨𝗣𝗢𝗦
-
-1. Cree un usuario con su nombre y agréguelo al grupo "wheel" para que tenga permisos de super usuario
+============================================================
+𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟭.𝟯: 𝗚𝗘𝗦𝗧𝗜𝗢́𝗡 𝗗𝗘 𝗨𝗦𝗨𝗔𝗥𝗜𝗢 𝗬 𝗚𝗥𝗨𝗣𝗢𝗦
 
 𝘀𝘂𝗱𝗼 𝘂𝘀𝗲𝗿𝗮𝗱𝗱 𝗱𝗲𝗿𝘄𝗶𝗻
-Crea la nueva cuenta de usuario en el sistema con el nombre "derwin".
+Crea el usuario con su nombre (cambie derwin si no es el suyo).
 
 𝘀𝘂𝗱𝗼 𝗽𝗮𝘀𝘀𝘄𝗱 𝗱𝗲𝗿𝘄𝗶𝗻
-Establece la contraseña inicial para que el usuario "derwin" pueda autenticarse.
+Asigna la contraseña.
 
 𝘀𝘂𝗱𝗼 𝘂𝘀𝗲𝗿𝗺𝗼𝗱 -𝗮𝗚 𝘄𝗵𝗲𝗲𝗹 𝗱𝗲𝗿𝘄𝗶𝗻
-Agrega al usuario "derwin" al grupo "wheel" para concederle privilegios de superusuario.
+Lo agrega al grupo wheel.
 
 𝗶𝗱 𝗱𝗲𝗿𝘄𝗶𝗻
-Muestra los datos del usuario "derwin" para confirmar que fue creado y pertenece al grupo "wheel".
-
-2. Cree un grupo llamado guest, cree un usuario y agréguelo al grupo creado anteriormente
+Verifica el usuario.
 
 𝘀𝘂𝗱𝗼 𝗴𝗿𝗼𝘂𝗽𝗮𝗱𝗱 𝗴𝘂𝗲𝘀𝘁
-Crea un nuevo grupo de usuarios en el sistema llamado "guest".
+Crea el grupo guest.
 
 𝘀𝘂𝗱𝗼 𝘂𝘀𝗲𝗿𝗮𝗱𝗱 𝗱𝗮𝘃𝗶𝗱
-Crea la nueva cuenta de usuario en el sistema con el nombre "david".
+Crea el usuario david.
 
 𝘀𝘂𝗱𝗼 𝘂𝘀𝗲𝗿𝗺𝗼𝗱 -𝗮𝗚 𝗴𝘂𝗲𝘀𝘁 𝗱𝗮𝘃𝗶𝗱
-Añade al usuario "david" como integrante del grupo "guest" previamente creado.
+Lo agrega al grupo guest.
 
 𝘀𝘂𝗱𝗼 𝗽𝗮𝘀𝘀𝘄𝗱 𝗱𝗮𝘃𝗶𝗱
-Establece la contraseña inicial de acceso para la cuenta de "david".
+Asigna la contraseña.
 
 𝗶𝗱 𝗱𝗮𝘃𝗶𝗱
-Muestra la información de la cuenta "david" para verificar su existencia y su pertenencia al grupo "guest".
-
-3. Elimine el usuario y el grupo previamente creado
+Verifica el usuario.
 
 𝘀𝘂𝗱𝗼 𝘂𝘀𝗲𝗿𝗱𝗲𝗹 -𝗿 𝗱𝗮𝘃𝗶𝗱
-Elimina definitivamente la cuenta del usuario "david" junto con su carpeta personal y archivos.
+Elimina el usuario y su carpeta.
 
 𝘀𝘂𝗱𝗼 𝗴𝗿𝗼𝘂𝗽𝗱𝗲𝗹 𝗴𝘂𝗲𝘀𝘁
-Elimina el grupo "guest" del sistema.
+Elimina el grupo.
 
 𝗶𝗱 𝗱𝗮𝘃𝗶𝗱
-Comprueba que el usuario "david" ya no existe en el sistema tras la eliminación.
+Debe indicar que el usuario no existe.
 
 𝗴𝗲𝘁𝗲𝗻𝘁 𝗴𝗿𝗼𝘂𝗽 𝗴𝘂𝗲𝘀𝘁
-Consulta la base de datos del sistema para verificar que el grupo "guest" ya no existe (al quedar la respuesta en blanco confirma su eliminación).
+No debe mostrar nada.
 
-============================================================================================================================================================================================
-
-𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟭.𝟰: 𝗚𝗘𝗦𝗧𝗜𝗢́𝗡 𝗗𝗘 𝗣𝗘𝗥𝗠𝗜𝗦𝗢𝗦 𝗗𝗘 𝗔𝗥𝗖𝗛𝗜𝗩𝗢𝗦
-
-Paso 1: Cree una carpeta llamada materia, dentro cree un archivo llamado estudiante.txt y edítelo utilizando 'vi', agregue su nombre y Matrícula
+============================================================
+𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟭.𝟰: 𝗚𝗘𝗦𝗧𝗜𝗢́𝗡 𝗗𝗘 𝗣𝗘𝗥𝗠𝗜𝗦𝗢𝗦 𝗗𝗘 𝗔𝗥𝗖𝗛𝗜𝗩𝗢𝗦
 
 𝗺𝗸𝗱𝗶𝗿 𝗺𝗮𝘁𝗲𝗿𝗶𝗮
-Crea la carpeta materia en la ubicación actual.
+Crea la carpeta.
 
 𝗰𝗱 𝗺𝗮𝘁𝗲𝗿𝗶𝗮
-Entra en la carpeta materia.
+Entra en ella.
 
 𝘁𝗼𝘂𝗰𝗵 𝗲𝘀𝘁𝘂𝗱𝗶𝗮𝗻𝘁𝗲.𝘁𝘅𝘁
-Genera el archivo estudiante.txt en blanco.
+Crea el archivo.
 
 𝘃𝗶 𝗲𝘀𝘁𝘂𝗱𝗶𝗮𝗻𝘁𝗲.𝘁𝘅𝘁
-Abre el editor. Presione i para escribir su nombre y matrícula, luego Esc y :wq para guardar.
+Presione i, escriba nombre y matrícula, luego Esc y :wq.
 
 𝗰𝗮𝘁 𝗲𝘀𝘁𝘂𝗱𝗶𝗮𝗻𝘁𝗲.𝘁𝘅𝘁
-Muestra el contenido guardado en el archivo.
-
-Paso 2: Modifique los permisos para que solo el usuario propietario del archivo pueda tener control total
+Muestra el contenido.
 
 𝗹𝘀 -𝗹 𝗲𝘀𝘁𝘂𝗱𝗶𝗮𝗻𝘁𝗲.𝘁𝘅𝘁
-Muestra los permisos iniciales y el usuario y grupo propietario.
+Muestra los permisos iniciales.
 
 𝗰𝗵𝗺𝗼𝗱 𝟳𝟬𝟬 𝗲𝘀𝘁𝘂𝗱𝗶𝗮𝗻𝘁𝗲.𝘁𝘅𝘁
-Otorga control total (rwx) únicamente al usuario propietario.
+Control total solo al propietario.
 
 𝗹𝘀 -𝗹 𝗲𝘀𝘁𝘂𝗱𝗶𝗮𝗻𝘁𝗲.𝘁𝘅𝘁
-Comprueba que los permisos cambiaron a -rwx------.
-
-Paso 3: Modifique los permisos para que solo el grupo propietario del archivo pueda tener control total
+Debe mostrar -rwx------.
 
 𝗰𝗵𝗺𝗼𝗱 𝟬𝟳𝟬 𝗲𝘀𝘁𝘂𝗱𝗶𝗮𝗻𝘁𝗲.𝘁𝘅𝘁
-Quita los permisos al usuario propietario y otorga control total al grupo propietario.
+Control total solo al grupo.
 
 𝗹𝘀 -𝗹 𝗲𝘀𝘁𝘂𝗱𝗶𝗮𝗻𝘁𝗲.𝘁𝘅𝘁
-Comprueba que los permisos cambiaron a ----rwx---.
-
-Paso 4: Cree una nueva carpeta llamada materia2 y cree una copia del archivo estudiante.txt dentro de ella
+Debe mostrar ----rwx---.
 
 𝗰𝗱 ..
-Sale de la carpeta materia.
+Sale de la carpeta.
 
 𝗺𝗸𝗱𝗶𝗿 𝗺𝗮𝘁𝗲𝗿𝗶𝗮𝟮
-Crea la carpeta materia2.
+Crea materia2.
 
 𝗰𝗵𝗺𝗼𝗱 𝘂+𝗿 𝗺𝗮𝘁𝗲𝗿𝗶𝗮/𝗲𝘀𝘁𝘂𝗱𝗶𝗮𝗻𝘁𝗲.𝘁𝘅𝘁
-Devuelve solo el permiso de lectura al propietario para poder copiar el archivo.
+Devuelve la lectura al propietario para copiar.
 
 𝗰𝗽 𝗺𝗮𝘁𝗲𝗿𝗶𝗮/𝗲𝘀𝘁𝘂𝗱𝗶𝗮𝗻𝘁𝗲.𝘁𝘅𝘁 𝗺𝗮𝘁𝗲𝗿𝗶𝗮𝟮/
-Copia estudiante.txt dentro de materia2.
+Copia el archivo.
 
 𝗰𝗱 𝗺𝗮𝘁𝗲𝗿𝗶𝗮𝟮
-Entra en la carpeta materia2.
+Entra en materia2.
 
 𝗹𝘀
-Confirma que el archivo se copió correctamente.
-
-Paso 5: Elimine la carpeta materia junto con el archivo estudiante.txt
+Confirma la copia.
 
 𝗰𝗱 ..
-Sale de la carpeta materia2.
+Sale de materia2.
 
 𝗿𝗺 -𝗿 𝗺𝗮𝘁𝗲𝗿𝗶𝗮
-Borra de forma permanente la carpeta materia y su contenido.
+Elimina materia y su archivo.
 
 𝗹𝘀
-Verifica que materia ya no existe y materia2 permanece.
+Verifica el resultado.
