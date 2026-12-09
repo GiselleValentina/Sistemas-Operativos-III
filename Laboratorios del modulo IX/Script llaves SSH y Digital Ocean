@@ -1,0 +1,310 @@
+================================================================
+GUÍA: LLAVES SSH Y DIGITALOCEAN DESDE RED HAT ENTERPRISE LINUX 10
+================================================================
+
+En esta guía cada comando va en su propia línea y debajo se explica lo que hace.
+
+SOBRE EL CORREO EN EL COMANDO
+----------------------------------------------------------------
+El correo que aparece en el comando ssh-keygen (después de -C) es solo una etiqueta dentro de la llave. No tiene que ser el correo de tu cuenta de DigitalOcean y DigitalOcean no lo valida. Sirve para que tú identifiques la llave. Puedes poner tu correo, tu nombre o algo como rhel10-vm. Si no quieres poner nada, quita la parte -C "...".
+
+ACLARACIÓN: LLAVE SSH VS. TOKEN
+----------------------------------------------------------------
+- Llave SSH: sirve para entrar a tu droplet. Son dos archivos: la llave privada (se queda en tu máquina RHEL, nunca se comparte) y la llave pública (esta sí se sube a DigitalOcean).
+- Token de API: solo lo necesitas si vas a manejar DigitalOcean por línea de comandos (doctl), Terraform o scripts. Si creas el droplet desde la página web, no necesitas token.
+Nota: DigitalOcean no ofrece RHEL como imagen oficial para droplets. Las más parecidas son Rocky Linux o AlmaLinux, que usan los mismos comandos que RHEL. Tu VM con RHEL 10 es la máquina desde la que te conectas.
+
+================================================================
+PARTE 1: CREAR TU LLAVE SSH Y TU DROPLET
+================================================================
+
+PASO 1. GENERAR LA LLAVE EN TU MÁQUINA RHEL 10
+----------------------------------------------------------------
+
+ssh-keygen -t ed25519 -C "tu_nombre_o_correo" -f ~/.ssh/id_ed25519_do
+
+Crea el par de llaves con el algoritmo Ed25519 (moderno y seguro). -t es el tipo de llave, -C es la etiqueta de identificación y -f es el nombre y la ruta del archivo. Te pedirá una passphrase (contraseña que protege la llave); se recomienda poner una.
+
+Se crean dos archivos:
+
+- ~/.ssh/id_ed25519_do → llave privada (nunca la compartas)
+- ~/.ssh/id_ed25519_do.pub → llave pública (se sube a DigitalOcean)
+
+PASO 2. VER Y COPIAR LA LLAVE PÚBLICA
+----------------------------------------------------------------
+
+cat ~/.ssh/id_ed25519_do.pub
+
+Muestra en pantalla la llave pública. Es una sola línea que empieza con ssh-ed25519. Cópiala completa.
+
+PASO 3. SUBIR LA LLAVE PÚBLICA A DIGITALOCEAN
+----------------------------------------------------------------
+1. Entra a tu cuenta de DigitalOcean.
+2. Ve a Settings → Security → SSH Keys.
+3. Haz clic en Add SSH Key.
+4. Pega la llave pública, ponle un nombre (por ejemplo rhel10-vm) y guarda.
+Los nombres de los menús pueden variar con el tiempo, pero siempre están en la sección de seguridad de tu cuenta.
+
+PASO 4. CREAR EL DROPLET
+----------------------------------------------------------------
+1. Haz clic en Create → Droplets.
+2. Region: el centro de datos más cercano a ti.
+3. Image: el sistema operativo (Rocky Linux o AlmaLinux).
+4. Size: el plan (CPU y memoria).
+5. Authentication: selecciona SSH Key y marca la llave del paso 3.
+6. Ponle un nombre y haz clic en Create Droplet.
+Cuando termine verás la IP pública del droplet.
+
+PASO 5. CONECTARTE DESDE TU MÁQUINA RHEL
+----------------------------------------------------------------
+
+ssh -i ~/.ssh/id_ed25519_do root@IP_DEL_DROPLET
+
+Abre una sesión SSH al droplet. -i indica qué llave privada usar y root@IP es el usuario y la dirección (cambia IP_DEL_DROPLET por la IP real). La primera vez pregunta si confías en el servidor: escribe yes.
+
+PASO 6 (OPCIONAL). TOKEN DE API Y DOCTL
+----------------------------------------------------------------
+Solo si quieres crear droplets desde la terminal.
+
+Crear el token: en DigitalOcean ve a API → Generate New Token, ponle nombre y permisos, y cópialo de inmediato (solo se muestra una vez). Trátalo como una contraseña.
+
+Instalar doctl: descarga doctl-X.Y.Z-linux-amd64.tar.gz desde github.com/digitalocean/doctl/releases y luego:
+
+tar xf doctl-X.Y.Z-linux-amd64.tar.gz
+
+Descomprime el archivo (cambia X.Y.Z por tu versión).
+
+sudo mv doctl /usr/local/bin/
+
+Mueve el programa a una carpeta del PATH para ejecutarlo desde cualquier lugar.
+
+doctl auth init
+
+Te pide el token y lo guarda para autenticarte.
+
+doctl compute ssh-key import rhel10-vm --public-key-file ~/.ssh/id_ed25519_do.pub
+
+Sube tu llave pública a DigitalOcean desde la terminal con el nombre rhel10-vm.
+
+doctl compute ssh-key list
+
+Lista las llaves de tu cuenta con su ID. Necesitas el ID para el siguiente comando.
+
+doctl compute droplet create mi-droplet --region nyc3 --image rockylinux-9-x64 --size s-1vcpu-1gb --ssh-keys ID_DE_LA_LLAVE --wait
+
+Crea el droplet. --region es el centro de datos, --image el sistema operativo, --size el plan, --ssh-keys la llave a instalar y --wait espera a que termine. Para ver valores disponibles usa doctl compute image list-distribution y doctl compute size list.
+
+doctl compute droplet list
+
+Muestra tus droplets y sus IPs.
+
+================================================================
+PARTE 2: LLAVES SSH EN SERVIDORES RHEL 10
+================================================================
+
+2.1. PREPARAR EL SERVIDOR
+----------------------------------------------------------------
+
+sudo dnf install -y openssh-server
+
+Instala el servidor SSH si no está. dnf es el gestor de paquetes de RHEL y -y responde "sí" automáticamente.
+
+sudo systemctl enable --now sshd
+
+Inicia SSH ahora (--now) y lo configura para arrancar en cada reinicio (enable).
+
+systemctl status sshd
+
+Muestra si el servicio SSH está activo.
+
+sudo firewall-cmd --permanent --add-service=ssh
+
+Permite el tráfico SSH (puerto 22) en el firewall de forma permanente.
+
+sudo firewall-cmd --reload
+
+Aplica la regla del firewall.
+
+sudo ss -tlnp | grep sshd
+
+Confirma que sshd está escuchando conexiones (por defecto en el puerto 22).
+
+2.2. GENERAR LA LLAVE EN TU EQUIPO CLIENTE
+----------------------------------------------------------------
+
+ssh-keygen -t ed25519 -C "admin@miempresa"
+
+Genera tu par de llaves en ~/.ssh/id_ed25519 (privada) y ~/.ssh/id_ed25519.pub (pública). Igual que antes, el texto después de -C es solo una etiqueta.
+
+2.3. COPIAR LA LLAVE PÚBLICA AL SERVIDOR
+----------------------------------------------------------------
+
+ssh-copy-id -i ~/.ssh/id_ed25519.pub usuario@IP_DEL_SERVIDOR
+
+Copia tu llave pública a ~/.ssh/authorized_keys del usuario en el servidor y ajusta permisos. Pide la contraseña del usuario esta única vez.
+
+Si ssh-copy-id no está disponible, hazlo a mano en el servidor:
+
+mkdir -p ~/.ssh && chmod 700 ~/.ssh
+
+Crea la carpeta .ssh y deja que solo tu usuario pueda entrar.
+
+echo "PEGA_AQUI_TU_LLAVE_PUBLICA" >> ~/.ssh/authorized_keys
+
+Agrega tu llave pública a la lista de llaves autorizadas.
+
+chmod 600 ~/.ssh/authorized_keys
+
+Solo tu usuario puede leer y escribir ese archivo. SSH rechaza la llave si los permisos son demasiado abiertos.
+
+restorecon -Rv ~/.ssh
+
+Restaura los contextos de SELinux de .ssh. En RHEL, SELinux viene activo y, si los contextos están mal, el login con llave puede fallar aunque todo lo demás esté bien.
+
+2.4. PROBAR LA CONEXIÓN
+----------------------------------------------------------------
+
+ssh usuario@IP_DEL_SERVIDOR
+
+Conecta al servidor. Si todo está bien, entras sin contraseña del usuario (solo la passphrase de tu llave, si la pusiste).
+
+ssh -v usuario@IP_DEL_SERVIDOR
+
+Lo mismo con detalle de depuración (-v). Muy útil cuando algo falla.
+
+2.5. DESACTIVAR LA CONTRASEÑA Y REFORZAR EL ACCESO
+----------------------------------------------------------------
+Importante: hazlo solo después de confirmar que entras con tu llave, y mantén una sesión abierta mientras pruebas para no quedarte fuera.
+
+En RHEL 10 lo recomendado es crear un archivo propio en /etc/ssh/sshd_config.d/ en vez de editar el archivo principal.
+
+sudo vi /etc/ssh/sshd_config.d/50-hardening.conf
+
+Crea y abre un archivo de configuración propio. Escribe dentro:
+
+    PasswordAuthentication no
+    PermitRootLogin no
+    PubkeyAuthentication yes
+
+Esas líneas desactivan el login con contraseña, prohíben entrar directo como root y activan el login con llave.
+
+sudo sshd -t
+
+Verifica que no haya errores de sintaxis. Si no muestra nada, está correcto.
+
+sudo systemctl reload sshd
+
+Aplica los cambios sin cortar las sesiones abiertas.
+
+2.6. COMODIDAD: SSH-AGENT Y ARCHIVO CONFIG
+----------------------------------------------------------------
+
+eval "$(ssh-agent -s)"
+
+Inicia el agente SSH, que guarda tu llave desbloqueada en memoria para no escribir la passphrase cada vez.
+
+ssh-add ~/.ssh/id_ed25519
+
+Agrega tu llave privada al agente.
+
+ssh-add -l
+
+Lista las llaves cargadas en el agente.
+
+vi ~/.ssh/config
+
+Abre el archivo de configuración del cliente SSH para crear atajos. Escribe dentro:
+
+    Host mi-droplet
+        HostName IP_DEL_DROPLET
+        User root
+        IdentityFile ~/.ssh/id_ed25519_do
+
+Después te conectas con solo: ssh mi-droplet
+
+chmod 600 ~/.ssh/config
+
+Protege el archivo de configuración con los permisos correctos.
+
+2.7. VER LAS LLAVES (TUYA, AUTORIZADAS Y DEL SERVIDOR)
+----------------------------------------------------------------
+Un servidor RHEL maneja tres tipos de llaves distintas y cada una se ve en un lugar diferente.
+
+1) Tu llave pública (la de tu máquina cliente):
+
+cat ~/.ssh/id_ed25519.pub
+
+Muestra tu llave pública. Es la que subes a DigitalOcean o copias a un servidor.
+
+2) Las llaves autorizadas en el servidor (quién puede entrar). Se ven en el servidor:
+
+cat ~/.ssh/authorized_keys
+
+Lista las llaves públicas que tienen permiso para entrar con ese usuario. Hay una línea por llave.
+
+3) La llave del propio servidor (host key). Es la que identifica al servidor y la que SSH te muestra cuando pregunta si confías en él (el yes de la primera conexión). Se ve en el servidor:
+
+ls /etc/ssh/ssh_host_*.pub
+
+Lista las llaves públicas del servidor (RSA, ECDSA y Ed25519).
+
+sudo cat /etc/ssh/ssh_host_ed25519_key.pub
+
+Muestra la llave pública Ed25519 del servidor.
+
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+
+Muestra la huella (fingerprint) de esa llave. Compárala con la que SSH te muestra en tu primera conexión para confirmar que te conectas al servidor correcto.
+
+Desde tu máquina cliente, sin entrar al servidor, también puedes ver su llave con:
+
+ssh-keyscan -t ed25519 IP_DEL_SERVIDOR
+
+Pide al servidor su llave pública y la muestra.
+
+Importante: nunca compartas los archivos que no terminan en .pub, porque son llaves privadas.
+
+2.8. ADMINISTRAR LLAVES
+----------------------------------------------------------------
+
+ls -l ~/.ssh
+
+Lista los archivos de .ssh con sus permisos.
+
+ssh-keygen -lf ~/.ssh/id_ed25519.pub
+
+Muestra la huella (fingerprint) de una llave. Sirve para compararla con la que aparece en DigitalOcean.
+
+sed -i '/texto_unico_de_la_llave/d' ~/.ssh/authorized_keys
+
+Elimina de authorized_keys la línea que contenga ese texto (por ejemplo, la etiqueta de la llave). Así revocas el acceso de esa llave.
+
+ssh-keygen -R IP_DEL_SERVIDOR
+
+Borra la huella guardada de un servidor en known_hosts. Se usa al reinstalar un servidor, cuando SSH avisa que la identidad cambió.
+
+2.9. SOLUCIÓN DE PROBLEMAS
+----------------------------------------------------------------
+
+sudo journalctl -u sshd -n 50
+
+Muestra las últimas 50 líneas del registro de SSH. Ahí aparece el motivo de un rechazo.
+
+sudo ausearch -m avc -ts recent
+
+Busca bloqueos recientes de SELinux. Si ves algo de sshd o .ssh, normalmente se arregla con: restorecon -Rv ~/.ssh
+
+ls -ld ~ ~/.ssh ~/.ssh/authorized_keys
+
+Revisa permisos: tu carpeta personal no debe ser escribible por otros, .ssh debe ser 700 y authorized_keys debe ser 600.
+
+================================================================
+RESUMEN RÁPIDO
+================================================================
+
+1. ssh-keygen en tu máquina RHEL crea la llave.
+2. Sube la llave pública a DigitalOcean (Settings → Security → SSH Keys).
+3. Crea el droplet y selecciona esa llave.
+4. ssh -i ~/.ssh/id_ed25519_do root@IP y entras.
+5. El token de API solo hace falta si usas doctl, Terraform o scripts.
+6. En servidores RHEL 10: ssh-copy-id, permisos correctos, restorecon y, al final, desactiva la contraseña con un archivo en sshd_config.d.
