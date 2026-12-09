@@ -1,136 +1,257 @@
 𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗔𝗥𝗔 𝗘𝗟 𝗟𝗔𝗕𝗢𝗥𝗔𝗧𝗢𝗥𝗜𝗢 𝗗𝗘𝗟 𝗠𝗢́𝗗𝗨𝗟𝗢 𝗜𝗩
- 
-============================================================================================================================================================================================
-𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟭: 𝗜𝗡𝗦𝗧𝗔𝗟𝗔𝗥 𝗨𝗡 𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥 𝗛𝗧𝗧𝗣 𝗡𝗚𝗜𝗡𝗫
- 
-Paso 1: Crear un website estático html con la frase "Hola Mundo"
- 
+
+𝗗𝗔𝗧𝗢𝗦 𝗤𝗨𝗘 𝗗𝗘𝗕𝗘 𝗕𝗨𝗦𝗖𝗔𝗥 𝗔𝗡𝗧𝗘𝗦
+
+𝗶𝗽 -𝟰 𝗮𝗱𝗱𝗿 𝘀𝗵𝗼𝘄
+La IP del servidor. Úsela en lugar de 192.168.243.131.
+
+𝘄𝗵𝗼𝗮𝗺𝗶
+Su usuario de Linux.
+
+𝗰𝗮𝘁 /𝗲𝘁𝗰/𝗿𝗲𝗱𝗵𝗮𝘁-𝗿𝗲𝗹𝗲𝗮𝘀𝗲
+Su versión de Red Hat (esta guía es para la 10).
+
+En Windows:
+
+𝗶𝗽𝗰𝗼𝗻𝗳𝗶𝗴
+Confirme que Windows tiene una IP en la misma red que el servidor.
+
+============================================================
+𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟭: 𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥 𝗛𝗧𝗧𝗣 𝗡𝗚𝗜𝗡𝗫
+
 𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 𝗻𝗴𝗶𝗻𝘅 -𝘆
-Instala el servidor web Nginx en el sistema utilizando el administrador de paquetes DNF.
- 
+Instala Nginx.
+
 𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗲𝗻𝗮𝗯𝗹𝗲 --𝗻𝗼𝘄 𝗻𝗴𝗶𝗻𝘅
-Habilita el servicio de Nginx para que inicie automáticamente con el sistema y lo pone en marcha de inmediato.
- 
+Inicia y habilita el servicio.
+
 𝘀𝘂𝗱𝗼 𝗺𝗸𝗱𝗶𝗿 -𝗽 /𝘂𝘀𝗿/𝘀𝗵𝗮𝗿𝗲/𝗻𝗴𝗶𝗻𝘅/𝗵𝘁𝗺𝗹/𝗵𝗼𝗹𝗮𝗺𝘂𝗻𝗱𝗼
-Crea un nuevo directorio para almacenar los archivos del primer sitio web estático.
- 
+Carpeta del primer sitio.
+
 𝗲𝗰𝗵𝗼 "<𝗵𝟭>𝗛𝗼𝗹𝗮 𝗠𝘂𝗻𝗱𝗼</𝗵𝟭>" | 𝘀𝘂𝗱𝗼 𝘁𝗲𝗲 /𝘂𝘀𝗿/𝘀𝗵𝗮𝗿𝗲/𝗻𝗴𝗶𝗻𝘅/𝗵𝘁𝗺𝗹/𝗵𝗼𝗹𝗮𝗺𝘂𝗻𝗱𝗼/𝗶𝗻𝗱𝗲𝘅.𝗵𝘁𝗺𝗹
-Crea el archivo HTML principal del primer sitio web con el texto requerido utilizando un redireccionamiento.
- 
-Paso 2: Crear un host virtual y ponerlo a escuchar por el puerto 80 y que al ingresar acceda al website anterior
- 
-(Nota: El host virtual para el puerto 80 se configura de forma conjunta con el del puerto 8080 en el archivo de bloques de servidor).
- 
-Paso 3: Crear un website estático html con su nombre, matrícula y nombre de la materia
- 
+Crea la página Hola Mundo.
+
 𝘀𝘂𝗱𝗼 𝗺𝗸𝗱𝗶𝗿 -𝗽 /𝘂𝘀𝗿/𝘀𝗵𝗮𝗿𝗲/𝗻𝗴𝗶𝗻𝘅/𝗵𝘁𝗺𝗹/𝗱𝗮𝘁𝗼𝘀
-Crea un nuevo directorio para almacenar los archivos del segundo sitio web estático.
- 
-𝗲𝗰𝗵𝗼 "<𝗵𝟭>𝗚𝗶𝘀𝗲𝗹𝗹𝗲 𝗩𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮 𝗩𝗮𝗿𝗴𝗮𝘀 - 𝗠𝗮𝘁𝗿𝗶́𝗰𝘂𝗹𝗮: [𝗧𝘂𝗠𝗮𝘁𝗿𝗶𝗰𝘂𝗹𝗮] - 𝗦𝗲𝗴𝘂𝗿𝗶𝗱𝗮𝗱 𝗜𝗻𝗳𝗼𝗿𝗺𝗮́𝘁𝗶𝗰𝗮</𝗵𝟭>" | 𝘀𝘂𝗱𝗼 𝘁𝗲𝗲 /𝘂𝘀𝗿/𝘀𝗵𝗮𝗿𝗲/𝗻𝗴𝗶𝗻𝘅/𝗵𝘁𝗺𝗹/𝗱𝗮𝘁𝗼𝘀/𝗶𝗻𝗱𝗲𝘅.𝗵𝘁𝗺𝗹
-Crea el archivo HTML para el segundo sitio web conteniendo el nombre, matrícula y materia de la estudiante.
- 
-Paso 4: Crear un host virtual y ponerlo a escuchar por el puerto 8080 y que al ingresar acceda al website anterior
- 
+Carpeta del segundo sitio.
+
+𝗲𝗰𝗵𝗼 "<𝗺𝗲𝘁𝗮 𝗰𝗵𝗮𝗿𝘀𝗲𝘁='𝘂𝘁𝗳-𝟴'><𝗵𝟭>𝗚𝗶𝘀𝗲𝗹𝗹𝗲 𝗩𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮 𝗩𝗮𝗿𝗴𝗮𝘀 - 𝗠𝗮𝘁𝗿𝗶́𝗰𝘂𝗹𝗮: 𝟮𝟬𝟮𝟲𝟬𝟰𝟰𝟱 - 𝗦𝗲𝗴𝘂𝗿𝗶𝗱𝗮𝗱 𝗜𝗻𝗳𝗼𝗿𝗺𝗮́𝘁𝗶𝗰𝗮</𝗵𝟭>" | 𝘀𝘂𝗱𝗼 𝘁𝗲𝗲 /𝘂𝘀𝗿/𝘀𝗵𝗮𝗿𝗲/𝗻𝗴𝗶𝗻𝘅/𝗵𝘁𝗺𝗹/𝗱𝗮𝘁𝗼𝘀/𝗶𝗻𝗱𝗲𝘅.𝗵𝘁𝗺𝗹
+Crea la página con sus datos (confirme el nombre de la materia).
+
 𝘀𝘂𝗱𝗼 𝘁𝗲𝗲 /𝗲𝘁𝗰/𝗻𝗴𝗶𝗻𝘅/𝗰𝗼𝗻𝗳.𝗱/𝘃𝗵𝗼𝘀𝘁𝘀.𝗰𝗼𝗻𝗳 << '𝗘𝗢𝗙'
-Crea y configura el archivo de bloques de servidor virtuales de Nginx para gestionar ambos sitios web en los puertos 80 y 8080.
- 
-𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗽𝗲𝗿𝗺𝗮𝗻𝗲𝗻𝘁 --𝗮𝗱𝗱-𝘀𝗲𝗿𝘃𝗶𝗰𝗲=𝗵𝘁𝘁𝗽 && 𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗽𝗲𝗿𝗺𝗮𝗻𝗲𝗻𝘁 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟴𝟬𝟴𝟬/𝘁𝗰𝗽 && 𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗿𝗲𝗹𝗼𝗮𝗱
-Configura el cortafuegos del sistema para permitir de forma permanente el tráfico entrante en los puertos 80 (HTTP) y 8080.
- 
-𝘀𝘂𝗱𝗼 𝗿𝗲𝘀𝘁𝗼𝗿𝗲𝗰𝗼𝗻 -𝗥𝘃 /𝘂𝘀𝗿/𝘀𝗵𝗮𝗿𝗲/𝗻𝗴𝗶𝗻𝘅/𝗵𝘁𝗺𝗹/
-Restaura los contextos de seguridad SELinux predeterminados en el directorio web para que Nginx pueda acceder a los archivos.
- 
-𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗿𝗲𝘀𝘁𝗮𝗿𝘁 𝗻𝗴𝗶𝗻𝘅
-Reinicia el servicio del servidor web Nginx para cargar la nueva configuración de hosts virtuales.
- 
-============================================================================================================================================================================================
-𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟮: 𝗜𝗡𝗦𝗧𝗔𝗟𝗔𝗥 𝗨𝗡 𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥 𝗗𝗘 𝗖𝗢𝗥𝗥𝗘𝗢𝗦
- 
-Paso 1: Instalar un servidor SMTP postfix
- 
-𝘀𝘂𝗱𝗼 𝘀𝘂
-Eleva los privilegios de la sesión actual para ejecutar los comandos como usuario administrador (root).
- 
-𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 𝗽𝗼𝘀𝘁𝗳𝗶𝘅 𝗰𝘆𝗿𝘂𝘀-𝘀𝗮𝘀𝗹 𝗰𝘆𝗿𝘂𝘀-𝘀𝗮𝘀𝗹-𝗽𝗹𝗮𝗶𝗻 𝘀-𝗻𝗮𝗶𝗹 𝗻𝗮𝗻𝗼 -𝘆
-Instala el servidor SMTP Postfix, las librerías de autenticación SASL para Gmail, el cliente de correo y el editor Nano.
- 
-𝗻𝗮𝗻𝗼 /𝗲𝘁𝗰/𝗽𝗼𝘀𝘁𝗳𝗶𝘅/𝗺𝗮𝗶𝗻.𝗰𝗳
-Abre el archivo principal de configuración de Postfix para añadir los parámetros de red y retransmisión por Gmail.
- 
-𝗻𝗮𝗻𝗼 /𝗲𝘁𝗰/𝗽𝗼𝘀𝘁𝗳𝗶𝘅/𝘀𝗮𝘀𝗹_𝗽𝗮𝘀𝘀𝘄𝗱
-Abre el archivo de contraseñas para guardar las credenciales de la cuenta remitente.
- 
-𝗰𝗵𝗼𝘄𝗻 𝗿𝗼𝗼𝘁:𝗿𝗼𝗼𝘁 /𝗲𝘁𝗰/𝗽𝗼𝘀𝘁𝗳𝗶𝘅/𝘀𝗮𝘀𝗹_𝗽𝗮𝘀𝘀𝘄𝗱
-Asigna la propiedad exclusiva del archivo de credenciales al usuario root.
- 
-𝗰𝗵𝗺𝗼𝗱 𝟲𝟬𝟬 /𝗲𝘁𝗰/𝗽𝗼𝘀𝘁𝗳𝗶𝘅/𝘀𝗮𝘀𝗹_𝗽𝗮𝘀𝘀𝘄𝗱
-Restringe los permisos del archivo para que únicamente el usuario root pueda leerlo y modificarlo.
- 
-𝗽𝗼𝘀𝘁𝗺𝗮𝗽 𝗹𝗺𝗱𝗯:/𝗲𝘁𝗰/𝗽𝗼𝘀𝘁𝗳𝗶𝘅/𝘀𝗮𝘀𝗹_𝗽𝗮𝘀𝘀𝘄𝗱
-Compila el archivo de credenciales en una base de datos indexada "lmdb" para que Postfix la lea velozmente.
- 
-𝗰𝗵𝗼𝘄𝗻 𝗿𝗼𝗼𝘁:𝗿𝗼𝗼𝘁 /𝗲𝘁𝗰/𝗽𝗼𝘀𝘁𝗳𝗶𝘅/𝘀𝗮𝘀𝗹_𝗽𝗮𝘀𝘀𝘄𝗱.𝗹𝗺𝗱𝗯
-Asigna la propiedad de la base de datos compilada al usuario root.
- 
-𝗰𝗵𝗺𝗼𝗱 𝟲𝟬𝟬 /𝗲𝘁𝗰/𝗽𝗼𝘀𝘁𝗳𝗶𝘅/𝘀𝗮𝘀𝗹_𝗽𝗮𝘀𝘀𝘄𝗱.𝗹𝗺𝗱𝗯
-Establece permisos de lectura y escritura exclusivos para root en la base de datos compilada.
- 
-𝗽𝗼𝘀𝘁𝗳𝗶𝘅 𝗰𝗵𝗲𝗰𝗸
-Verifica la sintaxis general de los archivos de configuración para confirmar que no contengan errores.
- 
-𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗲𝗻𝗮𝗯𝗹𝗲 --𝗻𝗼𝘄 𝗽𝗼𝘀𝘁𝗳𝗶𝘅
-Habilita el servicio Postfix para que inicie automáticamente y lo arranca de inmediato en el sistema.
- 
-𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝘀𝘁𝗮𝘁𝘂𝘀 𝗽𝗼𝘀𝘁𝗳𝗶𝘅
-Muestra el estado operativo de Postfix confirmando que el servicio está activo y corriendo.
- 
-Paso 2: Enviar un correo de ejemplo al correo del maestro "os3conadrian@gmail.com" con el asunto "MambruSeFueALaGuerra" y en el cuerpo su nombre y matrícula
- 
-𝗽𝗿𝗶𝗻𝘁𝗳 '𝗡𝗼𝗺𝗯𝗿𝗲: 𝗚𝗶𝘀𝗲𝗹𝗹𝗲 𝗩𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮 𝗩𝗮𝗿𝗴𝗮𝘀 𝗥𝗼𝗮\𝗻𝗠𝗮𝘁𝗿𝗶𝗰𝘂𝗹𝗮: 𝟮𝟬𝟮𝟲𝟬𝟰𝟰𝟱\𝗻' | 𝗺𝗮𝗶𝗹𝘅 -𝗿 𝗴𝗶𝘀𝗲𝗹𝗹𝗲𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮𝟬𝟳.𝟬𝟱@𝗴𝗺𝗮𝗶𝗹.𝗰𝗼𝗺 -𝘀 "𝗠𝗮𝗺𝗯𝗿𝘂𝗦𝗲𝗙𝘂𝗲𝗔𝗹𝗮𝗚𝘂𝗲𝗿𝗿𝗮" 𝗼𝘀𝟯𝗰𝗼𝗻𝗮𝗱𝗿𝗶𝗮𝗻@𝗴𝗺𝗮𝗶𝗹.𝗰𝗼𝗺
-Envía el correo requerido al profesor con el asunto solicitado y tu información en el cuerpo, utilizando tu cuenta autenticada de Gmail.
- 
-𝗺𝗮𝗶𝗹𝗾
-Consulta la cola de mensajes salientes de Postfix para verificar que el correo se envió y fue procesado correctamente hacia el servidor externo.
- 
-============================================================================================================================================================================================
-𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟯: 𝗜𝗡𝗦𝗧𝗔𝗟𝗔𝗥 𝗨𝗡 𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥 𝗗𝗘 𝗜𝗠𝗣𝗥𝗘𝗦𝗜𝗢́𝗡
- 
-Paso 1: Instalar el servicio del servidor de impresión CUPS
- 
-𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 𝗰𝘂𝗽𝘀 -𝘆
-Instala el paquete del servidor de impresión CUPS y sus dependencias automáticamente.
- 
-Paso 2: Iniciar y habilitar el servicio de CUPS
- 
-𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗲𝗻𝗮𝗯𝗹𝗲 --𝗻𝗼𝘄 𝗰𝘂𝗽𝘀
-Inicia el servicio de CUPS de inmediato y lo configura para que arranque automáticamente al encender el sistema.
- 
-Paso 3: Permitir el protocolo de impresión en el cortafuegos
- 
-𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗽𝗲𝗿𝗺𝗮𝗻𝗲𝗻𝘁 --𝗮𝗱𝗱-𝘀𝗲𝗿𝘃𝗶𝗰𝗲=𝗶𝗽𝗽-𝗰𝗹𝗶𝗲𝗻𝘁
-Abre de forma permanente el puerto correspondiente en el cortafuegos para permitir el tráfico de impresión en red.
- 
-Paso 4: Recargar la configuración del cortafuegos
- 
+𝘀𝗲𝗿𝘃𝗲𝗿 {
+    𝗹𝗶𝘀𝘁𝗲𝗻 𝟴𝟬 𝗱𝗲𝗳𝗮𝘂𝗹𝘁_𝘀𝗲𝗿𝘃𝗲𝗿;
+    𝗿𝗼𝗼𝘁 /𝘂𝘀𝗿/𝘀𝗵𝗮𝗿𝗲/𝗻𝗴𝗶𝗻𝘅/𝗵𝘁𝗺𝗹/𝗵𝗼𝗹𝗮𝗺𝘂𝗻𝗱𝗼;
+    𝗶𝗻𝗱𝗲𝘅 𝗶𝗻𝗱𝗲𝘅.𝗵𝘁𝗺𝗹;
+}
+𝘀𝗲𝗿𝘃𝗲𝗿 {
+    𝗹𝗶𝘀𝘁𝗲𝗻 𝟴𝟬𝟴𝟬;
+    𝗿𝗼𝗼𝘁 /𝘂𝘀𝗿/𝘀𝗵𝗮𝗿𝗲/𝗻𝗴𝗶𝗻𝘅/𝗵𝘁𝗺𝗹/𝗱𝗮𝘁𝗼𝘀;
+    𝗶𝗻𝗱𝗲𝘅 𝗶𝗻𝗱𝗲𝘅.𝗵𝘁𝗺𝗹;
+}
+𝗘𝗢𝗙
+Crea los dos hosts virtuales.
+
+𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗽𝗲𝗿𝗺𝗮𝗻𝗲𝗻𝘁 --𝗮𝗱𝗱-𝘀𝗲𝗿𝘃𝗶𝗰𝗲=𝗵𝘁𝘁𝗽
+𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗽𝗲𝗿𝗺𝗮𝗻𝗲𝗻𝘁 --𝗮𝗱𝗱-𝗽𝗼𝗿𝘁=𝟴𝟬𝟴𝟬/𝘁𝗰𝗽
 𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗿𝗲𝗹𝗼𝗮𝗱
-Aplica de inmediato los cambios realizados en el cortafuegos sin interrumpir el sistema.
- 
-Paso 5: Instalar el soporte para la impresora virtual PDF
- 
-𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 𝗰𝘂𝗽𝘀-𝗽𝗱𝗳 -𝘆
-Instala el módulo complementario que permite a CUPS generar archivos PDF como si fuera una impresora física.
- 
-Paso 6: Reiniciar el servicio de CUPS para cargar la impresora PDF
- 
+Abre los puertos 80 y 8080.
+
+𝘀𝘂𝗱𝗼 𝗿𝗲𝘀𝘁𝗼𝗿𝗲𝗰𝗼𝗻 -𝗥𝘃 /𝘂𝘀𝗿/𝘀𝗵𝗮𝗿𝗲/𝗻𝗴𝗶𝗻𝘅/𝗵𝘁𝗺𝗹/
+Restaura el contexto SELinux.
+
+𝘀𝘂𝗱𝗼 𝗻𝗴𝗶𝗻𝘅 -𝘁
+Verifica la configuración.
+
+𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗿𝗲𝘀𝘁𝗮𝗿𝘁 𝗻𝗴𝗶𝗻𝘅
+Aplica los cambios.
+
+𝗰𝘂𝗿𝗹 𝗵𝘁𝘁𝗽://𝗹𝗼𝗰𝗮𝗹𝗵𝗼𝘀𝘁
+𝗰𝘂𝗿𝗹 𝗵𝘁𝘁𝗽://𝗹𝗼𝗰𝗮𝗹𝗵𝗼𝘀𝘁:𝟴𝟬𝟴𝟬
+Prueba ambos sitios. Desde Windows use http://IP y http://IP:8080.
+
+============================================================
+𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟮: 𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥 𝗗𝗘 𝗖𝗢𝗥𝗥𝗘𝗢𝗦
+
+𝘀𝘂𝗱𝗼 𝘀𝘂
+Entra como root.
+
+𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 𝗽𝗼𝘀𝘁𝗳𝗶𝘅 𝗰𝘆𝗿𝘂𝘀-𝘀𝗮𝘀𝗹 𝗰𝘆𝗿𝘂𝘀-𝘀𝗮𝘀𝗹-𝗽𝗹𝗮𝗶𝗻 𝘀-𝗻𝗮𝗶𝗹 𝗻𝗮𝗻𝗼 -𝘆
+Instala Postfix y el cliente de correo.
+
+𝗽𝗼𝘀𝘁𝗰𝗼𝗻𝗳 -𝗺
+Debe aparecer lmdb. Si no, ejecute: dnf install postfix-lmdb -y
+
+𝗻𝗮𝗻𝗼 /𝗲𝘁𝗰/𝗽𝗼𝘀𝘁𝗳𝗶𝘅/𝗺𝗮𝗶𝗻.𝗰𝗳
+Agregue al final:
+
+𝗿𝗲𝗹𝗮𝘆𝗵𝗼𝘀𝘁 = [𝘀𝗺𝘁𝗽.𝗴𝗺𝗮𝗶𝗹.𝗰𝗼𝗺]:𝟱𝟴𝟳
+𝘀𝗺𝘁𝗽_𝘀𝗮𝘀𝗹_𝗮𝘂𝘁𝗵_𝗲𝗻𝗮𝗯𝗹𝗲 = 𝘆𝗲𝘀
+𝘀𝗺𝘁𝗽_𝘀𝗮𝘀𝗹_𝗽𝗮𝘀𝘀𝘄𝗼𝗿𝗱_𝗺𝗮𝗽𝘀 = 𝗹𝗺𝗱𝗯:/𝗲𝘁𝗰/𝗽𝗼𝘀𝘁𝗳𝗶𝘅/𝘀𝗮𝘀𝗹_𝗽𝗮𝘀𝘀𝘄𝗱
+𝘀𝗺𝘁𝗽_𝘀𝗮𝘀𝗹_𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆_𝗼𝗽𝘁𝗶𝗼𝗻𝘀 = 𝗻𝗼𝗮𝗻𝗼𝗻𝘆𝗺𝗼𝘂𝘀
+𝘀𝗺𝘁𝗽_𝘁𝗹𝘀_𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆_𝗹𝗲𝘃𝗲𝗹 = 𝗲𝗻𝗰𝗿𝘆𝗽𝘁
+𝘀𝗺𝘁𝗽_𝘁𝗹𝘀_𝗖𝗔𝗳𝗶𝗹𝗲 = /𝗲𝘁𝗰/𝗽𝗸𝗶/𝗰𝗮-𝘁𝗿𝘂𝘀𝘁/𝗲𝘅𝘁𝗿𝗮𝗰𝘁𝗲𝗱/𝗽𝗲𝗺/𝘁𝗹𝘀-𝗰𝗮-𝗯𝘂𝗻𝗱𝗹𝗲.𝗽𝗲𝗺
+
+𝗻𝗮𝗻𝗼 /𝗲𝘁𝗰/𝗽𝗼𝘀𝘁𝗳𝗶𝘅/𝘀𝗮𝘀𝗹_𝗽𝗮𝘀𝘀𝘄𝗱
+Escriba esta línea con una contraseña de aplicación de Google (requiere verificación en dos pasos). No la suba a GitHub.
+
+[𝘀𝗺𝘁𝗽.𝗴𝗺𝗮𝗶𝗹.𝗰𝗼𝗺]:𝟱𝟴𝟳 𝗴𝗶𝘀𝗲𝗹𝗹𝗲𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮𝟬𝟳.𝟬𝟱@𝗴𝗺𝗮𝗶𝗹.𝗰𝗼𝗺:CONTRASEÑA_DE_APLICACION
+
+𝗰𝗵𝗼𝘄𝗻 𝗿𝗼𝗼𝘁:𝗿𝗼𝗼𝘁 /𝗲𝘁𝗰/𝗽𝗼𝘀𝘁𝗳𝗶𝘅/𝘀𝗮𝘀𝗹_𝗽𝗮𝘀𝘀𝘄𝗱
+𝗰𝗵𝗺𝗼𝗱 𝟲𝟬𝟬 /𝗲𝘁𝗰/𝗽𝗼𝘀𝘁𝗳𝗶𝘅/𝘀𝗮𝘀𝗹_𝗽𝗮𝘀𝘀𝘄𝗱
+𝗽𝗼𝘀𝘁𝗺𝗮𝗽 𝗹𝗺𝗱𝗯:/𝗲𝘁𝗰/𝗽𝗼𝘀𝘁𝗳𝗶𝘅/𝘀𝗮𝘀𝗹_𝗽𝗮𝘀𝘀𝘄𝗱
+𝗰𝗵𝗼𝘄𝗻 𝗿𝗼𝗼𝘁:𝗿𝗼𝗼𝘁 /𝗲𝘁𝗰/𝗽𝗼𝘀𝘁𝗳𝗶𝘅/𝘀𝗮𝘀𝗹_𝗽𝗮𝘀𝘀𝘄𝗱.𝗹𝗺𝗱𝗯
+𝗰𝗵𝗺𝗼𝗱 𝟲𝟬𝟬 /𝗲𝘁𝗰/𝗽𝗼𝘀𝘁𝗳𝗶𝘅/𝘀𝗮𝘀𝗹_𝗽𝗮𝘀𝘀𝘄𝗱.𝗹𝗺𝗱𝗯
+Protege y compila las credenciales.
+
+𝗽𝗼𝘀𝘁𝗳𝗶𝘅 𝗰𝗵𝗲𝗰𝗸
+𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗲𝗻𝗮𝗯𝗹𝗲 --𝗻𝗼𝘄 𝗽𝗼𝘀𝘁𝗳𝗶𝘅
+𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗿𝗲𝘀𝘁𝗮𝗿𝘁 𝗽𝗼𝘀𝘁𝗳𝗶𝘅
+𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝘀𝘁𝗮𝘁𝘂𝘀 𝗽𝗼𝘀𝘁𝗳𝗶𝘅
+Verifica e inicia el servicio (q para salir del estado).
+
+𝗽𝗿𝗶𝗻𝘁𝗳 '𝗡𝗼𝗺𝗯𝗿𝗲: 𝗚𝗶𝘀𝗲𝗹𝗹𝗲 𝗩𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮 𝗩𝗮𝗿𝗴𝗮𝘀 𝗥𝗼𝗮\𝗻𝗠𝗮𝘁𝗿𝗶𝗰𝘂𝗹𝗮: 𝟮𝟬𝟮𝟲𝟬𝟰𝟰𝟱\𝗻' | 𝗺𝗮𝗶𝗹𝘅 -𝗿 𝗴𝗶𝘀𝗲𝗹𝗹𝗲𝘃𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗮𝟬𝟳.𝟬𝟱@𝗴𝗺𝗮𝗶𝗹.𝗰𝗼𝗺 -𝘀 "𝗠𝗮𝗺𝗯𝗿𝘂𝗦𝗲𝗙𝘂𝗲𝗔𝗹𝗮𝗚𝘂𝗲𝗿𝗿𝗮" 𝗼𝘀𝟯𝗰𝗼𝗻𝗮𝗱𝗿𝗶𝗮𝗻@𝗴𝗺𝗮𝗶𝗹.𝗰𝗼𝗺
+Envía el correo al maestro (una sola línea).
+
+𝗺𝗮𝗶𝗹𝗾
+Muestra la cola pendiente.
+
+𝗷𝗼𝘂𝗿𝗻𝗮𝗹𝗰𝘁𝗹 -𝘂 𝗽𝗼𝘀𝘁𝗳𝗶𝘅 -𝗻 𝟮𝟬
+Busque status=sent para confirmar que Gmail lo aceptó.
+
+𝗲𝘅𝗶𝘁
+Sale de root.
+
+============================================================
+============================================================================================================================================================================================
+𝗖𝗢𝗠𝗔𝗡𝗗𝗢𝗦 𝗨𝗦𝗔𝗗𝗢𝗦 𝗣𝗥𝗔́𝗖𝗧𝗜𝗖𝗔 𝟯: 𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥 𝗗𝗘 𝗜𝗠𝗣𝗥𝗘𝗦𝗜𝗢́𝗡 𝗖𝗨𝗣𝗦 𝗘𝗡 𝗥𝗛𝗘𝗟 𝟭𝟬
+
+Ejecuta todo en la terminal del servidor, en orden.
+
+Paso 1: Obtener la IP de ens160
+
+𝗶𝗽 𝗮 𝘀𝗵𝗼𝘄 𝗲𝗻𝘀𝟭𝟲𝟬
+Muestra la información de la interfaz ens160. Busca la línea que empieza con inet y anota la IP (por ejemplo 192.168.100.50). Esa es tu IP_DEL_SERVIDOR. Donde la guía diga IP_DEL_SERVIDOR, escribe la IP que anotaste.
+
+Nota: Windows y Red Hat deben poder verse entre sí: ambos en NAT dentro de VMware, o con la VM en puente. Si usas tu PC física como cliente, NAT también funciona.
+
+Paso 2: Habilitar los repositorios (CRB y EPEL)
+
+(cups-pdf no viene en los repos base de RHEL, está en EPEL.)
+
+𝘀𝘂𝗱𝗼 𝘀𝘂𝗯𝘀𝗰𝗿𝗶𝗽𝘁𝗶𝗼𝗻-𝗺𝗮𝗻𝗮𝗴𝗲𝗿 𝗿𝗲𝗽𝗼𝘀 --𝗲𝗻𝗮𝗯𝗹𝗲 𝗰𝗼𝗱𝗲𝗿𝗲𝗮𝗱𝘆-𝗯𝘂𝗶𝗹𝗱𝗲𝗿-𝗳𝗼𝗿-𝗿𝗵𝗲𝗹-𝟭𝟬-$(𝗮𝗿𝗰𝗵)-𝗿𝗽𝗺𝘀
+Habilita el repositorio CodeReady Builder de RHEL 10.
+
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 -𝘆 𝗵𝘁𝘁𝗽𝘀://𝗱𝗹.𝗳𝗲𝗱𝗼𝗿𝗮𝗽𝗿𝗼𝗷𝗲𝗰𝘁.𝗼𝗿𝗴/𝗽𝘂𝗯/𝗲𝗽𝗲𝗹/𝗲𝗽𝗲𝗹-𝗿𝗲𝗹𝗲𝗮𝘀𝗲-𝗹𝗮𝘁𝗲𝘀𝘁-𝟭𝟬.𝗻𝗼𝗮𝗿𝗰𝗵.𝗿𝗽𝗺
+Instala el repositorio EPEL, donde está el paquete cups-pdf.
+
+𝘀𝘂𝗱𝗼 𝗰𝗿𝗯 𝗲𝗻𝗮𝗯𝗹𝗲
+Alternativa si tu RHEL no está registrado con suscripción y el primer comando falla; luego continúa con el segundo.
+
+Paso 3: Instalar CUPS y la impresora PDF
+
+𝘀𝘂𝗱𝗼 𝗱𝗻𝗳 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 -𝘆 𝗰𝘂𝗽𝘀 𝗰𝘂𝗽𝘀-𝗽𝗱𝗳
+Instala el servidor de impresión CUPS y el módulo de impresora virtual PDF.
+
+𝗱𝗻𝗳 𝘀𝗲𝗮𝗿𝗰𝗵 𝗰𝘂𝗽𝘀-𝗽𝗱𝗳
+Si sale "No match for argument: cups-pdf", este comando verifica si el paquete está disponible en los repositorios.
+
+Paso 4: Iniciar y habilitar CUPS
+
+𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗲𝗻𝗮𝗯𝗹𝗲 --𝗻𝗼𝘄 𝗰𝘂𝗽𝘀
+Inicia el servicio de CUPS de inmediato y lo deja activo en cada arranque.
+
+𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝘀𝘁𝗮𝘁𝘂𝘀 𝗰𝘂𝗽𝘀 --𝗻𝗼-𝗽𝗮𝗴𝗲𝗿
+Muestra el estado del servicio para confirmar que está corriendo.
+
+Paso 5: Abrir el firewall (servicio ipp)
+
+𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗽𝗲𝗿𝗺𝗮𝗻𝗲𝗻𝘁 --𝗮𝗱𝗱-𝘀𝗲𝗿𝘃𝗶𝗰𝗲=𝗶𝗽𝗽
+Permite de forma permanente el tráfico del protocolo de impresión IPP.
+
+𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗿𝗲𝗹𝗼𝗮𝗱
+Aplica las reglas guardadas del firewall.
+
+𝘀𝘂𝗱𝗼 𝗳𝗶𝗿𝗲𝘄𝗮𝗹𝗹-𝗰𝗺𝗱 --𝗹𝗶𝘀𝘁-𝘀𝗲𝗿𝘃𝗶𝗰𝗲𝘀
+Muestra los servicios permitidos; debe aparecer ipp en la lista.
+
+Paso 6: Permitir acceso desde la red y compartir impresoras
+
+𝘀𝘂𝗱𝗼 𝗰𝘂𝗽𝘀𝗰𝘁𝗹 --𝗿𝗲𝗺𝗼𝘁𝗲-𝗮𝗻𝘆 --𝘀𝗵𝗮𝗿𝗲-𝗽𝗿𝗶𝗻𝘁𝗲𝗿𝘀
+Permite que CUPS acepte conexiones desde la red y comparta las impresoras.
+
 𝘀𝘂𝗱𝗼 𝘀𝘆𝘀𝘁𝗲𝗺𝗰𝘁𝗹 𝗿𝗲𝘀𝘁𝗮𝗿𝘁 𝗰𝘂𝗽𝘀
-Reinicia el servicio de impresión CUPS para que cargue y reconozca la nueva impresora virtual PDF.
- 
-Paso 7: Configurar la impresora virtual en la interfaz web
- 
-Acceder a 𝗵𝘁𝘁𝗽𝘀://𝟭𝟵𝟮.𝟭𝟲𝟴.𝟮𝟰𝟯.𝟭𝟯𝟭:𝟲𝟯𝟭 desde el navegador de la máquina virtual, ir a Administration, hacer clic en Add Printer, autenticarse con el usuario del sistema, seleccionar CUPS-PDF y finalizar la adición de la impresora.
-Permite registrar y configurar la impresora virtual mediante la interfaz web de administración de CUPS.
- 
-Paso 8: Agregar la impresora en la PC cliente y realizar la prueba
- 
-𝗵𝘁𝘁𝗽://𝟭𝟵𝟮.𝟭𝟲𝟴.𝟮𝟰𝟯.𝟭𝟯𝟭:𝟲𝟯𝟭/𝗽𝗿𝗶𝗻𝘁𝗲𝗿𝘀/𝗖𝗨𝗣𝗦-𝗣𝗗𝗙
-Conecta la computadora cliente con el servidor mediante la ruta de red IPP para enviar documentos y generar automáticamente el archivo PDF resultante en el servidor Linux.
+Reinicia CUPS para aplicar la configuración.
+
+𝘀𝘀 -𝘁𝘂𝗹𝗽𝗻 | 𝗴𝗿𝗲𝗽 𝟲𝟯𝟭
+Verifica que escucha en la red y no solo en localhost. Debes ver *:631 o 0.0.0.0:631.
+
+𝘀𝘂𝗱𝗼 𝗰𝘂𝗽𝘀𝗰𝘁𝗹 | 𝗴𝗿𝗲𝗽 -𝗘 "𝗿𝗲𝗺𝗼𝘁𝗲_𝗮𝗻𝘆|𝘀𝗵𝗮𝗿𝗲_𝗽𝗿𝗶𝗻𝘁𝗲𝗿𝘀"
+Confirma la configuración. Debes ver _remote_any=1 y _share_printers=1.
+
+Paso 7: Dar permiso de administración a tu usuario
+
+𝗶𝗱 | 𝗴𝗿𝗲𝗽 𝘄𝗵𝗲𝗲𝗹
+Comprueba si tu usuario pertenece al grupo wheel.
+
+𝘀𝘂𝗱𝗼 𝘂𝘀𝗲𝗿𝗺𝗼𝗱 -𝗮𝗚 𝘄𝗵𝗲𝗲𝗹 𝗧𝗨_𝗨𝗦𝗨𝗔𝗥𝗜𝗢
+Si no aparece wheel, agrega el usuario al grupo y vuelve a iniciar sesión.
+
+Paso 8: Crear la impresora virtual en la web
+
+𝗵𝘁𝘁𝗽𝘀://𝗜𝗣_𝗗𝗘𝗟_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥:𝟲𝟯𝟭
+Dirección que se abre en el navegador de la máquina virtual. Luego:
+
+1. Acepta la advertencia de certificado (es autofirmado, es normal).
+2. Ve a Administration → Add Printer e inicia sesión con tu usuario del sistema.
+3. Selecciona CUPS-PDF (Virtual PDF Printer) y pulsa Continue.
+4. En Name escribe exactamente CUPS-PDF.
+5. Marca "Share This Printer" (si no, Windows no la verá).
+6. Continúa, deja el driver sugerido (Generic CUPS-PDF) y pulsa Add Printer.
+
+𝗹𝗽𝘀𝘁𝗮𝘁 -𝗽 -𝗱
+Verifica en la terminal que la impresora quedó creada.
+
+Paso 9: Agregar la impresora en Windows
+
+𝗽𝗶𝗻𝗴 𝗜𝗣_𝗗𝗘𝗟_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥
+(Desde CMD en Windows) Comprueba la conexión con el servidor.
+
+𝗵𝘁𝘁𝗽://𝗜𝗣_𝗗𝗘𝗟_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥:𝟲𝟯𝟭
+Si el ping falla, prueba abrir esta dirección en el navegador de Windows, porque el firewall de Windows puede bloquear el ping aunque haya conexión.
+
+𝗰𝗼𝗻𝘁𝗿𝗼𝗹 𝗽𝗿𝗶𝗻𝘁𝗲𝗿𝘀
+(Windows + R, luego Enter) Abre el panel de impresoras. Luego:
+
+1. Agregar una impresora y luego La impresora que quiero no está en la lista.
+2. Elige Seleccionar una impresora compartida por nombre y escribe: 𝗵𝘁𝘁𝗽://𝗜𝗣_𝗗𝗘𝗟_𝗦𝗘𝗥𝗩𝗜𝗗𝗢𝗥:𝟲𝟯𝟭/𝗽𝗿𝗶𝗻𝘁𝗲𝗿𝘀/𝗖𝗨𝗣𝗦-𝗣𝗗𝗙
+3. Si pide controlador, elige Microsoft → Microsoft PS Class Driver. Si no aparece, usa Generic → Generic / Text Only.
+4. Finaliza el asistente.
+
+Paso 10: Prueba desde Word
+
+1. Abre un documento en Word, pulsa Ctrl + P, elige la impresora CUPS-PDF y pulsa Imprimir.
+2. En el servidor, verifica que se generó el PDF con el siguiente comando.
+
+𝘀𝘂𝗱𝗼 𝗹𝘀 -𝗹𝗮𝗥 /𝘃𝗮𝗿/𝘀𝗽𝗼𝗼𝗹/𝗰𝘂𝗽𝘀-𝗽𝗱𝗳/
+Normalmente queda en /var/spool/cups-pdf/ANONYMOUS/. Se necesita sudo porque esa carpeta solo la lee root.
+
+=============================================================================================================================================================================
+
+Si algo falla (posibles errores)
+
+𝘀𝘂𝗱𝗼 𝘁𝗮𝗶𝗹 -𝗻 𝟯𝟬 /𝘃𝗮𝗿/𝗹𝗼𝗴/𝗰𝘂𝗽𝘀/𝗲𝗿𝗿𝗼𝗿_𝗹𝗼𝗴
+Revisa primero el log de CUPS.
+
+Posible error: SELinux (viene en modo enforcing en RHEL y normalmente no hace falta tocarlo)
+
+𝘀𝘂𝗱𝗼 𝗮𝘂𝘀𝗲𝗮𝗿𝗰𝗵 -𝗺 𝗮𝘃𝗰 -𝘁𝘀 𝗿𝗲𝗰𝗲𝗻𝘁
+Revisa si SELinux bloqueó algo. Si aparecen líneas con denied relacionadas con cups o cups-pdf, confirma que es la causa con el siguiente comando.
+
+𝘀𝘂𝗱𝗼 𝘀𝗲𝘁𝗲𝗻𝗳𝗼𝗿𝗰𝗲 𝟬
+Pone SELinux en modo permisivo temporalmente. Vuelve a imprimir desde Word; si ahora sí se genera el PDF, SELinux era el problema.
+
+𝘀𝘂𝗱𝗼 𝘀𝗲𝘁𝗲𝗻𝗳𝗼𝗿𝗰𝗲 𝟭
+Vuelve a activar SELinux de inmediato. No lo dejes desactivado.
+
+𝗴𝗲𝘁𝗲𝗻𝗳𝗼𝗿𝗰𝗲
+Verifica el modo de SELinux; debe responder Enforcing.
